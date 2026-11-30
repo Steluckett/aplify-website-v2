@@ -341,6 +341,159 @@ body{background:var(--bg)}
 .lbl{display:inline-flex;align-items:center;gap:6px;padding:5px 11px}
 .world .lbl svg{position:static;inset:auto;width:14px;height:14px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cv-art .cpill path{fill:none;stroke:var(--creme);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* cover loop: Aplify drops out of the chain and comes back. Without it only the ATS's own job search and the job boards get a trickle; with it every tile fills. */
+.cv-art .lay{transition:opacity .9s}
+.cv-art .lay.off,.cv-art.out .lay.on{opacity:0}
+.cv-art.out .lay.off{opacity:1}
+.cv-art .lay.off .pl{animation-duration:7s;stroke-dasharray:5 95;stroke-width:3;opacity:.8}
+.cv-art .tank .shell{fill:#1c1720;stroke:#f3f0e84d;stroke-width:1.5;transition:stroke .8s}
+.cv-art .tank .fill{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) var(--d,0s)}
+.cv-art.out .tank .fill{transform:scaleY(var(--lvl,0));transition-delay:0s}
+.cv-art .tank text{transition:fill .7s var(--d,0s)}
+.cv-art.out .tank text{fill:var(--creme);transition-delay:0s}
+.cv-art.out .tank.dry text{fill:#f3f0e86b}
+.cv-art.out .tank.dry .shell{stroke:#f3f0e826}
+.cv-art .hubg{transform-origin:680px 165px;transition:opacity .8s,transform .8s cubic-bezier(.3,.7,.2,1)}
+.cv-art.out .hubg{opacity:0;transform:scale(.86)}
+.cv-art .slot{fill:none;stroke:#f3f0e859;stroke-width:1.5;stroke-dasharray:5 7;opacity:0;transition:opacity .8s}
+.cv-art.out .slot{opacity:1}
+.cv-art .cap{fill:#f3f0e8b3;font-weight:600;transition:opacity .8s}
+.cv-art .cap.c-off,.cv-art.out .cap.c-on{opacity:0}
+.cv-art.out .cap.c-off{opacity:1}
+@media (prefers-reduced-motion:reduce){.cv-art *{transition:none!important}}
+
+/* pop-out demo card: slides out from behind the panel. Triggers are the blue "See it" pill on a heading and the blue play bullet on a point. */
+.panel{z-index:3}
+.demo{position:absolute;z-index:2;top:50%;right:calc(max(20px,env(safe-area-inset-right,0px)) + clamp(350px,38vw,520px) + 14px);width:clamp(310px,26vw,390px);max-height:calc(100% - 16px);overflow:auto;transform:translateY(-50%);background:var(--dark);color:var(--creme);border-radius:30px;padding:26px 24px 22px;display:grid;gap:12px;transition:opacity .3s,transform .45s cubic-bezier(.3,.7,.2,1);box-shadow:0 24px 60px #0e0a1047}
+.demo.shut{opacity:0;transform:translate(70px,-50%);pointer-events:none}
+.demo .x{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:#f3f0e81f;color:var(--creme);font-size:16px;line-height:1}
+.demo .x:hover,.demo .replay:hover{background:#f3f0e833}
+.demo .dk{font-size:12.5px;font-weight:600;color:var(--lime)}
+.demo h3{font-size:23px;font-weight:700;letter-spacing:-.035em;line-height:1.05;padding-right:34px;text-wrap:balance}
+.demo .dcap{font-size:14.5px;line-height:1.35;color:#f3f0e8d9;min-height:4.05em;text-wrap:pretty}
+.demo .replay{justify-self:start;font-size:13px;font-weight:600;color:var(--creme);background:#f3f0e81f;border-radius:999px;padding:6px 14px}
+.see{display:inline-flex;align-items:center;gap:5px;margin-left:9px;font-size:12px;font-weight:600;letter-spacing:0;padding:3px 10px 3px 8px;border-radius:999px;background:var(--accent);color:#fff;vertical-align:2px;transition:background .2s}
+.see svg{width:9px;height:9px;fill:currentColor}
+.see:hover,.see.open{background:var(--dark)}
+.panel li.dm{cursor:pointer;transition:color .2s}
+.panel li.dm:before{left:0;top:.16em;width:17px;height:17px;border:0;border-radius:50%;transform:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M6.6 5v7l5.6-3.5z' fill='%23fff'/%3E%3C/svg%3E") center/17px no-repeat}
+.panel li.dm:hover,.panel li.dm.open{color:var(--accent)}
+.d-ph{background:#fff;color:var(--ink);border-radius:22px;padding:16px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;height:316px;overflow:hidden}
+.d-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--muted)}
+.d-top b{color:var(--ink);font-size:15px;font-weight:700;letter-spacing:-.02em}
+.d-prog{height:5px;border-radius:9px;background:var(--tint);overflow:hidden}
+.d-prog i{display:block;height:100%;width:50%;background:var(--accent);border-radius:9px;transition:width .6s}
+.d-ph.s2 .d-prog i,.d-ph.s3 .d-prog i{width:100%}
+.d-views{position:relative}
+.d-v{position:absolute;inset:0;display:grid;gap:10px;align-content:start;opacity:0;transform:translateX(26px);transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1)}
+.d-ph.s1 .v1,.d-ph.s2 .v2,.d-ph.s3 .v3{opacity:1;transform:none}
+.d-ph.s2 .v1,.d-ph.s3 .v1,.d-ph.s3 .v2{transform:translateX(-26px)}
+.d-v>small{font-size:12px;color:var(--muted);font-weight:600}
+.d-q{display:grid;gap:8px;margin-bottom:6px}
+.d-q b{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.d-ch{display:flex;gap:7px}
+.d-ch span{font-size:13px;padding:6px 20px;border-radius:999px;background:var(--tint);color:var(--body);transition:background .25s,color .25s,transform .25s}
+.d-ch span.on{background:var(--accent);color:#fff;transform:scale(1.07)}
+.d-f{border:1px solid var(--edge);border-radius:12px;padding:6px 12px;display:grid;gap:1px;font-size:14px;min-height:46px;align-content:start}
+.d-f small{font-size:11px;color:var(--muted)}
+.d-f span{min-height:1.3em}
+.d-f.typing span:after{content:"";display:inline-block;width:1.5px;height:1em;background:var(--accent);vertical-align:-2px;margin-left:1px}
+.d-cv{border:1.5px dashed var(--edge);border-radius:12px;padding:9px 12px;font-size:13.5px;color:var(--muted);transition:background .3s,border-color .3s,color .3s}
+.d-cv.done{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.d-send{background:var(--accent);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px;text-align:center;transition:transform .15s,filter .15s}
+.d-send.press{transform:scale(.95);filter:brightness(.8)}
+.d-v.d-mid{place-content:center;justify-items:center;text-align:center;gap:8px}
+.d-tick{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transform:scale(.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .15s}
+.d-ph.s2 .v2 .d-tick,.d-ph.s3 .v3 .d-tick{transform:none}
+.d-tick svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.d-mid b{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.d-mid small{font-size:13.5px;color:var(--body);font-weight:400}
+.d-jl{display:grid;gap:8px}
+.d-jr{background:#fdeceb;color:var(--ink);border:2px solid #fdeceb;border-radius:16px;padding:11px 13px;display:grid;gap:7px;transition:background .5s,border-color .35s,transform .35s}
+.d-jr.scan{border-color:var(--lime);transform:scale(1.025)}
+.d-jr.done{background:#fff;border-color:#fff}
+.d-sw{display:grid}
+.d-sw>*{grid-area:1/1;transition:opacity .45s,transform .45s}
+.d-sw .o{color:#b42318}
+.d-sw .n{opacity:0;transform:translateY(7px)}
+.d-jr.done .d-sw .o{opacity:0;transform:translateY(-7px)}
+.d-jr.done .d-sw .n{opacity:1;transform:none}
+.d-jt{font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.d-jm{display:flex;gap:6px 10px;flex-wrap:wrap;font-size:12.5px;align-items:center}
+.d-jm .o{padding:3px 0}
+.d-jm i{font-style:normal;display:inline-block;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--body);white-space:nowrap}
+.d-jm i.pay{background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media (max-width:899px){.demo{position:fixed;top:8px;left:8px;right:8px;width:auto;transform:none;z-index:8;max-height:72vh}.demo.shut{transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce){.demo,.demo *{transition:none!important}}
+
+/* while a demo is out, the map fades back so the dark card never sits on a dark box */
+.scrim{position:absolute;inset:0;z-index:1;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:.8;pointer-events:auto}
+.demo{box-shadow:0 0 0 1px #f3f0e826,0 24px 60px #0e0a1059}
+@media (prefers-reduced-motion:reduce){.scrim{transition:none}}
+
+/* shared pieces for the pop-out demos */
+.d-card{background:#fff;color:var(--ink);border-radius:22px;padding:16px;display:grid;gap:9px;align-content:start;min-height:316px}
+.d-card.sm{min-height:0}
+.d-lab{font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.d-row{border:1px solid #10131824;border-radius:14px;padding:9px 12px;display:grid;gap:5px;align-content:start;max-height:92px;overflow:hidden;transition:opacity .45s,transform .45s,max-height .5s,padding .5s,margin .5s,border-color .3s,background .3s}
+.d-row.tall{max-height:none}
+.d-row b{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.d-row small{font-size:12.5px;color:var(--body)}
+.d-row.gone{opacity:0;max-height:0;padding-block:0;margin-top:-9px;border-color:transparent}
+.d-row.hot{border-color:var(--accent);background:var(--accent-soft)}
+.d-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.d-pill{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--body);white-space:nowrap;transition:background .3s,color .3s}
+.d-pill.b{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.d-pill.l{background:var(--lime);color:var(--ink);font-weight:600}
+.d-pill.r{background:#fdeceb;color:#b42318}
+.d-pill.k{background:var(--dark);color:var(--creme)}
+.d-in{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.d-in.on{opacity:1;transform:none}
+.d-row.d-in.on{transition:opacity .45s,transform .45s,border-color .3s,background .3s}
+.d-btn{background:var(--accent);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 14px;text-align:center;transition:transform .15s,filter .15s}
+.d-btn.press{transform:scale(.95);filter:brightness(.8)}
+.d-btn.g{background:var(--tint);color:var(--body)}
+.d-sk{height:9px;border-radius:9px;background:var(--tint)}
+.d-f .d-sk{margin:9px 0}
+.d-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d-h{font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.d-p{font-size:13px;line-height:1.38;color:var(--body)} .d-p b{color:var(--ink);font-weight:700}
+.d-raw{font-size:12px;line-height:1.4;color:#b42318;background:#fdeceb;border-radius:12px;padding:9px 11px;transition:opacity .5s}
+.d-raw.dim{opacity:.5}
+.d-evp{background:var(--lime);border-radius:12px;padding:8px 11px;font-size:13.5px;font-weight:600;line-height:1.3;display:grid;gap:1px}
+.d-evp small{font-size:11.5px;font-weight:500;color:#3c4720}
+.d-ph.ats .d-prog i{width:var(--w,1%)!important;background:#c8372d;transition:width .4s}
+.d-tick.g{background:var(--tint)}
+.d-seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tint);border-radius:999px;padding:3px;font-size:13px;font-weight:600;text-align:center}
+.d-seg span{padding:5px;border-radius:999px;color:var(--body);transition:background .3s,color .3s}
+.d-seg span.on{background:var(--dark);color:var(--creme)}
+.d-ph.vw .d-v{gap:7px} .d-ph.vw .d-row{padding:7px 12px;gap:3px}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.d-map{border-radius:14px;background:#e4e0d6;height:100%;overflow:hidden}
+.d-map svg{width:100%;height:100%;display:block}
+.d-map .pin{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.d-ph.s3 .d-map .pin{transform:none}
+.d-ph.cg.s1 .d-prog i{width:33%} .d-ph.cg.s2 .d-prog i{width:66%}
+.d-ph.cg .d-top{align-items:center}
+.d-img{height:62px;border-radius:12px;background:linear-gradient(120deg,var(--sky),var(--accent))}
+.d-two{display:grid;grid-template-columns:1fr 22px 1fr;gap:8px 6px;align-items:center}
+.d-arr{width:22px;height:22px;fill:none;stroke:#10131838;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,transform .3s}
+.d-arr.f{stroke:var(--accent)} .d-arr.back{stroke:#5b4ee0;transform:rotate(180deg)}
+.d-code{font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--body);white-space:pre;margin:0}
+.d-tog{width:38px;height:22px;border-radius:999px;background:var(--edge);position:relative;transition:background .3s;flex:none}
+.d-tog:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s}
+.d-tog.on{background:var(--accent)} .d-tog.on:after{transform:translateX(16px)}
+.d-sw.done .o{opacity:0;transform:translateY(-7px)} .d-sw.done .n{opacity:1;transform:none}
+.d-sw.dest .o{background:#fdeceb;border-color:#fdeceb} .d-sw.dest .o small{color:#b42318}
+.d-bub{border-radius:16px;padding:9px 12px;font-size:13.5px;line-height:1.38;max-width:90%;min-height:2.3em}
+.d-bub.q{background:var(--dark);color:var(--creme);justify-self:end;border-bottom-right-radius:5px}
+.d-bub.a{background:var(--tint);justify-self:start;border-bottom-left-radius:5px}
+.d-toast{background:var(--dark);color:var(--creme);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.38;display:grid;gap:2px}
+.d-toast small{color:var(--lime);font-size:11.5px;font-weight:600}
+.d-row.gone{margin-top:-11px}
+.d-ph.ats{height:320px}
 </style>
 
 <header class="bar top">
@@ -363,6 +516,8 @@ body{background:var(--bg)}
     <svg id="links" viewBox="0 0 1910 945" aria-hidden="true"></svg>
   </div>
   <aside class="panel shut" id="panel" aria-live="polite"></aside>
+  <div class="scrim" id="scrim"></div>
+  <aside class="demo shut" id="demo" aria-label="See it working"></aside>
 </main>
 
 <footer class="bar bottom">
@@ -381,7 +536,7 @@ body{background:var(--bg)}
     </div>
     <div class="cv-go"><button class="cv-start" id="cv-start">Let’s go<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="cv-art"><svg viewBox="0 0 1360 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="ln" d="M160 151 H605"/><path class="ln" d="M605 179 H160"/><path class="pl" d="M160 151 H605" pathLength="100" style="stroke:#b4c9f5"/><path class="pl" d="M605 179 H160" pathLength="100" style="stroke:#f3f0e8;animation-delay:-1.8s"/><g class="cpill"><rect x="281" y="138" width="80" height="26" rx="13"/><text x="312" y="155.5" text-anchor="middle">Jobs</text><path d="M336 151h13M344 146.5l5 4.5-5 4.5"/></g><g class="cpill"><rect x="386" y="166" width="132" height="26" rx="13"/><path d="M413 179h-13M405 174.5l-5 4.5 5 4.5"/><text x="463" y="183.5" text-anchor="middle">Applications</text></g><path class="ln" d="M755 155 C960 155,940 19,1150 19"/><path class="ln" d="M1150 39 C940 39,960 175,755 175"/><path class="pl" d="M755 155 C960 155,940 19,1150 19" pathLength="100" style="stroke:#dbfe87;animation-delay:-0.0s"/><path class="pl" d="M1150 39 C940 39,960 175,755 175" pathLength="100" style="stroke:#f3f0e8;animation-delay:-1.8s"/><g class="tile"><rect x="1150" y="2" width="210" height="54" rx="15" fill="#dbfe87"/><text x="1170" y="36">Google for Jobs</text></g><path class="ln" d="M755 155 C960 155,940 87,1150 87"/><path class="ln" d="M1150 107 C940 107,960 175,755 175"/><path class="pl" d="M755 155 C960 155,940 87,1150 87" pathLength="100" style="stroke:#dbfe87;animation-delay:-0.7s"/><path class="pl" d="M1150 107 C940 107,960 175,755 175" pathLength="100" style="stroke:#f3f0e8;animation-delay:-2.5s"/><g class="tile"><rect x="1150" y="70" width="210" height="54" rx="15" fill="#dbfe87"/><text x="1170" y="104">AI search</text></g><path class="ln" d="M755 155 C960 155,940 155,1150 155"/><path class="ln" d="M1150 175 C940 175,960 175,755 175"/><path class="pl" d="M755 155 C960 155,940 155,1150 155" pathLength="100" style="stroke:#b4c9f5;animation-delay:-1.4s"/><path class="pl" d="M1150 175 C940 175,960 175,755 175" pathLength="100" style="stroke:#f3f0e8;animation-delay:-3.2s"/><g class="tile"><rect x="1150" y="138" width="210" height="54" rx="15" fill="#ffffff"/><text x="1170" y="172">Careers site</text></g><path class="ln" d="M755 155 C960 155,940 223,1150 223"/><path class="ln" d="M1150 243 C940 243,960 175,755 175"/><path class="pl" d="M755 155 C960 155,940 223,1150 223" pathLength="100" style="stroke:#b4c9f5;animation-delay:-2.1s"/><path class="pl" d="M1150 243 C940 243,960 175,755 175" pathLength="100" style="stroke:#f3f0e8;animation-delay:-3.9s"/><g class="tile"><rect x="1150" y="206" width="210" height="54" rx="15" fill="#ffffff"/><text x="1170" y="240">Landing pages</text></g><path class="ln" d="M755 155 C960 155,940 291,1150 291"/><path class="ln" d="M1150 311 C940 311,960 175,755 175"/><path class="pl" d="M755 155 C960 155,940 291,1150 291" pathLength="100" style="stroke:#b4c9f5;animation-delay:-2.8s"/><path class="pl" d="M1150 311 C940 311,960 175,755 175" pathLength="100" style="stroke:#f3f0e8;animation-delay:-4.6s"/><g class="tile"><rect x="1150" y="274" width="210" height="54" rx="15" fill="#b4c9f5"/><text x="1170" y="308">Job boards</text></g><g class="tile"><rect x="0" y="138" width="160" height="54" rx="15" fill="#d3d0c5"/><text x="80" y="172" text-anchor="middle">The ATS</text></g><rect class="halo" x="605" y="90" width="150" height="150" rx="30"/><rect class="hubbox" x="605" y="90" width="150" height="150" rx="30"/><g id="cv-hub"></g></svg></div>
+  <div class="cv-art"><svg viewBox="0 0 1360 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="ct0"><rect x="1150" y="2" width="210" height="54" rx="15"/></clipPath><clipPath id="ct1"><rect x="1150" y="70" width="210" height="54" rx="15"/></clipPath><clipPath id="ct2"><rect x="1150" y="138" width="210" height="54" rx="15"/></clipPath><clipPath id="ct3"><rect x="1150" y="206" width="210" height="54" rx="15"/></clipPath><clipPath id="ct4"><rect x="1150" y="274" width="210" height="54" rx="15"/></clipPath></defs><g class="lay on"><path class="ln" d="M160 151 H605"/><path class="ln" d="M605 179 H160"/><path class="pl" d="M160 151 H605" pathLength="100" style="stroke:#b4c9f5;animation-delay:-0.0s"/><path class="pl" d="M605 179 H160" pathLength="100" style="stroke:#f3f0e8;animation-delay:-1.8s"/><path class="ln" d="M755 151 C960 151,940 19,1150 19"/><path class="ln" d="M1150 39 C940 39,960 179,755 179"/><path class="pl" d="M755 151 C960 151,940 19,1150 19" pathLength="100" style="stroke:#dbfe87;animation-delay:-0.0s"/><path class="pl" d="M1150 39 C940 39,960 179,755 179" pathLength="100" style="stroke:#f3f0e8;animation-delay:-1.8s"/><path class="ln" d="M755 151 C960 151,940 87,1150 87"/><path class="ln" d="M1150 107 C940 107,960 179,755 179"/><path class="pl" d="M755 151 C960 151,940 87,1150 87" pathLength="100" style="stroke:#dbfe87;animation-delay:-0.7s"/><path class="pl" d="M1150 107 C940 107,960 179,755 179" pathLength="100" style="stroke:#f3f0e8;animation-delay:-2.5s"/><path class="ln" d="M755 151 C960 151,940 155,1150 155"/><path class="ln" d="M1150 175 C940 175,960 179,755 179"/><path class="pl" d="M755 151 C960 151,940 155,1150 155" pathLength="100" style="stroke:#b4c9f5;animation-delay:-1.4s"/><path class="pl" d="M1150 175 C940 175,960 179,755 179" pathLength="100" style="stroke:#f3f0e8;animation-delay:-3.2s"/><path class="ln" d="M755 151 C960 151,940 223,1150 223"/><path class="ln" d="M1150 243 C940 243,960 179,755 179"/><path class="pl" d="M755 151 C960 151,940 223,1150 223" pathLength="100" style="stroke:#b4c9f5;animation-delay:-2.1s"/><path class="pl" d="M1150 243 C940 243,960 179,755 179" pathLength="100" style="stroke:#f3f0e8;animation-delay:-3.9s"/><path class="ln" d="M755 151 C960 151,940 291,1150 291"/><path class="ln" d="M1150 311 C940 311,960 179,755 179"/><path class="pl" d="M755 151 C960 151,940 291,1150 291" pathLength="100" style="stroke:#b4c9f5;animation-delay:-2.8s"/><path class="pl" d="M1150 311 C940 311,960 179,755 179" pathLength="100" style="stroke:#f3f0e8;animation-delay:-4.6s"/></g><g class="lay off"><path class="ln" d="M160 151 H755 C960 151,940 155,1150 155"/><path class="ln" d="M1150 175 C940 175,960 179,755 179 H160"/><path class="pl" d="M160 151 H755 C960 151,940 155,1150 155" pathLength="100" style="stroke:#b4c9f5;animation-delay:-2.6s"/><path class="pl" d="M1150 175 C940 175,960 179,755 179 H160" pathLength="100" style="stroke:#f3f0e8;animation-delay:-5.6s"/><path class="ln" d="M160 151 H755 C960 151,940 291,1150 291"/><path class="ln" d="M1150 311 C940 311,960 179,755 179 H160"/><path class="pl" d="M160 151 H755 C960 151,940 291,1150 291" pathLength="100" style="stroke:#b4c9f5;animation-delay:-5.2s"/><path class="pl" d="M1150 311 C940 311,960 179,755 179 H160" pathLength="100" style="stroke:#f3f0e8;animation-delay:-8.2s"/></g><g class="cpill"><rect x="281" y="138" width="80" height="26" rx="13"/><text x="312" y="155.5" text-anchor="middle">Jobs</text><path d="M336 151h13M344 146.5l5 4.5-5 4.5"/></g><g class="cpill"><rect x="386" y="166" width="132" height="26" rx="13"/><path d="M413 179h-13M405 174.5l-5 4.5 5 4.5"/><text x="463" y="183.5" text-anchor="middle">Applications</text></g><g class="tile tank dry" style="--lvl:0;--d:0.25s"><rect class="shell" x="1150" y="2" width="210" height="54" rx="15"/><g clip-path="url(#ct0)"><rect class="fill" x="1150" y="2" width="210" height="54" fill="#dbfe87"/></g><text x="1170" y="36">Google for Jobs</text></g><g class="tile tank dry" style="--lvl:0;--d:0.37s"><rect class="shell" x="1150" y="70" width="210" height="54" rx="15"/><g clip-path="url(#ct1)"><rect class="fill" x="1150" y="70" width="210" height="54" fill="#dbfe87"/></g><text x="1170" y="104">AI search</text></g><g class="tile tank" style="--lvl:0.15;--d:0.49s"><rect class="shell" x="1150" y="138" width="210" height="54" rx="15"/><g clip-path="url(#ct2)"><rect class="fill" x="1150" y="138" width="210" height="54" fill="#ffffff"/></g><text x="1170" y="172">Careers site</text></g><g class="tile tank dry" style="--lvl:0;--d:0.61s"><rect class="shell" x="1150" y="206" width="210" height="54" rx="15"/><g clip-path="url(#ct3)"><rect class="fill" x="1150" y="206" width="210" height="54" fill="#ffffff"/></g><text x="1170" y="240">Landing pages</text></g><g class="tile tank" style="--lvl:0.3;--d:0.73s"><rect class="shell" x="1150" y="274" width="210" height="54" rx="15"/><g clip-path="url(#ct4)"><rect class="fill" x="1150" y="274" width="210" height="54" fill="#b4c9f5"/></g><text x="1170" y="308">Job boards</text></g><g class="tile"><rect x="0" y="138" width="160" height="54" rx="15" fill="#d3d0c5"/><text x="80" y="172" text-anchor="middle">The ATS</text></g><rect class="slot" x="605" y="90" width="150" height="150" rx="30"/><g class="hubg"><rect class="halo" x="605" y="90" width="150" height="150" rx="30"/><rect class="hubbox" x="605" y="90" width="150" height="150" rx="30"/><g id="cv-hub"></g></g><text class="cap c-on" x="680" y="276" text-anchor="middle">With Aplify</text><text class="cap c-off" x="680" y="276" text-anchor="middle">Without Aplify</text></svg></div>
 </section>
 
 <script>
@@ -443,67 +598,56 @@ const STEPS=[
  {id:'problem',t:'Today, without Aplify',focus:['ats','site'],nodes:['ats','site'],links:['direct'],
   lead:'A company’s jobs live in its ATS, the system HR uses to manage hiring. It was built for HR, not for someone looking for work.',
   pts:['Job adverts go out exactly as HR typed them, with messy titles and the pay buried in the text.','Many ATSs put a registration wall first: people must create an account before they can apply, and a huge number drop out right there.','They are sent off the careers site to a different web address, in somebody else’s branding, wondering if they are still in the right place.','Then comes page after page of form, asking for details already on the CV they uploaded.','Good people give up halfway, and nobody can tell which advert they came from.'],
-  mock:`<div class="mc bad"><b>Step 1 of 179: Create an account</b><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:80%"></div><small>Choose a password, confirm your email, then start the form</small></div><span class="cap">What a typical ATS application looks like</span>`,
   say:'How long does it take to apply for one of your jobs on a phone?'},
  {id:'jobs',t:'Jobs arrive on their own',st:['live','Live today'],focus:['ats','aplify'],nodes:['ats','aplify'],links:['jobsIn'],
   lead:'Aplify collects the jobs from the ATS automatically. Nobody copies, pastes or uploads anything.',
   pts:['Works with the job feed that almost every ATS can produce.','Connects directly to ATSs as well: Eploy, TribePad and Workday so far, with more on the way.','Checks for changes every night, and every 4 hours on direct connections.','When a job closes in the ATS, it comes down everywhere.'],
-  mock:`<div class="mc"><div class="row"><b>Job feed from the ATS</b><span class="tag">Every night</span></div></div><div class="mc"><div class="row"><b>Direct ATS connection</b><span class="tag">Every 4 hours</span></div><small>Eploy, TribePad, Workday</small></div>`,
   say:'You keep your ATS. We just plug into it.'},
  {id:'tidy',t:'Every job gets tidied up',st:['live','Live today'],focus:['aplify'],nodes:['aplify','ats'],links:['jobsIn'],
   lead:'Before a job goes anywhere, Aplify’s AI makes it easier to find and easier to read.',
   pts:['Rewrites clumsy titles into the words people actually search for.','Rewrites the whole advert using the company’s tone of voice, its employer promise (EVP) and its keywords.','Writes a short, scannable summary for every job.','It invents nothing. Every fact in the rewritten advert comes from the original.','Pulls the pay out of the small print and shows it clearly.','Pins each job on the map and sorts it into the right type of work.'],
-  mock:`<div class="split"><div class="mc bad"><b>HCA - NIGHTS (REF 00482) **URGENT**</b><small>Pay: competitive, see description</small></div><span class="arrow">&rsaquo;</span><div class="mc good"><b>Night Care Assistant</b><small>£12.60 an hour, Leeds LS8</small><span class="tag">Care and support</span></div></div><span class="cap">Example of a job as it arrives, and after Aplify</span>`,
   say:'Your adverts get better without your team rewriting a single one.'},
  {id:'site',t:'A job search people enjoy using',st:['live','Live today'],focus:['aplify','site','easy','atspage'],nodes:['aplify','site','easy','atspage'],links:['toSite','siteEasy','easyIn','siteAts'],
   lead:'On the careers site, Aplify is the job search. It works the way the shopping and map apps on everyone’s phone work.',
-  pts:['Search by job and by town or postcode, with suggestions as you type.','“Jobs near me”, nearest first, with the miles shown on every job.','List, grid or map view, in the client’s own branding.','Drops into the careers site the client already has.','With Aplify Apply switched on, every Apply button opens the short form that cut drop-off from 85% to 30% for one care provider.','Aplify Apply is a choice. Without it, “Find out more” on a job goes straight to that job’s page on the ATS, and people apply there.'],
-  mock:`<div class="row"><span class="field">Care assistant</span><span class="field">Leeds</span><span class="btn">Search</span></div><div class="mc"><div class="row"><b>Night Care Assistant</b><span class="tag">2.1 miles away</span></div><small>£12.60 an hour, full time</small></div><div class="mc"><div class="row"><b>Senior Care Assistant</b><span class="tag">3.4 miles away</span></div><small>£13.75 an hour, part time</small></div>`,
+  pts:['Search by job and by town or postcode, with suggestions as you type.','“Jobs near me”, nearest first, with the miles shown on every job.','Travel time, not only distance. People choose car, public transport, walking or cycling, and every job shows the minutes it takes to get there.','List, grid or map view, in the client’s own branding.','Drops into the careers site the client already has.','With Aplify Apply switched on, every Apply button opens the short form that cut drop-off from 85% to 30% for one care provider.','Aplify Apply is a choice. Without it, “Find out more” on a job goes straight to that job’s page on the ATS, and people apply there.'],
   say:'Can someone find your nearest job in under ten seconds?'},
  {id:'landing',t:'Landing pages for social campaigns',st:['live','Live today'],focus:['landing','social','aplify','easy','atspage'],nodes:['landing','social','aplify','easy','atspage'],links:['toLanding','landEasy','easyIn','landAts','clicks'],
   lead:'When we run a campaign on Facebook, Instagram or Google, the advert leads to a landing page showing only the jobs that campaign is about.',
   pts:['A page such as “Nursing jobs in Leeds” always shows the live jobs, with no manual updates.','Closed jobs disappear on their own, so an advert never leads to a dead end.','Aplify remembers which advert each person came from, right through to the application.','With Aplify Apply switched on, every Apply button opens the short form, so more of the clicks the campaign pays for turn into applications.','Open days and events get the same short sign-up, with places tracked and attendance recorded.','Without Aplify Apply, the same pages still work. “Find out more” on a job goes straight to that job’s page on the ATS.'],
-  mock:`<div class="split"><div class="mc"><span class="tag v">Sponsored</span><b>Nurses wanted in Leeds</b><div class="btn">See the jobs</div></div><span class="arrow">&rsaquo;</span><div class="mc good"><b>Nursing jobs in Leeds</b><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:90%"></div><small>Only the matching live jobs</small></div></div>`,
   say:'We can show you which advert produced which applicant.'},
  {id:'apply',t:'Aplify Apply keeps people applying',st:['live','Live today'],focus:['aplify','easy','atspage','site','landing','google','ai'],nodes:['aplify','easy','atspage','site','landing','google','ai'],links:['siteEasy','landEasy','easyIn','siteAts','landAts','easyGoogle','easyAi'],
   lead:'Aplify Apply sits behind every Apply button, on the careers site and on campaign landing pages. It replaces the long ATS form with a short one in the client’s branding, built for phones.',
   pts:['For one care provider, 85% of the people who pressed Apply on the ATS form never finished. With Aplify Apply that fell to 30%, and 55% more applications were submitted.','In money terms: if £1,500 a month of social advertising brings 300 people to the Apply button, each application costs about £33 through the ATS form and about £7 through Aplify Apply.','No account, no redirect, no password. The form is on the page they are already on.','A few quick questions come first, so someone who isn’t right for the job finds out kindly and early.','Add a CV from the phone. Longer details can be collected later, once the recruiter is interested.','Applications arrive in the Aplify dashboard, and go straight on into the ATS where it is connected.','Aplify Apply is a choice. Without it, “Find out more” on a job goes to that job’s page on the ATS and people apply there. The client gives up the short form, and the Google for Jobs and AI search listings that come with it.'],
-  mock:`<div class="row"><div class="mc bad" style="flex:1"><small>On the ATS form</small><b class="big">85% dropped off</b></div><div class="mc good" style="flex:1"><small>With Aplify Apply</small><b class="big">30% dropped off</b></div></div><span class="cap">One care provider, before and after Aplify Apply. 55% more applications submitted.</span><div class="mc money"><small>Indicative: £1,500 a month on social advertising brings 300 people to the Apply button</small><div class="cpa"><div><small>ATS form</small><b class="big">£33</b><small>per application</small><small>45 people finish</small></div><div class="win"><small>Aplify Apply</small><b class="big">£7</b><small>per application</small><small>210 people finish</small></div></div></div><span class="cap">Indicative only. The 300 is an example figure. The drop-off rates (85% and 30%) are one care provider’s, and a client’s own will differ.</span><div class="mc"><small>Before you apply</small><b>Do you have the right to work in the UK?</b><div class="row"><span class="tag">Yes</span><span class="tag g">No</span></div></div><div class="mc"><small>Your details</small><div class="row"><span class="field">Name</span><span class="field">Phone</span></div><div class="row"><span class="field">Add your CV</span><span class="btn">Send application</span></div></div>`,
+  mock:`<div class="row"><div class="mc bad" style="flex:1"><small>On the ATS form</small><b class="big">85% dropped off</b></div><div class="mc good" style="flex:1"><small>With Aplify Apply</small><b class="big">30% dropped off</b></div></div><span class="cap">One care provider, before and after Aplify Apply. 55% more applications submitted.</span><div class="mc money"><small>Indicative: £1,500 a month on social advertising brings 300 people to the Apply button</small><div class="cpa"><div><small>ATS form</small><b class="big">£33</b><small>per application</small><small>45 people finish</small></div><div class="win"><small>Aplify Apply</small><b class="big">£7</b><small>per application</small><small>210 people finish</small></div></div></div><span class="cap">Indicative only. The 300 is an example figure. The drop-off rates (85% and 30%) are one care provider’s, and a client’s own will differ.</span>`,
   say:'How many people start your application and never finish it?'},
  {id:'ats',t:'Applications go straight into the ATS',st:['live','Live, and growing'],focus:['ats','aplify'],nodes:['ats','aplify'],links:['appsIn','updates'],
   lead:'Recruiters don’t learn a new system. Each application lands in their ATS as if the person had applied there.',
   pts:['Sends the person, their CV and their answers.','Progress comes back out, so Aplify knows who was shortlisted and who was hired.','Built to connect to any ATS. Eploy and TribePad are live, Workday is in progress, and Sona and Teamtailor are next in line.'],
-  mock:`<span class="cap">One applicant’s journey, kept in step on both sides</span><div class="steps"><span class="on">Applied</span><span class="on">In the ATS</span><span class="on">Shortlisted</span><span>Hired</span></div><span class="cap">ATS connections</span><div class="row"><span class="tag live">Eploy: live</span><span class="tag live">TribePad: live</span><span class="tag y">Workday: in progress</span><span class="tag g">Sona: in conversation</span><span class="tag g">Teamtailor: next</span></div>`,
+  mock:`<span class="cap">ATS connections</span><div class="row"><span class="tag live">Eploy: live</span><span class="tag live">TribePad: live</span><span class="tag y">Workday: in progress</span><span class="tag g">Sona: in conversation</span><span class="tag g">Teamtailor: next</span></div>`,
   say:'Your recruiters carry on working exactly where they work now.'},
  {id:'boards',t:'Clean feeds out to job boards',st:['live','Live today'],focus:['aplify','boards'],nodes:['aplify','boards'],links:['toBoards'],
   lead:'Aplify can pass the tidied-up jobs on to job boards and partners as a ready-made feed.',
   pts:['The boards get the rewritten adverts, not the raw ATS text: clear titles and full job descriptions in the company’s tone of voice, seeded with its employer promise (EVP) and keywords.','Pay and location go out clean and consistent too.','Each board gets the layout it asks for.','The apply link can point to Aplify Apply, so people coming from job boards get the short form too.'],
-  mock:`<div class="mc"><div class="row"><b>Feed for a job board</b><span class="tag">Improved adverts</span></div><small>Rewritten title and description, pay, location, apply link</small></div><div class="mc"><div class="row"><b>Feed for a partner</b><span class="tag g">Original adverts</span></div><small>Their own field names and order</small></div>`,
   say:'One clean source for every place your jobs appear.'},
  {id:'indeed',t:'Indeed applicants get Aplify Apply too',st:['build','Being built'],focus:['ats','indeed','aplify'],nodes:['ats','indeed','aplify'],links:['toIndeedAts','toIndeed'],
   lead:'Indeed usually gets its jobs straight from the ATS, so its Apply button sends people to the long form. Indeed has approved Aplify to change where that button goes.',
   pts:['The job stays exactly as the ATS sent it. Only the apply link changes.','Switched on once per client, then it looks after itself.','For clients who don’t use Indeed’s own in-app apply.'],
-  mock:`<div class="mc bad"><small>Now</small><b>Apply on company site &rsaquo; long ATS form</b></div><div class="mc good"><small>With Aplify</small><b>Apply on company site &rsaquo; Aplify Apply</b></div>`,
   say:'We can fix the Indeed journey without touching your ATS.'},
  {id:'google',t:'Found on Google for Jobs',st:['live','Live today'],focus:['easy','site','landing','google'],nodes:['easy','site','landing','google','aplify'],links:['easyGoogle','siteEasy','landEasy'],
   lead:'Google shows its own jobs box above the normal results. To appear in it, every job needs its own page with hidden labels telling Google the title, pay, place and employer. Aplify Apply provides both.',
   pts:['Every job page is labelled for Google automatically.','This comes with Aplify Apply. Google reads the job pages that Aplify Apply puts on the client’s site.','Without Aplify Apply, jobs link straight to the ATS, so there is no page for Google to read.','A live list of jobs tells Google what is new.','Closed jobs are taken down properly, so Google drops them.'],
-  mock:`<div class="row"><span class="field">care assistant jobs near me</span></div><div class="mc good"><small>Jobs</small><b>Night Care Assistant</b><small>The client’s name, Leeds, £12.60 an hour</small><div class="row"><span class="tag">Apply on the careers site</span></div></div><span class="cap">Illustration of Google’s jobs box</span>`,
   say:'Search Google for one of your jobs. Is it in the jobs box?'},
  {id:'ai',t:'Ready for ChatGPT and AI search',st:['build','Groundwork live, more planned'],focus:['easy','site','landing','ai'],nodes:['easy','site','landing','ai','aplify'],links:['easyAi','siteEasy','landEasy'],
   lead:'People are starting to ask ChatGPT, Gemini and Copilot to find them a job. Those tools read the same labels and job pages that Google reads.',
   pts:['Every Aplify job already carries the details AI tools look for.','This comes with Aplify Apply too. AI tools read the same job pages that Aplify Apply puts on the client’s site.','Clear titles, real pay and exact locations make a job easier for AI to recommend.','Improvements aimed squarely at AI search are planned next.'],
-  mock:`<div class="bubble q">Are there any night care jobs near Leeds?</div><div class="bubble a">Yes. There is a Night Care Assistant role in Leeds LS8 paying £12.60 an hour. You can apply on the employer’s careers site.</div><span class="cap">Illustration of an AI assistant answering</span>`,
   say:'If someone asks ChatGPT for jobs like yours nearby, do you come up?'},
  {id:'dash',t:'Recruiters see everything in one place',st:['live','Live today'],focus:['aplify','dash'],nodes:['aplify','dash'],links:['toDash'],
   lead:'Behind the scenes, the client’s team gets a simple dashboard in their own branding.',
   pts:['Every application, with its status, notes and history.','Where each applicant came from: Indeed, Facebook, Google or a named campaign.','How far each person lives from the job.','Every status change sends the candidate a branded email in the client’s own voice, so nobody is left wondering whether a human opened it.'],
-  mock:`<div class="row"><div class="mc" style="flex:1"><small>New this week</small><b>48</b></div><div class="mc" style="flex:1"><small>Waiting for review</small><b>12</b></div></div><div class="bars"><div>Facebook<i style="width:82%"></i></div><div>Indeed<i style="width:58%"></i></div><div>Google<i style="width:36%"></i></div></div><span class="cap">Example figures</span>`,
   say:'You can see which channel brings applicants, and which brings hires.'},
  {id:'pool',t:'A talent pool that keeps growing',st:['build','Ready to launch'],focus:['aplify','pool','dash'],nodes:['aplify','pool'],links:['toPool'],
   lead:'Someone who isn’t right for today’s job may be perfect for next month’s. Aplify invites every applicant to stay in touch.',
   pts:['One record per person, showing everything they have applied for.','Recruiters search the pool in plain words, by meaning and not only by keyword.','People join by choice, and their consent is recorded.'],
-  mock:`<div class="row"><span class="field">Nurses within 10 miles who can work nights</span></div><div class="mc"><div class="row"><b>Example candidate</b><span class="tag">In the talent pool</span></div><small>Applied twice, lives 4 miles away</small></div>`,
   say:'You have already paid to attract these people. Keep them.'},
  {id:'sell',t:'Ways to open the conversation',focus:null,nodes:ALLN,links:ALLL.concat('skip'),
   lead:'Aplify gives us a reason to talk to a client before any campaign is planned. Each question leads to something Aplify fixes.',
@@ -532,7 +676,7 @@ const MORE={
   ['Facts made clear',['Pay turned from free text (“£12.50ph”, “up to 32k”) into a clean range, per hour or per year.','An exact map location for every job. If a place name is unclear, the postcode is used.','Every job tagged with its UK region, so region filters always work.','Every job sorted into the company’s own job families and roles.']],
   ['The client stays in control',['Each company sets its own AI rules, and sees a live example from its latest job.','AI can be switched on per feed, and per feature.','Recruiters can correct a category, one job at a time or in bulk.','One click re-runs the AI for a single job or a whole feed.','AI only runs again when an advert actually changes, which keeps costs low.']]],
  site:[
-  ['Finding the right job',['Keyword search.','Town or postcode search, with suggestions as you type.','Search within a distance: 10, 20, 30 or 50 miles, or any distance.','“Use my location” finds jobs near where the person is standing.','Results sorted nearest first, with miles away on every job.','Filters for region, type of work and role, always matching the live jobs.','Filters shown as removable chips, with “Clear all”.']],
+  ['Finding the right job',['Keyword search.','Town or postcode search, with suggestions as you type.','Search within a distance: 10, 20, 30 or 50 miles, or any distance.','“Use my location” finds jobs near where the person is standing.','Results sorted nearest first, with miles away on every job.','A “Travel time by” picker: distance, car, public transport, walk or cycle. Each job then shows the journey in minutes, with the miles beside it.','If there is no route that way, such as no bus, the job keeps showing its distance.','Filters for region, type of work and role, always matching the live jobs.','Filters shown as removable chips, with “Clear all”.']],
   ['Ways to browse',['Grid view or list view.','Map view with grouped pins and “Search this area”. '+A,'Job cards showing title, employer, location, distance, pay, hours and closing date.','Honest pay wording: a range, “From”, “Up to”, or “Depending on experience” when there is no figure.','A “recently viewed jobs” strip that can sit on any page, such as the homepage.']],
   ['Job pages',['Full job details with a header image.','Optional “Description” and “About us” tabs.','Building blocks for a fully bespoke layout.','Closed jobs come down properly, and an outage never takes live jobs down.']],
   ['Built for the client’s site',['The client’s own colours, fonts, spacing and button styles.','Works with the common WordPress page builders (Elementor and the block editor).','The search form fits its space, from a full-width banner to a narrow sidebar.','Loads only on pages that use it, so the site stays fast.','Keyboard-friendly, with readable contrast built in.','Improvements reach every client site automatically.','Setup is two settings. The job, apply and thank-you pages are created automatically.','No candidate data is stored on the client’s website, and the access key never leaves their server.']]],
@@ -628,6 +772,7 @@ function camera(){
   world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
 }
 function show(i){
+  closeDemo();
   cur=Math.max(0,Math.min(STEPS.length-1,i));
   const s=STEPS[cur];
   NODES.forEach(n=>{const el=$('n-'+n.id);el.classList.toggle('dim',!s.nodes.includes(n.id));el.classList.toggle('hot',!!s.focus&&s.focus.includes(n.id))});
@@ -637,14 +782,15 @@ function show(i){
     panel.innerHTML=`<button class="x" aria-label="Back to the whole picture">&times;</button>`+
       (s.st?`<span class="status ${s.st[0]}"><i></i>${s.st[1]}</span>`:'')+
       `<h2>${s.t}</h2><p class="lead">${s.lead}</p>`+
-      (s.pts?`<ul>${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:'')+
+      (s.pts?`<ul>${s.pts.map((p,pi)=>{const d=DEMO_AT[s.id]&&DEMO_AT[s.id].p[pi];return d?`<li class="dm" data-demo="${d}" tabindex="0" role="button" title="See it working">${p}</li>`:`<li>${p}</li>`}).join('')}</ul>`:'')+
       (s.mock?`<div class="mock">${s.mock}</div>`:'')+
       (s.openers?`<div class="openers">${s.openers.map(o=>`<button data-go="${o[2]}"><b>${o[0]}</b><span>Leads to: ${o[1]}</span></button>`).join('')}</div>`:'')+
       (s.say?`<div class="say"><small>A line to say to the client</small><q>${s.say}</q></div>`:'')+
-      (MORE[s.id]?`<div class="more"><h3>${s.id==='sell'?'Proof to quote, and the questions clients ask':'Everything it does here'}</h3>${MORE[s.id].map(g=>`<section><h4>${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>`:'');
+      (MORE[s.id]?`<div class="more"><h3>${s.id==='sell'?'Proof to quote, and the questions clients ask':'Everything it does here'}</h3>${MORE[s.id].map(g=>`<section><h4>${g[0]}${DEMO_AT[s.id]&&DEMO_AT[s.id].h[g[0]]?`<button class="see" data-demo="${DEMO_AT[s.id].h[g[0]]}"><svg viewBox="0 0 10 10"><path d="M2 1v8l7-4z"/></svg>See it</button>`:''}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>`:'');
     panel.scrollTop=0;panel.classList.remove('shut');
     panel.querySelector('.x').onclick=()=>show(0);
     panel.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+    panel.querySelectorAll('[data-demo]').forEach(b=>{b.onclick=()=>openDemo(b.dataset.demo,b);b.onkeydown=e=>{if(e.key==='Enter'&&b.tagName==='LI'){e.stopPropagation();openDemo(b.dataset.demo,b)}}});
   }
   $('count').textContent=`${cur+1} of ${STEPS.length}`;
   [...$('dots').children].forEach((d,j)=>{d.classList.toggle('now',j===cur);d.classList.toggle('done',j<cur)});
@@ -667,6 +813,178 @@ addEventListener('keydown',e=>{
 });
 new ResizeObserver(()=>{world.style.transition='none';camera();requestAnimationFrame(()=>world.style.transition='')}).observe(stage);
 
+
+// pop-out demos: a second card slides out beside the panel and plays one piece of the product on a loop
+const demo=$('demo');let dT=[],dCur=null;
+const H={},DEMO_AT={problem:{h:H,p:{1:'atsform'}},jobs:{h:H,p:{3:'sync'}},tidy:{h:H,p:{0:'tidy',1:'rewrite'}},site:{h:H,p:{0:'search',2:'travel',3:'views'}},landing:{h:H,p:{2:'campaign'}},apply:{h:H,p:{3:'form'}},ats:{h:H,p:{1:'status'}},boards:{h:H,p:{2:'feed'}},indeed:{h:H,p:{0:'indeed'}},google:{h:H,p:{0:'gfj'}},ai:{h:H,p:{0:'chat'}},dash:{h:H,p:{3:'dash'}},pool:{h:H,p:{1:'pool'}}}; // one trigger per demo per card
+const typeIn=(el,text,at,t0,dur)=>{at(t0,()=>el.parentNode.classList.add('typing'));[...text].forEach((_,i)=>at(t0+dur*(i+1)/text.length,()=>el.textContent=text.slice(0,i+1)));at(t0+dur+150,()=>el.parentNode.classList.remove('typing'))};
+const jr=(t0,t1,p0,p1,r0)=>`<div class="d-jr"><div class="d-sw d-jt"><span class="o">${t0}</span><span class="n">${t1}</span></div><div class="d-jm"><div class="d-sw"><span class="o">${p0}</span><span class="n"><i class="pay">${p1}</i></span></div><div class="d-sw"><span class="o">${r0}</span><span class="n"><i>Yorkshire and the Humber</i></span></div></div></div>`;
+const DEMOS={
+ form:{t:'The short form, on a phone',len:12500,
+  html:`<div class="d-ph s1"><div class="d-top"><b>Night Care Assistant</b><span class="d-step">Step 1 of 2</span></div><div class="d-prog"><i></i></div><div class="d-views">
+   <div class="d-v v1"><small>Before you apply</small><div class="d-q"><b>Do you have the right to work in the UK?</b><div class="d-ch"><span>Yes</span><span>No</span></div></div><div class="d-q"><b>Can you work night shifts?</b><div class="d-ch"><span>Yes</span><span>No</span></div></div></div>
+   <div class="d-v v2"><small>Your details</small><div class="d-f"><small>Name</small><span></span></div><div class="d-f"><small>Email</small><span></span></div><div class="d-cv">Add your CV</div><div class="d-send">Send application</div></div>
+   <div class="d-v v3 d-mid"><div class="d-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Application sent</b><small>Thanks, Sam. We’ll be in touch.</small></div></div></div>`,
+  run(el,cap,at){const ph=el.querySelector('.d-ph'),q=el.querySelectorAll('.d-ch'),f=el.querySelectorAll('.d-f span'),st=c=>ph.className='d-ph '+c;
+   cap('A few quick questions come first, so nobody fills in a form for a job they can’t do.');
+   at(1300,()=>q[0].children[0].classList.add('on'));at(2500,()=>q[1].children[0].classList.add('on'));
+   at(3500,()=>{st('s2');el.querySelector('.d-step').textContent='Step 2 of 2';cap('Then the details. No account, no password, no leaving the page.')});
+   typeIn(f[0],'Sam Taylor',at,4200,700);typeIn(f[1],'sam.taylor@example.com',at,5300,1100);
+   at(7000,()=>{const c=el.querySelector('.d-cv');c.classList.add('done');c.textContent='Sam-Taylor-CV.pdf added';cap('A CV added straight from the phone.')});
+   at(8300,()=>el.querySelector('.d-send').classList.add('press'));
+   at(8700,()=>{st('s3');cap('Sent. It lands in the Aplify dashboard, or goes straight on into the ATS.')})}},
+ tidy:{t:'Three jobs, tidied as they arrive',len:13000,
+  html:`<div class="d-jl">${jr('HCA - NIGHTS (REF 00482) **URGENT**','Night Care Assistant','£12.60ph + enhancements','£12.60 an hour','W. Yorks')+jr('Snr Support Wkr x2 - LS8','Senior Support Worker','up to 27k','Up to £27,000 a year','West Yorkshire')+jr('RGN (Days) BANK','Registered Nurse, days','£19.50-£21 p/h','£19.50 to £21.00 an hour','Yorkshire & Humber')}</div>`,
+  run(el,cap,at){const r=el.querySelectorAll('.d-jr');
+   cap('Three jobs as they arrive from the ATS. Three ways of writing the pay, three names for one region.');
+   r.forEach((x,i)=>{at(2600+i*1700,()=>x.classList.add('scan'));at(3300+i*1700,()=>{x.classList.remove('scan');x.classList.add('done')})});
+   at(3300,()=>cap('Aplify rewrites each one as it comes in.'));
+   at(7600,()=>cap('Same facts, written one way: titles people search for, pay as a clean figure, one region name.'))}}
+};
+
+const $1=(el,q)=>el.querySelector(q),$$=(el,q)=>[...el.querySelectorAll(q)];
+const pill=(t,c='')=>`<span class="d-pill ${c}">${t}</span>`;
+const row=(t,m,p='',c='')=>`<div class="d-row ${c}"><b>${t}</b>${m?`<small>${m}</small>`:''}${p?`<div class="d-pills">${p}</div>`:''}</div>`;
+const fld=l=>`<div class="d-f"><small>${l}</small><span></span></div>`;
+const tap=(b,at,t)=>{at(t,()=>b.classList.add('press'));at(t+350,()=>b.classList.remove('press'))};
+Object.assign(DEMOS,{
+ atsform:{k:'What people face today',t:'The usual ATS application',len:15500,
+  html:`<div class="d-ph ats s1"><div class="d-top"><b>Night Care Assistant</b><span class="d-step">Not started</span></div><div class="d-prog"><i></i></div><div class="d-views">
+   <div class="d-v v1"><small>Create an account to apply</small>${fld('Email')}${fld('Choose a password')}<div class="d-btn g">Create account</div></div>
+   <div class="d-v v2 d-mid"><div class="d-tick g"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div><b>Check your email</b><small>Click the link we sent you, then sign in to start.</small></div>
+   <div class="d-v v3"><small class="pg">Personal details</small><div class="d-f"><div class="d-sk" style="width:60%"></div></div><div class="d-f"><div class="d-sk" style="width:80%"></div></div><div class="d-f"><div class="d-sk" style="width:45%"></div></div><div class="d-btn g">Save and continue</div></div></div></div>`,
+  run(el,cap,at){const ph=$1(el,'.d-ph'),st=$1(el,'.d-step'),f=$$(el,'.v1 .d-f span'),pg=$1(el,'.pg'),P=['Personal details','Address history','Employment history','Education','References','Equal opportunities','Declarations'];
+   cap('First, a registration wall: an account and a password before a single question.');
+   typeIn(f[0],'sam.taylor@example.com',at,900,1000);typeIn(f[1],'••••••••••',at,2300,700);
+   tap($1(el,'.v1 .d-btn'),at,3400);
+   at(3900,()=>{ph.className='d-ph ats s2';st.textContent='Account created';cap('Then off to their inbox, to prove the email address is real.')});
+   at(6800,()=>{ph.className='d-ph ats s3';cap('Then the form itself: page after page, asking for what is already on the CV.')});
+   P.forEach((p,i)=>at(6800+i*850,()=>{pg.textContent=p;st.textContent=`Step ${i+1} of 179`;ph.style.setProperty('--w',(1+(i+1)/179*100)+'%')}));
+   at(12900,()=>cap('Most people have given up by now, and nobody knows which advert they came from.'))}},
+ sync:{t:'Jobs keep themselves up to date',len:13500,
+  html:`<div class="d-card"><div class="d-lab">Jobs from the ATS<span class="d-pill">Last checked 02:00</span></div>${row('Night Care Assistant','Leeds')+row('Senior Support Worker','Bradford')+row('Registered Nurse, days','Wakefield')+row('Activities Coordinator','Leeds','','gone')}</div>`,
+  run(el,cap,at){const p=$1(el,'.d-lab .d-pill'),r=$$(el,'.d-row');
+   cap('Aplify checks the ATS on a schedule. Nobody copies, pastes or uploads a thing.');
+   at(2300,()=>{p.textContent='Checking the ATS';p.className='d-pill b'});
+   at(3800,()=>{r[3].classList.remove('gone');r[3].insertAdjacentHTML('beforeend','<div class="d-pills"><span class="d-pill l">New in the ATS</span></div>');cap('A new job appears in the ATS, so it appears here.')});
+   at(6400,()=>{r[1].insertAdjacentHTML('beforeend','<div class="d-pills"><span class="d-pill r">Closed in the ATS</span></div>');cap('A job closes in the ATS, so it comes down everywhere.')});
+   at(8300,()=>r[1].classList.add('gone'));
+   at(9300,()=>{p.textContent='Up to date';p.className='d-pill l'})}},
+ rewrite:{t:'One advert, rewritten in the company’s voice',len:15500,
+  html:`<div class="d-card"><div class="d-lab">As it arrives</div><div class="d-raw">HCA REQUIRED - NIGHTS - LEEDS. 36hrs. Must have NVQ2. £12.60ph + enhancements. Uniform provided, paid breaks. APPLY ASAP!!! Ref 00482</div><div class="d-lab d-in">After Aplify</div><b class="d-h d-in">Night Care Assistant</b><p class="d-p d-in">Night shifts caring for residents at our Leeds home. 36 hours a week, £12.60 an hour plus enhancements.</p><p class="d-p d-in"><b>You’ll need</b> an NVQ Level 2. <b>You’ll get</b> paid breaks and your uniform provided.</p><div class="d-evp d-in"><small>Employer promise, in the house voice</small>Here, the people who care are cared for too.</div></div>`,
+  run(el,cap,at){cap('An advert as HR typed it: capitals, codes and the pay lost in the middle.');
+   at(2600,()=>{$1(el,'.d-raw').classList.add('dim');cap('Aplify rewrites it, in a set structure and the company’s tone of voice.')});
+   $$(el,'.d-in').forEach((x,i)=>at(2900+i*1100,()=>x.classList.add('on')));
+   at(7700,()=>cap('The employer promise is woven in, using the words the company wants used.'));
+   at(11200,()=>cap('Every fact comes from the original. Nothing is invented.'))}},
+ search:{t:'Search by job and by place',len:13000,
+  html:`<div class="d-card"><div class="d-2">${fld('What')}${fld('Where')}</div><div class="d-pills d-in sug">${pill('Leeds, West Yorkshire','b')+pill('Leeds LS8')}</div><div class="d-btn">Search</div>${row('Night Care Assistant','£12.60 an hour, full time',pill('2.1 miles away','b'),'d-in')+row('Senior Care Assistant','£13.75 an hour, part time',pill('3.4 miles away','b'),'d-in')}</div>`,
+  run(el,cap,at){const f=$$(el,'.d-f span'),sg=$1(el,'.sug');
+   cap('People type what they would say out loud: a job, and a place.');
+   typeIn(f[0],'care assistant',at,800,900);typeIn(f[1],'Lee',at,2300,400);
+   at(3000,()=>{sg.classList.add('on');cap('Places are suggested as they type, by town or by postcode.')});
+   at(4800,()=>{f[1].textContent='Leeds';sg.classList.remove('on')});
+   tap($1(el,'.d-btn'),at,5500);
+   $$(el,'.d-row').forEach((x,i)=>at(6100+i*350,()=>x.classList.add('on')));
+   at(6100,()=>cap('The nearest jobs come first, with the miles shown on every one.'))}},
+ travel:{t:'Travel time, not only distance',len:14500,
+  html:`<div class="d-card"><div class="d-lab">Travel time by</div><div class="d-pills modes">${['Distance','Car','Public transport','Walk','Cycle'].map((x,i)=>pill(x,i?'':'k')).join('')}</div>${row('Night Care Assistant','Leeds LS8',pill('2.1 miles','b tt'))+row('Senior Care Assistant','Leeds LS12',pill('3.4 miles','b tt'))+row('Activities Coordinator','Morley LS27',pill('5.8 miles','b tt'))}</div>`,
+  run(el,cap,at){const m=$$(el,'.modes .d-pill'),t=$$(el,'.tt'),D=[['2.1 miles','3.4 miles','5.8 miles'],['9 min · 2.1 miles','14 min · 3.4 miles','16 min · 5.8 miles'],['24 min · 2.1 miles','41 min · 3.4 miles','38 min · 5.8 miles'],0,['12 min · 2.1 miles','19 min · 3.4 miles','31 min · 5.8 miles']],
+    pick=(ms,i,c)=>at(ms,()=>{m.forEach((x,j)=>x.className='d-pill '+(j===i?'k':''));t.forEach((x,j)=>x.textContent=D[i][j]);cap(c)});
+   cap('Miles alone don’t tell someone how long the trip to work takes.');
+   pick(2800,1,'They pick how they travel, and every job shows the minutes.');
+   pick(6200,2,'By public transport the picture changes. The second-nearest job is now the longest trip.');
+   pick(9800,4,'Car, public transport, walking or cycling: people judge a job by the journey they would really make.')}},
+ views:{t:'List, grid or map',len:12500,
+  html:`<div class="d-ph vw s1"><div class="d-top"><b>Jobs near Leeds</b><span>In the client’s branding</span></div><div class="d-seg"><span class="on">List</span><span>Grid</span><span>Map</span></div><div class="d-views">
+   <div class="d-v v1">${row('Night Care Assistant','Leeds · 2.1 miles away')+row('Senior Care Assistant','Leeds · 3.4 miles away')+row('Activities Coordinator','Morley · 5.8 miles away')}</div>
+   <div class="d-v v2"><div class="d-grid">${row('Night Care Assistant','2.1 miles')+row('Senior Care Assistant','3.4 miles')+row('Activities Coordinator','5.8 miles')+row('Registered Nurse, days','7.2 miles')}</div></div>
+   <div class="d-v v3"><div class="d-map"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><path d="M-10 60C80 40,140 120,310 90M70 -10C90 80,60 140,110 210M200 -10C180 70,240 130,220 210M-10 160C90 140,200 190,310 150" fill="none" stroke="#fff" stroke-width="7"/><g class="pin"><circle cx="92" cy="74" r="16" fill="#0e0a10"/><text x="92" y="79" text-anchor="middle" fill="#f3f0e8" font-size="14" font-weight="700">5</text></g><circle class="pin" style="transition-delay:.15s" cx="205" cy="98" r="9" fill="#2563c9" stroke="#fff" stroke-width="3"/><circle class="pin" style="transition-delay:.3s" cx="150" cy="150" r="9" fill="#2563c9" stroke="#fff" stroke-width="3"/><circle class="pin" style="transition-delay:.45s" cx="250" cy="45" r="9" fill="#2563c9" stroke="#fff" stroke-width="3"/></svg></div></div></div></div>`,
+  run(el,cap,at){const ph=$1(el,'.d-ph'),sg=$$(el,'.d-seg span'),go=(n)=>{ph.className='d-ph vw s'+n;sg.forEach((x,i)=>x.classList.toggle('on',i===n-1))};
+   cap('The same results, three ways to look at them. A list first.');
+   at(3300,()=>{go(2);cap('A grid, for browsing on a bigger screen.')});
+   at(6600,()=>{go(3);cap('And a map, with nearby jobs grouped into pins. The map is an add-on, switched on per client.')})}},
+ campaign:{t:'From the advert to the application',len:14500,
+  html:`<div class="d-ph cg s1"><div class="d-top"><b class="hd">On Facebook</b><span class="d-pill src">Source not known yet</span></div><div class="d-prog"><i></i></div><div class="d-views">
+   <div class="d-v v1"><div class="d-pills">${pill('Sponsored','k')}</div><div class="d-img"></div><b class="d-h">Nurses wanted in Leeds</b><div class="d-btn">See the jobs</div></div>
+   <div class="d-v v2"><small>Only the jobs this campaign is about</small>${row('Registered Nurse, days','Leeds · £19.50 to £21.00 an hour')+row('Registered Nurse, nights','Leeds · £21.00 to £23.00 an hour')}<div class="d-btn">Apply</div></div>
+   <div class="d-v v3"><small>In the recruiter dashboard</small>${row('Sam Taylor','Applied for Registered Nurse, days',pill('Facebook','b')+pill('Nurses in Leeds advert','b'),'hot')}</div></div></div>`,
+  run(el,cap,at){const ph=$1(el,'.d-ph'),hd=$1(el,'.hd'),src=$1(el,'.src');
+   cap('A social advert, paid for by the campaign.');
+   tap($1(el,'.v1 .d-btn'),at,2500);
+   at(3000,()=>{ph.className='d-ph cg s2';hd.textContent='Landing page';src.textContent='From: Facebook advert';src.className='d-pill b src';cap('It opens a landing page with only the matching live jobs. Aplify notes which advert sent them.')});
+   tap($1(el,'.v2 .d-btn'),at,6700);
+   at(7200,()=>{ph.className='d-ph cg s3';hd.textContent='Application';cap('The source stays with the person, right through to the application.')})}},
+ status:{t:'Kept in step with the ATS',len:14500,
+  html:`<div class="d-card sm"><div class="d-two"><div class="d-lab">Aplify</div><i></i><div class="d-lab">The client’s ATS</div><div class="d-row tall a"><b>Sam Taylor</b><small>CV and answers</small><div class="d-pills"><span class="d-pill b">Applied</span></div></div><svg class="d-arr" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><div class="d-row tall t d-in"><b>Sam Taylor</b><small>CV and answers</small><div class="d-pills"><span class="d-pill">New applicant</span></div></div></div></div>`,
+  run(el,cap,at){const a=$1(el,'.a .d-pill'),t=$1(el,'.t .d-pill'),ar=$1(el,'.d-arr'),set=(p,x,c)=>{p.textContent=x;p.className='d-pill '+c},fl=(ms,c)=>{at(ms,()=>ar.setAttribute('class','d-arr '+c));at(ms+1100,()=>ar.setAttribute('class','d-arr'))};
+   cap('Someone applies through Aplify Apply.');
+   fl(1800,'f');at(2500,()=>{$1(el,'.t').classList.add('on');cap('The person, their CV and their answers land in the ATS, as if they had applied there.')});
+   at(5600,()=>{set(t,'Shortlisted','b');cap('The recruiter carries on working in the ATS.')});
+   fl(6500,'back');at(7300,()=>{set(a,'Shortlisted','b');cap('Progress comes back out, so Aplify knows who was shortlisted.')});
+   at(9900,()=>set(t,'Hired','l'));fl(10500,'back');
+   at(11200,()=>{set(a,'Hired','l');cap('And who was hired, which shows which advert really worked.')})}},
+ feed:{t:'One job, each board’s own layout',len:12500,
+  html:`<div class="d-card">${row('Night Care Assistant','£12.60 an hour · Leeds LS8',pill('Rewritten advert','b'))}<div class="d-row tall d-in"><div class="d-lab">Feed for job board A</div><pre class="d-code">title      Night Care Assistant
+salary     12.60 per hour
+location   Leeds, LS8</pre></div><div class="d-row tall d-in"><div class="d-lab">Feed for job board B</div><pre class="d-code">JobTitle   Night Care Assistant
+PayFrom    12.60
+PayPeriod  Hourly
+Postcode   LS8</pre></div></div>`,
+  run(el,cap,at){const r=$$(el,'.d-in');cap('One tidied job, held once in Aplify.');
+   at(2300,()=>{r[0].classList.add('on');cap('Each board gets the field names and the order it asks for.')});
+   at(4300,()=>r[1].classList.add('on'));
+   at(7200,()=>cap('The same facts go into every feed, so pay and location match wherever the job appears.'))}},
+ indeed:{k:'Being built',t:'Where Indeed’s Apply button leads',len:13500,
+  html:`<div class="d-card"><div class="d-lab">The job on Indeed</div>${row('Night Care Assistant','Leeds · exactly as the ATS sent it')}<div class="d-btn">Apply on company site</div><div class="d-lab">Aplify apply link<span class="d-tog"></span></div><div class="d-lab">Where the button leads</div><div class="d-sw dest"><div class="d-row o"><b>The long ATS form</b><small>Create an account, then page after page</small></div><div class="d-row n hot"><b>Aplify Apply</b><small>The short form, on the client’s own site</small></div></div></div>`,
+  run(el,cap,at){const b=$1(el,'.d-btn');cap('Indeed takes the job straight from the ATS, so its Apply button leads to the long form.');
+   tap(b,at,2000);
+   at(4400,()=>{$1(el,'.d-tog').classList.add('on');cap('Aplify changes one thing: where that button goes.')});
+   at(5100,()=>$1(el,'.dest').classList.add('done'));tap(b,at,6400);
+   at(8200,()=>cap('The job itself stays exactly as the ATS sent it. Indeed has approved Aplify to do this.'))}},
+ gfj:{t:'Into Google’s jobs box',len:13500,
+  html:`<div class="d-card"><div class="d-lab">Hidden labels on the job page</div><div class="d-pills tags">${['Title','Pay','Place','Employer'].map(x=>pill(x)).join('')}</div>${fld('Google search')}<div class="d-row tall d-in"><div class="d-lab">Jobs</div><b>Night Care Assistant</b><small>The client’s name · Leeds · £12.60 an hour</small><div class="d-pills">${pill('Apply on the careers site','b')}</div><div class="d-sk" style="width:70%;margin-top:6px"></div><div class="d-sk" style="width:50%"></div></div></div>`,
+  run(el,cap,at){cap('Every job page carries hidden labels that tell Google what the job is.');
+   $$(el,'.tags .d-pill').forEach((x,i)=>at(900+i*450,()=>x.classList.add('b')));
+   at(3600,()=>cap('Someone searches Google for work nearby.'));
+   typeIn($1(el,'.d-f span'),'care assistant jobs near me',at,3900,1300);
+   at(5900,()=>{$1(el,'.d-in').classList.add('on');cap('The job can appear in Google’s jobs box, above the normal results. This is an illustration.')})}},
+ chat:{k:'Groundwork live, more planned',t:'Asked in an AI assistant',len:14000,
+  html:`<div class="d-card sm"><div class="d-lab">An AI assistant</div><div class="d-bub q d-in"></div><div class="d-bub a d-in"></div><div class="d-pills d-in lk">${pill('Apply on the employer’s careers site','b')}</div></div>`,
+  run(el,cap,at){const q=$1(el,'.q'),a=$1(el,'.a'),Q='Are there any night care jobs near Leeds?',A='Yes. There is a Night Care Assistant role in Leeds LS8 paying £12.60 an hour.'.split(' ');
+   cap('People are starting to ask AI tools to find them a job.');
+   at(700,()=>q.classList.add('on'));[...Q].forEach((_,i)=>at(800+i*35,()=>q.textContent=Q.slice(0,i+1)));
+   at(2900,()=>{a.classList.add('on');a.textContent='…';cap('The assistant reads the same labelled job pages that Google reads.')});
+   A.forEach((_,i)=>at(4300+i*140,()=>a.textContent=A.slice(0,i+1).join(' ')));
+   at(7300,()=>{$1(el,'.lk').classList.add('on');cap('Clear titles, real pay and exact places make a job easy to recommend. This is an illustration.')})}},
+ dash:{t:'A status change, and the candidate hears',len:13500,
+  html:`<div class="d-card"><div class="d-lab">Applications<span class="d-pill">2 new</span></div>${row('Sam Taylor','Night Care Assistant',pill('New','st')+pill('Facebook')+pill('2.1 miles'))+row('Alex Morgan','Senior Care Assistant',pill('New')+pill('Indeed')+pill('6.4 miles'))}<div class="d-toast d-in"><small>Email sent to Sam, in the client’s branding</small>Good news, Sam. You’re through to the next stage, and we’ll call you this week.</div></div>`,
+  run(el,cap,at){const r=$1(el,'.d-row'),p=$1(el,'.st');cap('Every application in one list, with where it came from and how far away the person lives.');
+   at(3200,()=>r.classList.add('hot'));
+   at(4100,()=>{p.textContent='Shortlisted';p.className='d-pill l';cap('A recruiter moves Sam to shortlisted.')});
+   at(5800,()=>{$1(el,'.d-toast').classList.add('on');cap('Sam gets an email straight away, in the client’s own voice. Nobody is left wondering.')})}},
+ pool:{k:'Ready to launch',t:'Search the pool in plain words',len:13500,
+  html:`<div class="d-card">${fld('Search the talent pool')}${row('Alex Morgan','Staff nurse · applied twice',pill('4 miles away','b')+pill('Nights','b'),'d-in')+row('Jo Bennett','Registered nurse (RGN) · applied once',pill('7 miles away','b')+pill('Nights and weekends','b'),'d-in')}<div class="d-evp d-in"><small>Matched by meaning</small>“Nurses” found a staff nurse and an RGN.</div></div>`,
+  run(el,cap,at){cap('Past applicants who chose to stay in touch, with their consent recorded.');
+   typeIn($1(el,'.d-f span'),'Nurses within 10 miles who can work nights',at,1300,1900);
+   $$(el,'.d-row').forEach((x,i)=>at(3800+i*400,()=>x.classList.add('on')));
+   at(3800,()=>cap('A recruiter asks in plain words and gets the people who fit.'));
+   at(6600,()=>{$1(el,'.d-evp').classList.add('on');cap('It matches on meaning, not only on keywords.')})}}
+});
+function dClear(){dT.forEach(clearTimeout);dT=[]}
+function closeDemo(){dClear();dCur=null;demo.classList.add('shut');$('scrim').classList.remove('on');document.querySelectorAll('[data-demo].open').forEach(e=>e.classList.remove('open'))}
+function openDemo(id,src){
+  if(dCur===id&&src&&src.classList.contains('open')){closeDemo();return}
+  closeDemo();dCur=id;const d=DEMOS[id];
+  demo.innerHTML=`<button class="x" aria-label="Close">&times;</button><small class="dk">${d.k||'See it working'}</small><h3>${d.t}</h3><div class="dstage"></div><p class="dcap"></p><button class="replay">Replay</button>`;
+  const stg=demo.querySelector('.dstage'),capEl=demo.querySelector('.dcap'),at=(ms,fn)=>dT.push(setTimeout(fn,ms));
+  const play=()=>{dClear();stg.innerHTML=d.html;d.run(stg,t=>capEl.textContent=t,at);at(d.len,play)};
+  demo.querySelector('.x').onclick=closeDemo;demo.querySelector('.replay').onclick=play;
+  demo.classList.remove('shut');$('scrim').classList.add('on');if(src)src.classList.add('open');play();
+}
+$('scrim').onclick=closeDemo;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dCur){closeDemo();e.stopImmediatePropagation()}},true);
+
 // cover
 const cover=$('cover');
 $('cv-logo').innerHTML=logoHTML;
@@ -679,6 +997,7 @@ function startTour(){
 }
 function showCover(){show(0);cover.hidden=false;cover.style.clipPath='';void cover.offsetWidth;cover.classList.remove('go')}
 $('cv-start').onclick=startTour;
+{const art=document.querySelector('.cv-art');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(function f(){const out=art.classList.toggle('out');setTimeout(f,out?5500:6500)},3500)}
 document.querySelector('.bar.top .logo').onclick=showCover;
 world.style.transition='none';show(0);requestAnimationFrame(()=>requestAnimationFrame(()=>world.style.transition=''));
 </script>
