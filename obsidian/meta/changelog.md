@@ -10,6 +10,12 @@ This is a human-curated log — not a mirror of `git log`.
 
 ## 2026-12-15
 
+- **CRISP, SonicJobs' geometry.** Their container (full width less 24px,
+  capped at 1376), their exact fluid type scale, measures and rhythm; no
+  narrow headline limits; section hairlines; "Where it goes wrong" and "How
+  it works" rebuilt on their "stakes" and "blind spot" structures; a logo
+  carousel with five clients; sector-neutral wording and sample jobs. See
+  [[crisp-option]].
 - **CRISP, Aplify's own colours.** Blue moves to `#3268d8` (the Playbook
   blue, deepened to clear AA) for actions; Aplify violet `#5b4ee0` joins as
   the second colour, for outcomes. The gradient is now blue into violet.

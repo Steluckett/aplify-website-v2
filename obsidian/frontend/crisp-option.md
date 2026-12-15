@@ -44,6 +44,42 @@ src/app/classic/page.tsx     The Aurora page, for comparison
 | Radii | pill · 16 · 12 · 8 | the same |
 | Shadows, gradients | none | none, except blue into violet once per page |
 
+## Structure: SonicJobs' own geometry (third pass, 15 Dec 2026)
+
+Stephen: headlines were held too narrow, the page didn't fill the screen,
+and the structure hadn't been followed closely enough. Read straight from
+their CSS and DOM this time:
+
+- **Container** `mx-auto w-[calc(100%-48px)] max-w-[1376px]`, 32px less on
+  phones (`w-[calc(100%-32px)]` at ≤761px). So the page runs edge to edge
+  minus 24px until 1424px wide. Ours: `Container` with
+  `--raw-crisp-margin` (1.5rem, 1rem on phones).
+- **Type scale** is theirs exactly: display `clamp(42px, 21.6px + 5.23vw,
+  112px)`, section heads (their text-h1) `clamp(36px, 19.7px + 4.19vw,
+  92px)`, feature heads `…77.8px`, card titles `…38px`, lead
+  `clamp(16px, 15.1px + .22vw, 19px)`, panel statement `…62px`.
+- **Measures**: section heads to 1120 of 1376, leads to 760, card titles 330.
+  Display and statements run the full width. No narrower limits at call
+  sites (the old `max-w-[16ch]`/`[18ch]` are gone), and headings use
+  `text-wrap: pretty`, not `balance`, which had been shortening every line.
+- **Rhythm**: eyebrow → head 22px, head → lead 28px, intro → content 76px
+  (42 on phones); sections 124px (72 on phones), each after the hero with a
+  hairline across its top.
+- **"Where it goes wrong"** follows their "The stakes": two columns ruled top
+  and bottom, each a small product window (chrome bar, steps, chrome footer),
+  then a boxed panel with the two journeys as one-line flows over a
+  full-width statement on the grey.
+- **"How it works"** follows "The blind spot": progress tracks in their own
+  row (2px, 7px apart), cards 18px below, min-height 310, 32px padding, label,
+  title 58px down, a 14px line, arrow 24px from the bottom-right.
+- **Logos**: a slow carousel (`logo-marquee.tsx`, a looping linear spring,
+  paused on hover and off screen, still under reduced motion) with all five
+  clients, sized by area so stacked and wide lockups weigh the same. Voyage
+  Care and Caring Homes added on Stephen's say-so, 15 Dec 2026.
+- **Not care-only**: the label reads "Trusted by UK employers who hire at
+  scale", and the sample jobs mix sectors (warehouse, customer service,
+  support work).
+
 ## Colour: Aplify's own, two jobs (15 Dec 2026)
 
 Stephen's steer: away from SonicJobs, Aplify's palette, a couple of usable

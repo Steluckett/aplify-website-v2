@@ -9,7 +9,10 @@ import type { Tags } from "@/types/springs";
  * SonicJobs does: big light type, grey running copy, lots of air.
  */
 
-/** The 1376px container with the fluid side margin. */
+/**
+ * SonicJobs' container: the full width less a 24px margin each side (16px on
+ * phones), capped at 1376px. It fills the screen up to 1424px wide.
+ */
 export const Container = ({
   children,
   className = "",
@@ -18,7 +21,7 @@ export const Container = ({
   className?: string;
 }) => (
   <div
-    className={`mx-auto w-full max-w-[calc(var(--container-crisp)+2*var(--spacing-crisp-margin))] px-crisp-margin ${className}`}
+    className={`mx-auto w-[calc(100%-2*var(--spacing-crisp-margin))] max-w-crisp ${className}`}
   >
     {children}
   </div>
@@ -37,7 +40,10 @@ export const Grid = ({
   </div>
 );
 
-/** A full-width band with the section padding. `tone="band"` is the grey. */
+/**
+ * A full-width section: the section padding, and a hairline across its top,
+ * as every SonicJobs section after the hero has. `tone="band"` is the grey.
+ */
 export const Band = ({
   id,
   children,
@@ -55,7 +61,7 @@ export const Band = ({
   <section
     id={id}
     aria-label={label}
-    className={`py-crisp-section ${tone === "band" ? "bg-crisp-band" : "bg-crisp-ground"} ${className}`}
+    className={`border-t border-crisp-rule py-crisp-section ${tone === "band" ? "bg-crisp-band" : "bg-crisp-ground"} ${className}`}
   >
     {children}
   </section>
@@ -68,7 +74,7 @@ export const Band = ({
  */
 export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <Reveal variant="fade">
-    <p className="mb-6 text-crisp-small font-medium tracking-crisp-caps text-crisp-muted uppercase">
+    <p className="mb-crisp-rhythm-eyebrow text-crisp-small font-medium tracking-crisp-caps text-crisp-muted uppercase">
       {children}
     </p>
   </Reveal>
@@ -175,6 +181,11 @@ export const FeatureList = ({
  * The section heading. Static (no text engine), so it takes the measured
  * 0.96 leading. `muted` is the grey second sentence SonicJobs uses on its
  * closing statements.
+ *
+ * WIDTH (Stephen, 15 Dec 2026: "we're restricting headline widths a lot. We
+ * don't need to."). A section head runs to 1120 of the 1376 container, as
+ * SonicJobs' do; display and statement sizes run the full width. Don't pass
+ * a narrower max-width at the call site.
  */
 export const Heading = ({
   children,
@@ -186,19 +197,20 @@ export const Heading = ({
   children: ReactNode;
   muted?: ReactNode;
   tag?: Tags;
-  size?: "display" | "head" | "statement";
+  size?: "display" | "head" | "feature" | "statement";
   className?: string;
 }) => {
   const Tag = tag as ElementType;
   const sizes = {
     display: "text-crisp-display",
-    head: "text-crisp-head",
+    head: "text-crisp-head max-w-crisp-measure-head",
+    feature: "text-crisp-feature",
     statement: "text-crisp-statement",
   } as const;
   return (
     <Reveal variant="up">
       <Tag
-        className={`${sizes[size]} leading-crisp-display font-normal tracking-crisp-display text-balance text-crisp-ink ${className}`}
+        className={`${sizes[size]} leading-crisp-display font-normal tracking-crisp-display text-crisp-ink ${className}`}
       >
         {children}
         {muted ? (
@@ -212,7 +224,7 @@ export const Heading = ({
   );
 };
 
-/** Running copy beside or under a heading: large, grey, short lines. */
+/** The lead under a heading: 16-19px grey, to 760px, 28px below the head. */
 export const Lead = ({
   children,
   className = "",
@@ -222,7 +234,7 @@ export const Lead = ({
 }) => (
   <Reveal variant="up" delay={80}>
     <p
-      className={`max-w-[38rem] text-crisp-body leading-crisp-body text-crisp-muted ${className}`}
+      className={`mt-crisp-rhythm-lead max-w-crisp-measure-lead text-crisp-body leading-crisp-body text-crisp-muted ${className}`}
     >
       {children}
     </p>

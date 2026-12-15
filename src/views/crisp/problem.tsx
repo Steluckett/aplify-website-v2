@@ -1,8 +1,6 @@
-import Image from "next/image";
-
 import { Inview } from "@/components/animation/springs/in-view";
 import { Reveal } from "@/components/ui/reveal";
-import { crispCompare, crispLogos, crispProblem } from "@/data/content/crisp";
+import { crispCompare, crispProblem } from "@/data/content/crisp";
 
 import {
   Band,
@@ -10,39 +8,10 @@ import {
   CardLabel,
   Container,
   Eyebrow,
-  Grid,
   Heading,
   Lead,
   TagRow,
 } from "./primitives";
-
-/** Cleared client logos only (V2_HANDOVER §5), in greyscale, one quiet row. */
-export const CrispLogos = () => (
-  <section aria-label={crispLogos.label} className="pb-crisp-section">
-    <Container>
-      <Reveal variant="fade">
-        <p className="mb-8 text-crisp-label font-semibold tracking-crisp-label-wide text-crisp-muted uppercase">
-          {crispLogos.label}
-        </p>
-      </Reveal>
-      <Reveal variant="fade" delay={100}>
-        <ul className="flex flex-wrap items-center gap-x-14 gap-y-8">
-          {crispLogos.logos.map((l) => (
-            <li key={l.name} className="opacity-70 grayscale">
-              <Image
-                src={l.src}
-                alt={l.name}
-                width={Math.round(36 * l.ratio)}
-                height={36}
-                className="h-9 w-auto"
-              />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </Container>
-  </section>
-);
 
 /**
  * The completion problem, with the Brandon Trust line drawn across it. The
@@ -62,10 +31,10 @@ export const CrispProblem = () => {
     <Band tone="band" label={crispProblem.eyebrow}>
       <Container>
         <Eyebrow>{crispProblem.eyebrow}</Eyebrow>
-        <Heading className="max-w-[18ch]">{crispProblem.heading}</Heading>
-        <Lead className="mt-8">{crispProblem.body}</Lead>
+        <Heading>{crispProblem.heading}</Heading>
+        <Lead>{crispProblem.body}</Lead>
 
-        <figure className="mt-16 md:mt-24">
+        <figure className="mt-crisp-rhythm-content">
           <Reveal variant="fade">
             <figcaption className="mb-6 flex flex-wrap items-baseline justify-between gap-3 text-crisp-small text-crisp-muted">
               <span className="font-medium text-crisp-ink">{chart.title}</span>
@@ -119,67 +88,130 @@ export const CrispProblem = () => {
   );
 };
 
-/** The two journeys side by side, then the closing line in a panel. */
+/**
+ * One journey as SonicJobs draws its "Ask an LLM / Search the old way"
+ * columns: a label above a small product window, with a chrome bar at the
+ * top (the page it is on), the steps in the body, and a chrome bar at the
+ * foot carrying the verdict.
+ */
 const Journey = ({
   label,
+  window: title,
   steps,
   foot,
   tags,
   good,
 }: {
   label: string;
+  window: string;
   steps: readonly string[];
   foot: string;
   tags: readonly string[];
   good?: boolean;
 }) => (
-  <div
-    className={`flex h-full flex-col rounded-crisp-card border p-6 md:p-8 ${good ? "border-crisp-outcome bg-crisp-outcome-wash" : "border-crisp-rule bg-crisp-surface"}`}
-  >
-    <CardLabel tone={good ? "outcome" : "muted"}>{label}</CardLabel>
-    <ol className="mt-6 flex flex-col gap-2">
-      {steps.map((s, i) => (
-        <li
-          key={s}
-          className="flex items-center gap-3 rounded-crisp-panel bg-crisp-wash px-4 py-3 text-crisp-ui"
-        >
-          <span className="w-6 text-crisp-label font-semibold tracking-crisp-label text-crisp-muted tabular-nums">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className={good ? "text-crisp-ink" : "text-crisp-muted line-through decoration-crisp-rule"}>
-            {s}
-          </span>
-        </li>
-      ))}
-    </ol>
-    <div className="mt-auto flex flex-col gap-4 pt-8">
-      <p className="flex gap-3 text-crisp-ui text-crisp-ink">
-        <Bullet tone={good ? "outcome" : "accent"} />
-        {foot}
-      </p>
-      <TagRow items={tags} tone="outcome" />
+  <div className="flex h-full flex-col">
+    <p className={`mb-6 text-crisp-small font-medium ${good ? "text-crisp-outcome" : "text-crisp-muted"}`}>
+      {label}
+    </p>
+    <div
+      className={`flex flex-1 flex-col overflow-hidden rounded-crisp-card border bg-crisp-surface ${good ? "border-crisp-outcome" : "border-crisp-rule"}`}
+    >
+      <div className="flex min-h-16 items-center gap-3 border-b border-crisp-rule bg-crisp-band px-5 py-3.5">
+        <span aria-hidden className="flex gap-1.5">
+          <i className="size-2 rounded-full bg-crisp-wash-strong" />
+          <i className="size-2 rounded-full bg-crisp-wash-strong" />
+          <i className="size-2 rounded-full bg-crisp-wash-strong" />
+        </span>
+        <span className="text-crisp-small font-medium text-crisp-ink">{title}</span>
+      </div>
+      <ol className="flex flex-1 flex-col gap-2 p-5 md:p-6">
+        {steps.map((st, i) => (
+          <li
+            key={st}
+            className={`flex items-center gap-3 rounded-crisp-panel px-4 py-3 text-crisp-ui ${good ? "bg-crisp-outcome-wash" : "bg-crisp-wash"}`}
+          >
+            <span className="w-6 text-crisp-label font-semibold tracking-crisp-label text-crisp-muted tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className={good ? "text-crisp-ink" : "text-crisp-muted line-through decoration-crisp-rule"}>
+              {st}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2 border-t border-crisp-rule bg-crisp-band px-5 py-2.5">
+        <span className="flex items-center gap-2.5 text-crisp-label text-crisp-ink">
+          <Bullet tone={good ? "outcome" : "accent"} />
+          {foot}
+        </span>
+        <TagRow items={tags} tone="outcome" />
+      </div>
     </div>
   </div>
 );
 
+/** A journey's steps as one line of words with arrows: "Account → Password → …". */
+const Flow = ({
+  label,
+  flow,
+  good,
+}: {
+  label: string;
+  flow: readonly string[];
+  good?: boolean;
+}) => (
+  <div className="grid items-center gap-3 px-6 py-6 md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] md:gap-5 md:px-8 md:py-7">
+    <CardLabel tone={good ? "outcome" : "muted"}>{label}</CardLabel>
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-crisp-card font-medium text-crisp-muted">
+      {/* The last two steps share one unbreakable group, so the line can
+          never end with one step alone (the no-widow rule). */}
+      {[...flow.slice(0, -2).map((f) => [f]), flow.slice(-2)].map((group, gi, all) => (
+        <span key={group.join()} className="flex items-center gap-3 whitespace-nowrap">
+          {group.map((f, i) => (
+            <span key={f} className="flex items-center gap-3">
+              <span className={good ? "text-crisp-outcome" : ""}>{f}</span>
+              {gi < all.length - 1 || i < group.length - 1 ? <span aria-hidden>→</span> : null}
+            </span>
+          ))}
+        </span>
+      ))}
+    </p>
+  </div>
+);
+
+/**
+ * "Where it goes wrong", on SonicJobs' "The stakes" structure: the intro,
+ * then two columns ruled top and bottom, each a product window, then a boxed
+ * panel with the two journeys as one-line flows and the statement set full
+ * width underneath (grey, then the last sentence in ink).
+ */
 export const CrispCompare = () => (
   <Band id="apply" label={crispCompare.eyebrow}>
     <Container>
       <Eyebrow>{crispCompare.eyebrow}</Eyebrow>
-      <Heading className="max-w-[16ch]">{crispCompare.heading}</Heading>
-      <Grid className="mt-14 gap-y-4 md:mt-20">
-        <Reveal variant="up" className="col-span-12 md:col-span-6">
+      <Heading>{crispCompare.heading}</Heading>
+      <Lead>{crispCompare.lead}</Lead>
+
+      <div className="mt-crisp-rhythm-content grid border-y border-crisp-rule md:grid-cols-2">
+        <Reveal variant="up" className="py-8 md:border-r md:border-crisp-rule md:pr-8">
           <Journey {...crispCompare.left} />
         </Reveal>
-        <Reveal variant="up" delay={90} className="col-span-12 md:col-span-6">
+        <Reveal variant="up" delay={70} className="py-8 md:pl-8">
           <Journey {...crispCompare.right} good />
         </Reveal>
-      </Grid>
+      </div>
+
       <Reveal variant="up">
-        <div className="mt-4 rounded-crisp-card bg-crisp-band px-6 py-12 md:px-12 md:py-20">
-          <p className="max-w-[24ch] text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-muted">
+        <div className="mt-14 overflow-hidden rounded-crisp-card border border-crisp-rule">
+          <div className="grid md:grid-cols-2">
+            <div className="border-b border-crisp-rule md:border-r md:border-b-0">
+              <Flow label={crispCompare.left.label} flow={crispCompare.left.flow} />
+            </div>
+            <Flow label={crispCompare.right.label} flow={crispCompare.right.flow} good />
+          </div>
+          <p className="border-t border-crisp-rule bg-crisp-band px-6 pt-10 pb-12 text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-muted md:px-10 md:pt-12 md:pb-16">
             {crispCompare.statementMuted}{" "}
-            <span className="text-crisp-ink">{crispCompare.statement}</span>
+            <b className="font-normal text-crisp-ink">{crispCompare.statement}</b>
           </p>
         </div>
       </Reveal>

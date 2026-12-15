@@ -19,18 +19,18 @@ import {
  * rate" so the 85 → 30 can't be read as a completion rate.
  */
 export const CrispProof = () => (
-  <section id="proof" aria-labelledby="crisp-proof" className="py-crisp-section">
+  <section id="proof" aria-labelledby="crisp-proof" className="border-t border-crisp-rule py-crisp-section">
     <Container>
       <Reveal variant="rise">
         <div className="overflow-hidden rounded-crisp-card bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
-          <p className="text-crisp-small font-medium">{crispProof.eyebrow}</p>
+          <p className="text-crisp-small font-medium uppercase">{crispProof.eyebrow}</p>
           <h2
             id="crisp-proof"
-            className="mt-5 max-w-[16ch] text-crisp-head leading-crisp-display font-normal tracking-crisp-display"
+            className="mt-crisp-rhythm-eyebrow max-w-crisp-measure-head text-crisp-head leading-crisp-display font-normal tracking-crisp-display"
           >
             {crispProof.heading}
           </h2>
-          <Grid className="mt-14 gap-y-10 md:mt-20">
+          <Grid className="mt-crisp-rhythm-content gap-y-10">
             <dl className="col-span-12 grid grid-cols-2 gap-6 md:col-span-5">
               <div className="border-t border-crisp-action-ink/30 pt-4">
                 <dt className="text-crisp-small">{crispProof.label}</dt>
@@ -66,8 +66,8 @@ export const CrispAts = () => (
   <Band id="ats" label={crispAts.eyebrow}>
     <Container>
       <Eyebrow>{crispAts.eyebrow}</Eyebrow>
-      <Heading className="max-w-[18ch]">{crispAts.heading}</Heading>
-      <Grid className="mt-14 gap-y-4 md:mt-20">
+      <Heading>{crispAts.heading}</Heading>
+      <Grid className="mt-crisp-rhythm-content gap-y-4">
         {crispAts.cards.map((c, i) => (
           <Reveal key={c.title} variant="up" delay={i * 80} className="col-span-12 md:col-span-4">
             {/* The arrow is SonicJobs' card detail. It becomes a real link
@@ -87,7 +87,7 @@ export const CrispAts = () => (
       </Grid>
       <Reveal variant="up">
         <figure className="mt-4 rounded-crisp-card bg-crisp-band p-6 md:p-10">
-          <blockquote className="max-w-[46rem] text-crisp-body leading-crisp-body text-crisp-ink">
+          <blockquote className="max-w-crisp-measure-lead text-crisp-body leading-crisp-body text-crisp-ink">
             “{crispProof.secondQuote.quote}”
           </blockquote>
           <figcaption className="mt-4 text-crisp-small text-crisp-muted">
@@ -103,7 +103,7 @@ export const CrispAts = () => (
 export const CrispClose = () => (
   <section aria-label="Book a demo" className="border-t border-crisp-rule py-crisp-section">
     <Container>
-      <Heading size="display" muted={crispClose.muted} className="max-w-[16ch]">
+      <Heading size="display" muted={crispClose.muted}>
         {crispClose.line}
       </Heading>
       <Reveal variant="up" delay={120}>

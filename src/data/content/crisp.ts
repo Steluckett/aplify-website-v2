@@ -41,7 +41,7 @@ export const crispHero = unwidow({
   secondary: "See how it works",
   secondaryHref: "#how-it-works",
   device: {
-    context: "Care assistant · Leeds",
+    context: "Warehouse operative · Leeds",
     step: "Before you apply",
     /** Illustrative questions, from the product tour's demo. */
     questions: [
@@ -57,11 +57,16 @@ export const crispHero = unwidow({
 } as const);
 
 export const crispLogos = unwidow({
-  label: "Trusted by care and support providers across the UK",
+  /** Sector-neutral on purpose (Stephen, 15 Dec 2026): Aplify is for any
+   *  organisation that hires at volume, not only care. */
+  label: "Trusted by UK employers who hire at scale",
+  /** Voyage Care and Caring Homes added on Stephen's say-so, 15 Dec 2026. */
   logos: [
     { name: "Brandon Trust", src: "/assets/case-studies/brandon-lockup.png", ratio: 642 / 311 },
     { name: "Cygnet Group", src: "/assets/case-studies/cygnet.svg", ratio: 220 / 88 },
     { name: "HC-One", src: "/assets/case-studies/hc-one-mark.svg", ratio: 165 / 59 },
+    { name: "Voyage Care", src: "/assets/case-studies/voyage-care.png", ratio: 510 / 122 },
+    { name: "Caring Homes", src: "/assets/case-studies/caring-homes-careers.png", ratio: 1072 / 425 },
   ],
 } as const);
 
@@ -81,8 +86,11 @@ export const crispProblem = unwidow({
 export const crispCompare = unwidow({
   eyebrow: "Where it goes wrong",
   heading: "Candidates don't compare ATSs. They compare experiences.",
+  lead: "Every redirect is a moment to wonder whether this is still the right place. Most people find out on a phone, on a break.",
   left: {
     label: "The ATS way",
+    window: "Your ATS · apply",
+    flow: ["Account", "Password", "Email", "Form"],
     steps: [
       "Create an account",
       "Choose a password",
@@ -95,6 +103,8 @@ export const crispCompare = unwidow({
   },
   right: {
     label: "With Aplify Apply",
+    window: "Your careers site · apply",
+    flow: ["Questions", "Details", "CV", "Done"],
     steps: [
       "A few yes / no questions first",
       "Your details, on the same page",
@@ -119,7 +129,7 @@ export const crispHow = unwidow({
       short: "Tidied once, then sent to Google, AI search and the boards.",
       body: "Every job is collected from your ATS, tidied once by AI (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
       rows: [
-        { raw: "HCA - Nights (Band 3) REF 2231", clean: "Night care assistant" },
+        { raw: "WHSE OP - Nights (Grade 2) REF 2231", clean: "Night warehouse operative" },
         { raw: "£25,500-£26,100 pa pro rata", clean: "£12.60 an hour" },
         { raw: "W.Yorks / LDS / Leeds North", clean: "Leeds · 2.1 miles" },
       ],
@@ -130,9 +140,9 @@ export const crispHow = unwidow({
       short: "Nearest first, with the travel time, on your own site.",
       body: "A job search on your own careers site and campaign pages: search by job and place, nearest first, and the travel time by car, bus or on foot.",
       rows: [
-        { raw: "Night care assistant", clean: "12 min by car" },
-        { raw: "Senior support worker", clean: "18 min by bus" },
-        { raw: "Team leader", clean: "25 min walk" },
+        { raw: "Night warehouse operative", clean: "12 min by car" },
+        { raw: "Customer service adviser", clean: "18 min by bus" },
+        { raw: "Support worker", clean: "25 min walk" },
       ],
     },
     {

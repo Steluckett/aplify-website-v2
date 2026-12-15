@@ -7,7 +7,7 @@ import { Container, Grid } from "./primitives";
 import { TypedWord } from "./typed-word";
 
 /**
- * The hero. Copy on seven columns, the phone on five, as SonicJobs sets its
+ * The hero. Copy on eight columns, the phone on four, as SonicJobs sets its
  * headline beside a live graphic. The headline is the line Stephen chose on
  * 2026-11-05 ("You got them as far as Apply. Don't lose them there."), with
  * the last word typed and cycled. No eyebrow: SonicJobs opens straight on
@@ -15,10 +15,10 @@ import { TypedWord } from "./typed-word";
  * position line (see `app/page.tsx`).
  */
 export const CrispHero = () => (
-  <section aria-labelledby="crisp-hero" className="pt-16 pb-crisp-section md:pt-24">
+  <section aria-labelledby="crisp-hero" className="py-crisp-section">
     <Container>
       <Grid className="items-center gap-y-14">
-        <div className="col-span-12 lg:col-span-7">
+        <div className="col-span-12 lg:col-span-8">
           <Reveal variant="up">
             <h1
               id="crisp-hero"
@@ -33,7 +33,7 @@ export const CrispHero = () => (
             </h1>
           </Reveal>
           <Reveal variant="up" delay={120}>
-            <p className="mt-8 max-w-[36rem] text-crisp-body leading-crisp-body text-crisp-muted">
+            <p className="mt-crisp-rhythm-lead max-w-crisp-measure-lead text-crisp-body leading-crisp-body text-crisp-muted">
               {crispHero.standfirst}{" "}
               <strong className="font-medium text-crisp-ink">
                 {crispHero.standfirstStrong}
@@ -49,7 +49,7 @@ export const CrispHero = () => (
             </div>
           </Reveal>
         </div>
-        <div className="col-span-12 lg:col-span-5">
+        <div className="col-span-12 lg:col-span-4">
           <Reveal variant="rise" delay={150}>
             <ApplyDevice />
           </Reveal>

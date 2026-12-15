@@ -4,7 +4,8 @@ import { CrispFooter } from "./footer";
 import { CrispHero } from "./hero";
 import { CrispHowItWorks } from "./how-it-works";
 import { CrispNav } from "./nav";
-import { CrispCompare, CrispLogos, CrispProblem } from "./problem";
+import { CrispLogoMarquee } from "./logo-marquee";
+import { CrispCompare, CrispProblem } from "./problem";
 import { CrispAts, CrispClose, CrispProof } from "./proof";
 
 /**
@@ -17,7 +18,7 @@ import { CrispAts, CrispClose, CrispProof } from "./proof";
  *
  * Order, from the sitemap:
  *   hero           the line, the typed word, the phone
- *   logos          cleared clients only
+ *   logos          five clients, a slow carousel
  *   problem        completion, with the Brandon Trust line drawn
  *   compare        the ATS way beside Aplify Apply, then the statement
  *   how it works   three tabs that hand on to each other
@@ -31,7 +32,7 @@ export const CrispView = () => (
     <BookDemoOverlay />
     <main className="w-full overflow-x-clip">
       <CrispHero />
-      <CrispLogos />
+      <CrispLogoMarquee />
       <CrispProblem />
       <CrispCompare />
       <CrispHowItWorks />

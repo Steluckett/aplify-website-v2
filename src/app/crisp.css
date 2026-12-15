@@ -69,12 +69,16 @@
 
   /* Type. Sizes are geometry, not a themeable role, so they bind straight
      off Tier 1, as the global scale does. */
-  --raw-crisp-text-display: clamp(2.75rem, 6.4vw, 7rem); /* 44 → 112 */
-  --raw-crisp-text-head: clamp(2.25rem, 4.6vw, 5rem); /* 36 → 80 */
-  --raw-crisp-text-statement: clamp(1.75rem, 3.4vw, 3.5rem); /* 28 → 56 */
-  --raw-crisp-text-title: clamp(1.5rem, 2.2vw, 2.375rem); /* 24 → 38 */
+  /* Type scale: SonicJobs' own fluid clamps, read from their CSS on
+     15 Dec 2026 (px converted to rem; the vw slopes are theirs). */
+  --raw-crisp-text-display: clamp(2.625rem, 1.35rem + 5.2317vw, 7rem); /* 42 → 112, their text-display */
+  --raw-crisp-text-head: clamp(2.25rem, 1.2298rem + 4.1854vw, 5.75rem); /* 36 → 92, their text-h1 (section heads) */
+  --raw-crisp-text-feature: clamp(2.25rem, 1.4885rem + 3.1241vw, 4.8625rem); /* 36 → 77.8, their text-h2 */
+  --raw-crisp-text-statement: clamp(2.1938rem, 1.7038rem + 2.01vw, 3.875rem); /* 35 → 62, their panel statement */
+  --raw-crisp-text-title: clamp(1.5rem, 1.2449rem + 1.0463vw, 2.375rem); /* 24 → 38, their text-h3 */
   --raw-crisp-text-figure: clamp(3rem, 6vw, 6rem); /* 48 → 96 */
-  --raw-crisp-text-body: clamp(1.0625rem, 1.1vw, 1.1875rem); /* 17 → 19 */
+  --raw-crisp-text-body: clamp(1rem, 0.9456rem + 0.224vw, 1.1875rem); /* 16 → 19, their text-lead */
+  --raw-crisp-text-card: 0.875rem; /* 14, their text-base: card copy */
   --raw-crisp-text-ui: 0.9375rem; /* 15 */
   --raw-crisp-text-small: 0.8125rem; /* 13 — also the section eyebrow, in caps */
   --raw-crisp-text-label: 0.75rem; /* 12 — card labels and small caps. SonicJobs
@@ -93,9 +97,24 @@
 
   /* Geometry */
   --raw-crisp-container: 86rem; /* 1376 */
-  --raw-crisp-margin: clamp(1.25rem, 6vw, 11rem);
+  /* The container is THEIR shape: the full width less a 24px margin each
+     side, capped at 1376 (so it fills the screen up to 1424px wide). 16px
+     margins at 761px and below. */
+  --raw-crisp-margin: 1.5rem;
   --raw-crisp-gutter: 1.5rem; /* 24, the 12-column gutter */
-  --raw-crisp-section: clamp(4.5rem, 9vw, 7.75rem); /* 72 → 124 */
+  --raw-crisp-section: 7.75rem; /* 124; 72 at 761px and below */
+  /* Measures: how wide each kind of text may run (theirs). Headings are
+     NOT held to a narrow measure: a section head runs to 1120 of 1376. */
+  --raw-crisp-measure-head: 70rem; /* 1120 */
+  --raw-crisp-measure-lead: 47.5rem; /* 760 */
+  --raw-crisp-measure-card: 20.625rem; /* 330, card titles; card copy 320 */
+  /* Vertical rhythm inside a section intro (theirs). */
+  --raw-crisp-rhythm-eyebrow: 1.375rem; /* 22, eyebrow → heading */
+  --raw-crisp-rhythm-lead: 1.75rem; /* 28, heading → lead */
+  --raw-crisp-rhythm-content: 4.75rem; /* 76, intro → content; 42 on phones */
+  --raw-crisp-card-min: 19.375rem; /* 310, tab card height */
+  --raw-crisp-card-pad: 2rem; /* 32 */
+  --raw-crisp-card-title-gap: 3.625rem; /* 58, card label → title */
   --raw-crisp-header: 4rem; /* 64 */
   --raw-crisp-radius-card: 1rem; /* 16 */
   --raw-crisp-radius-panel: 0.75rem; /* 12 */
@@ -103,6 +122,17 @@
   --raw-crisp-radius-device: 2.25rem; /* the phone in the hero */
   --raw-crisp-hairline: 1px;
   --raw-crisp-marker: 0.4375rem; /* 7 — the square list marker */
+}
+
+/* Their phone breakpoint is 761px. */
+@media (max-width: 47.5625rem) {
+  :root {
+    --raw-crisp-margin: 1rem;
+    --raw-crisp-section: 4.5rem;
+    --raw-crisp-rhythm-content: 2.625rem;
+    --raw-crisp-card-pad: 1.5rem;
+    --raw-crisp-card-title-gap: 1.625rem;
+  }
 }
 
 .crisp {
@@ -167,10 +197,12 @@
 
   --text-crisp-display: var(--raw-crisp-text-display);
   --text-crisp-head: var(--raw-crisp-text-head);
+  --text-crisp-feature: var(--raw-crisp-text-feature);
   --text-crisp-statement: var(--raw-crisp-text-statement);
   --text-crisp-title: var(--raw-crisp-text-title);
   --text-crisp-figure: var(--raw-crisp-text-figure);
   --text-crisp-body: var(--raw-crisp-text-body);
+  --text-crisp-card: var(--raw-crisp-text-card);
   --text-crisp-ui: var(--raw-crisp-text-ui);
   --text-crisp-small: var(--raw-crisp-text-small);
   --text-crisp-label: var(--raw-crisp-text-label);
@@ -188,6 +220,15 @@
   --spacing-crisp-margin: var(--raw-crisp-margin);
   --spacing-crisp-gutter: var(--raw-crisp-gutter);
   --spacing-crisp-section: var(--raw-crisp-section);
+  --spacing-crisp-measure-head: var(--raw-crisp-measure-head);
+  --spacing-crisp-measure-lead: var(--raw-crisp-measure-lead);
+  --spacing-crisp-measure-card: var(--raw-crisp-measure-card);
+  --spacing-crisp-rhythm-eyebrow: var(--raw-crisp-rhythm-eyebrow);
+  --spacing-crisp-rhythm-lead: var(--raw-crisp-rhythm-lead);
+  --spacing-crisp-rhythm-content: var(--raw-crisp-rhythm-content);
+  --spacing-crisp-card-min: var(--raw-crisp-card-min);
+  --spacing-crisp-card-pad: var(--raw-crisp-card-pad);
+  --spacing-crisp-card-title-gap: var(--raw-crisp-card-title-gap);
   --spacing-crisp-header: var(--raw-crisp-header);
   --spacing-crisp-hairline: var(--raw-crisp-hairline);
   --spacing-crisp-marker: var(--raw-crisp-marker);
@@ -198,15 +239,13 @@
 }
 
 /* WIDOWS (Stephen, 15 Dec 2026: never one word alone on a last line).
-   Headings balance their lines; running copy uses the browser's "pretty"
-   wrap. Every string in `data/content/crisp.ts` also passes through
+   Headings and copy use the browser's "pretty" wrap, which avoids a lone
+   last word without shortening every line the way "balance" does (balance
+   made headings look narrower than SonicJobs'). Every string in `data/content/crisp.ts` also passes through
    `unwidow()`, which ties its last two words with a non-breaking space, so
    the rule holds in browsers without `text-wrap: pretty` too. */
 @layer base {
-  .crisp :is(h1, h2, h3, h4, blockquote) {
-    text-wrap: balance;
-  }
-  .crisp :is(p, li, dd, dt, figcaption) {
+  .crisp :is(h1, h2, h3, h4, blockquote, p, li, dd, dt, figcaption) {
     text-wrap: pretty;
   }
 }

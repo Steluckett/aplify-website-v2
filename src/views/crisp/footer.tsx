@@ -15,7 +15,7 @@ export const CrispFooter = () => (
       <Grid className="gap-y-10">
         <div className="col-span-12 md:col-span-4">
           <Image src="/aplify-dark.svg" alt="Aplify" width={96} height={24} className="h-6 w-auto" />
-          <p className="mt-5 max-w-[22rem] text-crisp-small text-crisp-muted">{crispFooter.blurb}</p>
+          <p className="mt-5 max-w-crisp-measure-card text-crisp-small text-crisp-muted">{crispFooter.blurb}</p>
         </div>
         {crispFooter.columns.map((col, i) => (
           <nav
