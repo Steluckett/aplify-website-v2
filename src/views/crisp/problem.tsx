@@ -210,8 +210,8 @@ export const CrispCompare = () => (
             <Flow label={crispCompare.right.label} flow={crispCompare.right.flow} good />
           </div>
           <p className="border-t border-crisp-rule bg-crisp-band px-6 pt-10 pb-12 text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-muted md:px-10 md:pt-12 md:pb-16">
-            {crispCompare.statementMuted}{" "}
-            <b className="font-normal text-crisp-ink">{crispCompare.statement}</b>
+            <span className="inline-block text-balance">{crispCompare.statementMuted}</span>{" "}
+            <b className="inline-block font-normal text-balance text-crisp-ink">{crispCompare.statement}</b>
           </p>
         </div>
       </Reveal>

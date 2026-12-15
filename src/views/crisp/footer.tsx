@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { crispFooter } from "@/data/content/crisp";
 
@@ -6,8 +7,8 @@ import { Container, Grid } from "./primitives";
 
 /**
  * The footer on the 12-column grid: the mark and one line on four columns,
- * link columns on two each. Product pages beyond Home aren't built yet, so
- * those entries are plain text until their routes exist.
+ * link columns on two each. An entry is a link once its page exists (Aplify
+ * Apply so far) and plain text until then.
  */
 export const CrispFooter = () => (
   <footer className="border-t border-crisp-rule py-16">
@@ -26,8 +27,17 @@ export const CrispFooter = () => (
             <p className="text-crisp-small font-medium text-crisp-ink">{col.title}</p>
             <ul className="mt-4 flex flex-col gap-3">
               {col.links.map((l) => (
-                <li key={l} className="text-crisp-small text-crisp-muted">
-                  {l}
+                <li key={l.label} className="text-crisp-small text-crisp-muted">
+                  {"href" in l ? (
+                    <Link
+                      href={l.href}
+                      className="transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink"
+                    >
+                      {l.label}
+                    </Link>
+                  ) : (
+                    l.label
+                  )}
                 </li>
               ))}
             </ul>

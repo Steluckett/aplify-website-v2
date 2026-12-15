@@ -1,24 +1,30 @@
 import { Reveal } from "@/components/ui/reveal";
 import { crispHero } from "@/data/content/crisp";
 
-import { ApplyDevice } from "./apply-device";
 import { DemoButton, GhostLink } from "./demo-button";
+import { CrispLogoMarquee } from "./logo-marquee";
 import { Container, Grid } from "./primitives";
 import { TypedWord } from "./typed-word";
 
 /**
- * The hero. Copy on eight columns, the phone on four, as SonicJobs sets its
- * headline beside a live graphic. The headline is the line Stephen chose on
- * 2026-11-05 ("You got them as far as Apply. Don't lose them there."), with
- * the last word typed and cycled. No eyebrow: SonicJobs opens straight on
+ * The hero fills the first screen (the viewport less the sticky header):
+ * the headline centred in the space, and the client logo carousel along the
+ * foot (Stephen, 15 Dec 2026). The headline alone, full width. The phone (`ApplyDevice`) is
+ * out of every hero for now (Stephen, 15 Dec 2026) and kept in the folder.
+ * The headline is Stephen's line of 2026-11-05 restructured so the typed,
+ * cycling word comes last ("You got them this far. Don't lose them at
+ * Apply."); each sentence holds together on its own line. No eyebrow: SonicJobs opens straight on
  * the headline. The page title and meta keep the approved
  * position line (see `app/page.tsx`).
  */
 export const CrispHero = () => (
-  <section aria-labelledby="crisp-hero" className="py-crisp-section">
-    <Container>
-      <Grid className="items-center gap-y-14">
-        <div className="col-span-12 lg:col-span-8">
+  <section
+    aria-labelledby="crisp-hero"
+    className="flex min-h-[calc(100svh-var(--raw-crisp-header))] flex-col"
+  >
+    <Container className="flex flex-1 items-center py-crisp-section">
+      <Grid className="w-full items-center gap-y-14">
+        <div className="col-span-12">
           <Reveal variant="up">
             <h1
               id="crisp-hero"
@@ -26,9 +32,11 @@ export const CrispHero = () => (
             >
               <span className="sr-only">{crispHero.sentence}</span>
               <span aria-hidden>
-                {crispHero.lead} <TypedWord words={crispHero.words} />
-                <br />
-                {crispHero.close}
+                <span className="inline-block text-balance">{crispHero.lead}</span>{" "}
+                <span className="inline-block">
+                  {crispHero.stem}{" "}
+                  <TypedWord prefix={crispHero.prefix} words={crispHero.words} />
+                </span>
               </span>
             </h1>
           </Reveal>
@@ -49,12 +57,8 @@ export const CrispHero = () => (
             </div>
           </Reveal>
         </div>
-        <div className="col-span-12 lg:col-span-4">
-          <Reveal variant="rise" delay={150}>
-            <ApplyDevice />
-          </Reveal>
-        </div>
       </Grid>
     </Container>
+    <CrispLogoMarquee />
   </section>
 );

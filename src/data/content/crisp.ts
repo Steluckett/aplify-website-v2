@@ -8,6 +8,17 @@
  * V2_HANDOVER §5 and is re-used from `site.ts` rather than retyped, so a
  * correction there carries through.
  */
+/*
+ * THREE COPY RULES (Stephen, 15 Dec 2026). They bind every CRISP page:
+ *
+ * 1. Aplify's own AI is "Aplify Intelligence", never "AI". ("AI search"
+ *    stays: that names other people's tools, such as ChatGPT, not ours.)
+ * 2. Applications land in the client's Aplify DASHBOARD. Never promise that
+ *    they land in the ATS: that depends on an integration existing. An ATS
+ *    connection is something Aplify does on request, and is worded that way.
+ * 3. No ATS is named, anywhere. Not Eploy, not TribePad, not Workday. This
+ *    replaces V2_HANDOVER §5/§6.3, which allowed Eploy by name.
+ */
 import { testimonials } from "@/data/content/site";
 import { unwidow } from "@/utils/text/no-widow";
 
@@ -19,21 +30,30 @@ const quote = (name: string) => {
 
 export const crispNav = unwidow({
   links: [
-    { label: "Aplify Apply", href: "#apply" },
-    { label: "How it works", href: "#how-it-works" },
-    { label: "Proof", href: "#proof" },
-    { label: "Your ATS", href: "#ats" },
+    /* Aplify Apply has its page. The other three still point at sections of
+       Home until Job search, Get found and Platform are built. */
+    { label: "Aplify Apply", href: "/aplify-apply" },
+    { label: "Talent pool", href: "/talent-pool" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Proof", href: "/#proof" },
+    { label: "Your setup", href: "/#ats" },
   ],
   cta: "Book a demo",
 } as const);
 
 export const crispHero = unwidow({
   /** The full sentence, for screen readers and the static fallback. */
-  sentence: "You got them as far as Apply. Don't lose them there.",
-  lead: "You got them as far as",
+  sentence: "You got them this far. Don't lose them at the job search, the job page or the apply form.",
+  /* Restructured 15 Dec 2026 (Stephen): the typed word closes the headline,
+     so nothing sits after it to be pushed around as it changes. */
+  lead: "You got them this far.",
+  stem: "Don't lose them",
+  /** Travels with the typed word, so "at" never ends a line alone. */
+  prefix: "at",
   /** The cycling word. The first is the one a still frame shows. */
-  words: ["Apply", "the job page", "the form"],
-  close: "Don't lose them there.",
+  /* The three places people drop out, in the order they meet them
+     (Stephen, 15 Dec 2026). */
+  words: ["the job search", "the job page", "the apply form"],
   standfirst:
     "Aplify sits between your ATS and the people looking for your jobs: a job search that works like the apps on their phone, and an application they actually finish.",
   standfirstStrong: "No account. No redirect.",
@@ -110,7 +130,7 @@ export const crispCompare = unwidow({
       "Your details, on the same page",
       "Add your CV from your phone",
     ],
-    foot: "Same page, same brand. Into the ATS as if they applied there.",
+    foot: "Same page, same brand. Straight into your Aplify dashboard.",
     tags: ["No account", "No redirect", "Built for phones"],
   },
   statementMuted: "Nobody remembers which ATS you use.",
@@ -121,13 +141,13 @@ export const crispHow = unwidow({
   eyebrow: "How it works",
   heading: "Keep the ATS. Lose the friction.",
   standfirst:
-    "Aplify replaces nothing you already run. Jobs still start in your ATS, and applications still finish there.",
+    "Aplify replaces nothing you already run. Jobs still start in your ATS, and every application lands in your Aplify dashboard.",
   tabs: [
     {
       label: "Get found",
       title: "Jobs come in and get cleaned up",
       short: "Tidied once, then sent to Google, AI search and the boards.",
-      body: "Every job is collected from your ATS, tidied once by AI (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
+      body: "Every job is collected from your ATS, tidied once by Aplify Intelligence (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
       rows: [
         { raw: "WHSE OP - Nights (Grade 2) REF 2231", clean: "Night warehouse operative" },
         { raw: "£25,500-£26,100 pa pro rata", clean: "£12.60 an hour" },
@@ -147,11 +167,11 @@ export const crispHow = unwidow({
     },
     {
       label: "Aplify Apply",
-      title: "They apply, and it lands in your ATS",
-      short: "A short application, then into your ATS as if made there.",
-      body: "A short application on the same page, built for phones. Each one goes into your ATS as if the person applied there, with the channel that brought them.",
+      title: "They apply, and it lands in your dashboard",
+      short: "A short application, then straight into your dashboard.",
+      body: "A short application on the same page, built for phones. Each one lands in your Aplify dashboard with the channel that brought them. If you want it in your ATS too, we connect the two on request.",
       rows: [
-        { raw: "Application received", clean: "Into your ATS" },
+        { raw: "Application received", clean: "In your dashboard" },
         { raw: "Source", clean: "Facebook · Nights campaign" },
         { raw: "Status", clean: "Candidate emailed" },
       ],
@@ -172,12 +192,12 @@ export const crispProof = unwidow({
 
 export const crispAts = unwidow({
   eyebrow: "Works with what you run",
-  heading: "Nothing replaced. Nobody working anywhere new.",
+  heading: "Nothing replaced. Connected where you need it.",
   cards: [
     {
       label: "Applications",
       title: "Your ATS",
-      body: "Applications land in it as if the person applied there, and their progress comes back. It is live today with Eploy.",
+      body: "Keep it. Jobs come in from it, and applications land in your Aplify dashboard. If you want them in your ATS as well, we build that connection on request.",
     },
     {
       label: "Job search",
@@ -203,9 +223,24 @@ export const crispFooter = unwidow({
   columns: [
     {
       title: "Product",
-      links: ["Aplify Apply", "Job search", "Get found", "Platform"],
+      /* An entry gets an href when its page exists; the rest are plain text. */
+      links: [
+        { label: "Aplify Apply", href: "/aplify-apply" },
+        { label: "Job search" },
+        { label: "Get found" },
+        { label: "Platform" },
+        { label: "Talent pool", href: "/talent-pool" },
+      ],
     },
-    { title: "Company", links: ["Book a demo", "Privacy notice", "Cookies", "Terms"] },
+    {
+      title: "Company",
+      links: [
+        { label: "Book a demo" },
+        { label: "Privacy notice" },
+        { label: "Cookies" },
+        { label: "Terms" },
+      ],
+    },
   ],
   legal: "Aplify. All rights reserved.",
 } as const);

@@ -10,6 +10,42 @@ This is a human-curated log — not a mirror of `git log`.
 
 ## 2026-12-15
 
+- **CRISP, three copy rules.** "Aplify Intelligence" in place of "AI";
+  applications land in the dashboard, with an ATS connection on request;
+  no ATS named (Eploy removed). Supersedes V2_HANDOVER §5/§6.3 on naming
+  Eploy. See [[crisp-option]].
+- **CRISP, Home v2 at `/v2`**, beside Home. Its hero holds `LiveApply`, an
+  application the visitor taps through, timed, with nothing sent or stored.
+  Noindexed. See [[crisp-option]].
+- **CRISP, headline sizes capped at the container's width.** Display 96,
+  heads 80, feature 68, statement 56, and the head measure 1280, so a
+  headline breaks the same way at every desktop width, including 1728px.
+  See [[crisp-option]].
+- **Dependency: `lucide-react` `^1.92.0`**, and icons on the CRISP pages.
+  One set at one stroke (1.5), two uses: `CardIcon`, a 40px tile on plain
+  cards, and `LabelIcon`, 16px before a card's caps label. `CardArrow` and
+  the hand-drawn ticks and search glyph now come from the set too. Home's
+  typed words are now "the job search", "the job page", "the apply form".
+  See [[crisp-option]] and [[tech-stack]].
+- **CRISP, a Talent pool page** (`/talent-pool`), ahead of the sitemap's
+  phase two on Stephen's decision. Ready-to-launch features only, no proof
+  section, a drawn search scene, and the AI profile checks said plainly. In
+  the header, footer and `sitemap.xml`. See [[crisp-option]].
+- **CRISP, a full-height Home hero.** The hero fills the first screen with
+  the logo carousel along its foot, and the carousel starts at once. See
+  [[crisp-option]].
+- **CRISP, headlines.** No phone in either hero for now; Home's headline
+  restructured so the typed word closes it ("You got them this far. Don't
+  lose them at Apply."), on a fixed-width slot so nothing reflows; sentences
+  in a headline hold together on their own lines (`Sentences`); leading
+  opened to 1.02 for display and 1.1 for card titles. See [[crisp-option]].
+- **CRISP, the Aplify Apply page** (`/aplify-apply`). The second page of the
+  sitemap: seven sections from the Home primitives, with the whole
+  application on one phone, four drawn reasons people give up, the "not
+  suitable" page, the Brandon Trust proof with a labelled cost example, and
+  the hand-off shown from Aplify's side. New shared parts: `CrispShell`,
+  `useLoopStep`, `CountUp`. The header and footer link to it, and it is in
+  `sitemap.xml`. See [[crisp-option]].
 - **CRISP, SonicJobs' geometry.** Their container (full width less 24px,
   capped at 1376), their exact fluid type scale, measures and rhythm; no
   narrow headline limits; section hairlines; "Where it goes wrong" and "How

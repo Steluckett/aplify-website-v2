@@ -45,8 +45,8 @@
        Sky is a gradient start only (2.8:1); cyan is the wordmark only.
      - The gradient is the two brand colours meeting, blue into violet, as
        a FILL only, once a page (the proof band). SonicJobs uses none.
-     - Display headings here are static, so they take the measured 0.96
-       leading. Anything handed to the text engine must use 1.1 instead
+     - Display headings here are static. They were set at the measured
+       0.96 leading and opened to 1.02 on 15 Dec 2026 (see the tokens). Anything handed to the text engine must use 1.1 instead
        (AGENTS.md rule 3).
    --------------------------------------------------------------------------- */
 
@@ -71,10 +71,17 @@
      off Tier 1, as the global scale does. */
   /* Type scale: SonicJobs' own fluid clamps, read from their CSS on
      15 Dec 2026 (px converted to rem; the vw slopes are theirs). */
-  --raw-crisp-text-display: clamp(2.625rem, 1.35rem + 5.2317vw, 7rem); /* 42 → 112, their text-display */
-  --raw-crisp-text-head: clamp(2.25rem, 1.2298rem + 4.1854vw, 5.75rem); /* 36 → 92, their text-h1 (section heads) */
-  --raw-crisp-text-feature: clamp(2.25rem, 1.4885rem + 3.1241vw, 4.8625rem); /* 36 → 77.8, their text-h2 */
-  --raw-crisp-text-statement: clamp(2.1938rem, 1.7038rem + 2.01vw, 3.875rem); /* 35 → 62, their panel statement */
+  /* CAPS (Stephen, 15 Dec 2026: "weird stacking on my MacBook Pro 16").
+     SonicJobs' type keeps growing to a 1728px screen while the container
+     stops at 1424px, so past 1424 each line held fewer words and headlines
+     broke differently on a wide screen than on a laptop. The four headline
+     sizes now stop where the container stops (their value at 1424px), so a
+     headline breaks the same way at every desktop width. Slopes and minimums
+     are still theirs. */
+  --raw-crisp-text-display: clamp(2.625rem, 1.35rem + 5.2317vw, 6rem); /* 42 → 96 (theirs runs to 112) */
+  --raw-crisp-text-head: clamp(2.25rem, 1.2298rem + 4.1854vw, 5rem); /* 36 → 80 (theirs to 92): section heads */
+  --raw-crisp-text-feature: clamp(2.25rem, 1.4885rem + 3.1241vw, 4.25rem); /* 36 → 68 (theirs to 77.8) */
+  --raw-crisp-text-statement: clamp(2.1938rem, 1.7038rem + 2.01vw, 3.5rem); /* 35 → 56 (theirs to 62) */
   --raw-crisp-text-title: clamp(1.5rem, 1.2449rem + 1.0463vw, 2.375rem); /* 24 → 38, their text-h3 */
   --raw-crisp-text-figure: clamp(3rem, 6vw, 6rem); /* 48 → 96 */
   --raw-crisp-text-body: clamp(1rem, 0.9456rem + 0.224vw, 1.1875rem); /* 16 → 19, their text-lead */
@@ -84,7 +91,12 @@
   --raw-crisp-text-label: 0.75rem; /* 12 — card labels and small caps. SonicJobs
      sets these at 11px and its pills at 10px; 12 is our floor for legibility. */
   --raw-crisp-text-button: 1rem; /* 16 — measured on SonicJobs' 44px pills */
-  --raw-crisp-leading-display: 0.96;
+  /* Leading (Stephen, 15 Dec 2026: "the line height is a bit tight").
+     SonicJobs sets 0.96; at that, descenders touched the ascenders of the
+     next line ("They / remember"). Display and heads open to 1.02, and the
+     smaller card titles, which wrap to three lines, to 1.1. */
+  --raw-crisp-leading-display: 1.02;
+  --raw-crisp-leading-title: 1.1;
   --raw-crisp-leading-body: 1.55;
   --raw-crisp-tracking-display: -0.055em;
   --raw-crisp-tracking-title: -0.04em;
@@ -105,8 +117,17 @@
   --raw-crisp-section: 7.75rem; /* 124; 72 at 761px and below */
   /* Measures: how wide each kind of text may run (theirs). Headings are
      NOT held to a narrow measure: a section head runs to 1120 of 1376. */
-  --raw-crisp-measure-head: 70rem; /* 1120 */
+  --raw-crisp-measure-head: 80rem; /* 1280. Was their 1120, which broke "They have a completion problem." in two */
   --raw-crisp-measure-lead: 47.5rem; /* 760 */
+  /* Home v2's hero: the headline is held to 1040 so it sets on three lines
+     (the first sentence, then two short ones), the copy under it to 520, and
+     the phone starts 80px down and stands beside the headline, whose longest
+     line ends short of it. */
+  --raw-crisp-measure-hero: 65rem;
+  --raw-crisp-measure-aside: 32.5rem;
+  --raw-crisp-phone-top: 5rem; /* 80. Was 208: the phone sits higher now (Stephen), clear of the headline, which ends left of it */
+  --raw-crisp-hero-min: 40rem; /* 640: the least the search screen needs. Screens adapt to the height now, so this is a floor, not a fit */
+  --raw-crisp-phone: 41rem; /* 656: the phone's height where it stacks under the copy (below 1280px) */
   --raw-crisp-measure-card: 20.625rem; /* 330, card titles; card copy 320 */
   /* Vertical rhythm inside a section intro (theirs). */
   --raw-crisp-rhythm-eyebrow: 1.375rem; /* 22, eyebrow → heading */
@@ -120,6 +141,8 @@
   --raw-crisp-radius-panel: 0.75rem; /* 12 */
   --raw-crisp-radius-small: 0.5rem; /* 8 */
   --raw-crisp-radius-device: 2.25rem; /* the phone in the hero */
+  --raw-crisp-bezel: 0.625rem; /* 10, the v2 phone's dark frame */
+  --raw-crisp-radius-bezel: 2.875rem; /* the frame's corner: device radius + bezel, so the two nest */
   --raw-crisp-hairline: 1px;
   --raw-crisp-marker: 0.4375rem; /* 7 — the square list marker */
 }
@@ -208,6 +231,7 @@
   --text-crisp-label: var(--raw-crisp-text-label);
   --text-crisp-button: var(--raw-crisp-text-button);
   --leading-crisp-display: var(--raw-crisp-leading-display);
+  --leading-crisp-title: var(--raw-crisp-leading-title);
   --leading-crisp-body: var(--raw-crisp-leading-body);
   --tracking-crisp-display: var(--raw-crisp-tracking-display);
   --tracking-crisp-title: var(--raw-crisp-tracking-title);
@@ -222,6 +246,10 @@
   --spacing-crisp-section: var(--raw-crisp-section);
   --spacing-crisp-measure-head: var(--raw-crisp-measure-head);
   --spacing-crisp-measure-lead: var(--raw-crisp-measure-lead);
+  --spacing-crisp-measure-hero: var(--raw-crisp-measure-hero);
+  --spacing-crisp-measure-aside: var(--raw-crisp-measure-aside);
+  --spacing-crisp-phone-top: var(--raw-crisp-phone-top);
+  --spacing-crisp-phone: var(--raw-crisp-phone);
   --spacing-crisp-measure-card: var(--raw-crisp-measure-card);
   --spacing-crisp-rhythm-eyebrow: var(--raw-crisp-rhythm-eyebrow);
   --spacing-crisp-rhythm-lead: var(--raw-crisp-rhythm-lead);
@@ -236,6 +264,8 @@
   --radius-crisp-panel: var(--raw-crisp-radius-panel);
   --radius-crisp-small: var(--raw-crisp-radius-small);
   --radius-crisp-device: var(--raw-crisp-radius-device);
+  --radius-crisp-bezel: var(--raw-crisp-radius-bezel);
+  --spacing-crisp-bezel: var(--raw-crisp-bezel);
 }
 
 /* WIDOWS (Stephen, 15 Dec 2026: never one word alone on a last line).

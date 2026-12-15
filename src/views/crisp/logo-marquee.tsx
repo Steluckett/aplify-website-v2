@@ -18,6 +18,7 @@ import { Container } from "./primitives";
  * It pauses on hover and while off screen. Reduced motion shows one still,
  * wrapping row instead. Edges fade out with a mask so logos slide in and out
  * rather than being cut. Like theirs, it runs the width of the container.
+ * It sits at the foot of the Home hero, which fills the screen.
  */
 const PX_PER_SECOND = 40;
 /** Logos are sized by AREA, not height, so a stacked lockup (Caring Homes)
@@ -68,25 +69,46 @@ export const CrispLogoMarquee = () => {
     return () => io.disconnect();
   }, []);
 
-  const [{ x }, api] = useSpring(
-    () => ({
-      from: { x: 0 },
-      to: { x: -width },
-      loop: true,
-      config: { duration: width ? (width / PX_PER_SECOND) * 1000 : 1 },
-      pause: true,
-    }),
-    [width],
-  );
+  const [{ x }, api] = useSpring(() => ({ x: 0 }));
+  /** The row width the running loop was started for (0 = not started). */
+  const startedFor = useRef(0);
 
+  /* The loop is started by hand the moment the row has a width and is on
+     screen (Stephen, 15 Dec 2026: "takes ages to start"). It used to be
+     declared paused and resumed from an effect, and every width change, as
+     each logo loaded, rebuilt the spring paused, which is the likely cause
+     of the wait. Now a width change restarts the
+     loop from where the row is, and pausing is only for hover and off
+     screen. */
   useEffect(() => {
     if (reduced || !width) return;
-    if (visible && !hover) api.resume();
-    else api.pause();
-  }, [api, reduced, visible, hover, width]);
+    if (!visible || hover) {
+      api.pause();
+      return;
+    }
+    if (startedFor.current !== width) {
+      startedFor.current = width;
+      const from = x.get() % width;
+      api.start({
+        from: { x: from },
+        to: { x: -width },
+        config: { duration: ((width + from) / PX_PER_SECOND) * 1000 },
+        onRest: (r) => {
+          if (!r.finished || startedFor.current !== width) return;
+          api.start({
+            from: { x: 0 },
+            to: { x: -width },
+            loop: true,
+            config: { duration: (width / PX_PER_SECOND) * 1000 },
+          });
+        },
+      });
+    }
+    api.resume();
+  }, [api, x, reduced, visible, hover, width]);
 
   return (
-    <section aria-label={crispLogos.label} className="pb-crisp-section">
+    <div role="group" aria-label={crispLogos.label} className="pb-10 md:pb-14">
       <Container>
         <p className="mb-8 text-crisp-label font-semibold tracking-crisp-label-wide text-crisp-muted uppercase">
           {crispLogos.label}
@@ -113,6 +135,6 @@ export const CrispLogoMarquee = () => {
         </div>
         </Container>
       )}
-    </section>
+    </div>
   );
 };

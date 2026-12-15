@@ -1,12 +1,8 @@
-import { BookDemoOverlay } from "@/views/site/book-demo";
-
-import { CrispFooter } from "./footer";
 import { CrispHero } from "./hero";
 import { CrispHowItWorks } from "./how-it-works";
-import { CrispNav } from "./nav";
-import { CrispLogoMarquee } from "./logo-marquee";
 import { CrispCompare, CrispProblem } from "./problem";
 import { CrispAts, CrispClose, CrispProof } from "./proof";
+import { CrispShell } from "./shell";
 
 /**
  * CRISP: the third homepage direction (branch `design/crisp-home`).
@@ -17,8 +13,8 @@ import { CrispAts, CrispClose, CrispProof } from "./proof";
  * obsidian/frontend/crisp-option.md. The Aurora page is kept at /classic.
  *
  * Order, from the sitemap:
- *   hero           the line, the typed word, the phone
- *   logos          five clients, a slow carousel
+ *   hero           the line, the typed word, and the client logos along the
+ *                  foot of a full-height first screen
  *   problem        completion, with the Brandon Trust line drawn
  *   compare        the ATS way beside Aplify Apply, then the statement
  *   how it works   three tabs that hand on to each other
@@ -27,19 +23,13 @@ import { CrispAts, CrispClose, CrispProof } from "./proof";
  *   close          two-tone statement, one button
  */
 export const CrispView = () => (
-  <div className="crisp">
-    <CrispNav />
-    <BookDemoOverlay />
-    <main className="w-full overflow-x-clip">
-      <CrispHero />
-      <CrispLogoMarquee />
-      <CrispProblem />
-      <CrispCompare />
-      <CrispHowItWorks />
-      <CrispProof />
-      <CrispAts />
-      <CrispClose />
-    </main>
-    <CrispFooter />
-  </div>
+  <CrispShell current="/">
+    <CrispHero />
+    <CrispProblem />
+    <CrispCompare />
+    <CrispHowItWorks />
+    <CrispProof />
+    <CrispAts />
+    <CrispClose />
+  </CrispShell>
 );

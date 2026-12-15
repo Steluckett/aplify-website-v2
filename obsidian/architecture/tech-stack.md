@@ -37,6 +37,7 @@ See [[design-system]].
 | Package | Version | Role |
 |---------|---------|------|
 | `@react-spring/web` | `^10.0.3` | Spring physics — drives **all** motion |
+| `lucide-react` | `^1.92.0` | The CRISP pages' one icon set (added 2026-12-15). Tree-shaken named imports; see [[crisp-option]] |
 | `spring-text-engine` | `^0.1.5` | Scroll-aware spring text animation |
 
 No `framer-motion`, no CSS transitions/keyframes. See [[animation-system]] and

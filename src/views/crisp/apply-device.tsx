@@ -109,7 +109,7 @@ export const ApplyDevice = () => {
             <path d="M5 12.5 10 17 19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <p className="text-crisp-title leading-crisp-display tracking-crisp-title">{device.done}</p>
+        <p className="text-crisp-title leading-crisp-title tracking-crisp-title">{device.done}</p>
         <p className="text-crisp-small text-crisp-muted">{device.doneNote}</p>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
+import { MapPin, ScanSearch, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
@@ -13,8 +14,12 @@ import {
   Eyebrow,
   Grid,
   Heading,
+  LabelIcon,
   Lead,
 } from "./primitives";
+
+/** One per tab, in order: get found, job search, Aplify Apply. */
+const TAB_ICONS = [ScanSearch, MapPin, Send];
 
 /**
  * How it works, as SonicJobs' "Measure. Understand. Optimize." tabs: three
@@ -77,7 +82,7 @@ export const CrispHowItWorks = () => {
       ref={ref}
       id="how-it-works"
       aria-labelledby="crisp-how"
-      className="border-t border-crisp-rule bg-crisp-band py-crisp-section"
+      className="bg-crisp-band py-crisp-section"
     >
       <Container>
         <Eyebrow>{crispHow.eyebrow}</Eyebrow>
@@ -125,10 +130,13 @@ export const CrispHowItWorks = () => {
                 onClick={() => pick(i)}
                 className={`group relative flex flex-col p-crisp-card-pad text-left transition-colors duration-[var(--duration-base)] ease-entrance not-last:border-b not-last:border-crisp-rule md:min-h-crisp-card-min md:not-last:border-r md:not-last:border-b-0 ${on ? "bg-crisp-wash" : "hover:bg-crisp-wash"}`}
               >
-                <CardLabel active={on}>
-                  {String(i + 1).padStart(2, "0")} · {t.label}
-                </CardLabel>
-                <span className="mt-crisp-card-title-gap block max-w-crisp-measure-card text-crisp-title leading-crisp-display tracking-crisp-display text-crisp-ink">
+                <span className="flex items-center gap-2">
+                  <LabelIcon icon={TAB_ICONS[i]} active={on} />
+                  <CardLabel active={on}>
+                    {String(i + 1).padStart(2, "0")} · {t.label}
+                  </CardLabel>
+                </span>
+                <span className="mt-crisp-card-title-gap block max-w-crisp-measure-card text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">
                   {t.title}
                 </span>
                 <span className="mt-3.5 block max-w-crisp-measure-card pr-8 text-crisp-card leading-crisp-body text-crisp-muted">

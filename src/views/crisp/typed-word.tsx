@@ -17,7 +17,14 @@ const DELETE_MS = 40;
 const HOLD_MS = 2600;
 const CARET_MS = 530;
 
-export const TypedWord = ({ words }: { words: readonly string[] }) => {
+export const TypedWord = ({
+  words,
+  prefix,
+}: {
+  words: readonly string[];
+  /** A word that travels with the typed one ("at"), so the pair never splits. */
+  prefix?: string;
+}) => {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(words[0]?.length ?? 0);
@@ -55,13 +62,31 @@ export const TypedWord = ({ words }: { words: readonly string[] }) => {
 
   const word = reduced ? words[0] : (words[index] ?? "").slice(0, shown);
 
+  /* The words hold the space, invisibly, and the typed word is laid over
+     them. So the line never reflows as the word grows and shrinks: the
+     phrase sits where its longest version would, and nothing around it
+     moves. */
+  const caretBox = "ml-[0.04em] inline-block h-[0.78em] w-[0.05em] translate-y-[0.06em]";
+
   return (
-    <span aria-hidden className="whitespace-nowrap">
-      <span className="text-crisp-accent">{word}</span>
-      <span
-        className={`ml-[0.04em] inline-block h-[0.78em] w-[0.05em] translate-y-[0.06em] bg-crisp-ink ${caret && !reduced ? "opacity-100" : "opacity-0"}`}
-      />
-      .
+    <span aria-hidden className="inline-grid whitespace-nowrap">
+      {/* Every word, stacked in the one cell: the cell takes the width of
+          whichever is widest in this face, not the one with most letters. */}
+      {words.map((w) => (
+        <span key={w} className="invisible col-start-1 row-start-1">
+          {prefix ? `${prefix} ` : null}
+          {w}
+          <span className={caretBox} />.
+        </span>
+      ))}
+      <span className="col-start-1 row-start-1">
+        {prefix ? `${prefix} ` : null}
+        <span className="text-crisp-accent">{word}</span>
+        <span
+          className={`${caretBox} bg-crisp-ink ${caret && !reduced ? "opacity-100" : "opacity-0"}`}
+        />
+        .
+      </span>
     </span>
   );
 };

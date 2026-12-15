@@ -1,3 +1,5 @@
+import { Inbox, PanelsTopLeft, ShieldCheck } from "lucide-react";
+
 import { Reveal } from "@/components/ui/reveal";
 import { crispAts, crispClose, crispProof } from "@/data/content/crisp";
 
@@ -5,11 +7,14 @@ import { DemoButton } from "./demo-button";
 import {
   Band,
   CardArrow,
+  CardIcon,
   CardLabel,
   Container,
   Eyebrow,
   Grid,
   Heading,
+  SECTION_RULE,
+  Sentences,
 } from "./primitives";
 
 /**
@@ -19,7 +24,7 @@ import {
  * rate" so the 85 → 30 can't be read as a completion rate.
  */
 export const CrispProof = () => (
-  <section id="proof" aria-labelledby="crisp-proof" className="border-t border-crisp-rule py-crisp-section">
+  <section id="proof" aria-labelledby="crisp-proof" className={`py-crisp-section ${SECTION_RULE}`}>
     <Container>
       <Reveal variant="rise">
         <div className="overflow-hidden rounded-crisp-card bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
@@ -28,7 +33,7 @@ export const CrispProof = () => (
             id="crisp-proof"
             className="mt-crisp-rhythm-eyebrow max-w-crisp-measure-head text-crisp-head leading-crisp-display font-normal tracking-crisp-display"
           >
-            {crispProof.heading}
+            <Sentences>{crispProof.heading}</Sentences>
           </h2>
           <Grid className="mt-crisp-rhythm-content gap-y-10">
             <dl className="col-span-12 grid grid-cols-2 gap-6 md:col-span-5">
@@ -61,6 +66,9 @@ export const CrispProof = () => (
   </section>
 );
 
+/** One per card, in the content's order: applications, careers site, data. */
+const ATS_ICONS = [Inbox, PanelsTopLeft, ShieldCheck];
+
 /** Works with what you run: three cards on a 4/4/4 split. */
 export const CrispAts = () => (
   <Band id="ats" label={crispAts.eyebrow}>
@@ -73,8 +81,11 @@ export const CrispAts = () => (
             {/* The arrow is SonicJobs' card detail. It becomes a real link
                 when the product pages exist; until then it is decoration. */}
             <article className="group relative flex h-full min-h-72 flex-col rounded-crisp-card border border-crisp-rule bg-crisp-surface p-6 transition-colors duration-[var(--duration-base)] ease-entrance hover:border-crisp-ink/20 md:p-8">
-              <CardLabel>{c.label}</CardLabel>
-              <h3 className="mt-10 text-crisp-title leading-crisp-display tracking-crisp-display text-crisp-ink">
+              <CardIcon icon={ATS_ICONS[i]} />
+              <div className="mt-8">
+                <CardLabel>{c.label}</CardLabel>
+              </div>
+              <h3 className="mt-3 text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">
                 {c.title}
               </h3>
               <p className="mt-4 pr-8 text-crisp-small leading-crisp-body text-crisp-muted">{c.body}</p>
@@ -101,7 +112,7 @@ export const CrispAts = () => (
 
 /** The close: SonicJobs' two-tone statement, ink then grey, one button. */
 export const CrispClose = () => (
-  <section aria-label="Book a demo" className="border-t border-crisp-rule py-crisp-section">
+  <section aria-label="Book a demo" className={`py-crisp-section ${SECTION_RULE}`}>
     <Container>
       <Heading size="display" muted={crispClose.muted}>
         {crispClose.line}

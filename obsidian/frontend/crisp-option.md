@@ -21,7 +21,11 @@ Bible, a Claude Doc that is now the source of truth for what Aplify does.
 ```
 src/app/crisp.css            Tokens, scoped to .crisp (three tiers)
 src/data/content/crisp.ts    The page's copy; quotes re-used from site.ts
-src/views/crisp/             The page, one file per section
+src/views/crisp/             Home, one file per section
+src/views/crisp/shell.tsx    The frame every CRISP page shares (nav, overlay, main, footer)
+src/views/crisp/apply/       Aplify Apply, one file per section
+src/data/content/crisp-apply.ts   Its copy
+src/app/aplify-apply/        Its route
 src/app/classic/page.tsx     The Aurora page, for comparison
 ```
 
@@ -30,7 +34,7 @@ src/app/classic/page.tsx     The Aurora page, for comparison
 | | SonicJobs | Here |
 |---|---|---|
 | Face | Inter, 400 everywhere at display size | Inter (already the site's face; the Playbook agrees) |
-| Display | 112px · lh 0.96 · −0.055em | `text-crisp-display`, fluid 44 → 112 |
+| Display | 112px · lh 0.96 · −0.055em | `text-crisp-display`, fluid 42 → 96, lh 1.02 |
 | Section heads | 78–92px | `text-crisp-head`, 36 → 80 |
 | Statement | 62px, grey | `text-crisp-statement`, 28 → 56 |
 | Card titles | 38px | `text-crisp-title`, 24 → 38 |
@@ -63,8 +67,9 @@ their CSS and DOM this time:
   sites (the old `max-w-[16ch]`/`[18ch]` are gone), and headings use
   `text-wrap: pretty`, not `balance`, which had been shortening every line.
 - **Rhythm**: eyebrow → head 22px, head → lead 28px, intro → content 76px
-  (42 on phones); sections 124px (72 on phones), each after the hero with a
-  hairline across its top.
+  (42 on phones); sections 124px (72 on phones). A hairline runs across the
+  top of a section only where two white sections meet (`SECTION_RULE`):
+  none on a grey section or against one.
 - **"Where it goes wrong"** follows their "The stakes": two columns ruled top
   and bottom, each a small product window (chrome bar, steps, chrome footer),
   then a boxed panel with the two journeys as one-line flows over a
@@ -131,13 +136,91 @@ Measured again on Stephen's steer ("look a bit more closely"):
   through `unwidow()` (`utils/text/no-widow.ts`), which ties the last two
   words; and a check run in the browser at 1440, 1024 and 375px found none.
 
+## Headlines (fourth pass, 15 Dec 2026)
+
+Stephen: no phone in any hero for now, the typed word at the end of the
+sentence, looser leading, and never a single word at the end of a line
+starting the next sentence.
+
+- **Home's hero fills the first screen** (`100svh` less the header): the
+  headline centred in the space and the logo carousel along its foot, inside
+  the hero section rather than as a section of its own. The carousel's loop
+  is now started by hand as soon as the row has a width, so it moves within
+  a second of load instead of waiting.
+- **Heroes are the headline alone**, full width. `ApplyDevice` and
+  `JourneyDevice` stay in the folder, unmounted.
+- **Home's headline** is now "You got them this far. Don't lose them at
+  the job search / the job page / the apply form." (the three places people
+  drop out, in the order they meet them). The typed word closes it, so nothing
+  follows it to be pushed around. `TypedWord` holds the width of its longest
+  word invisibly and types over it, with "at" travelling with the word, so
+  the line never reflows as the word changes.
+- **Sentences hold together** (`Sentences` in `primitives.tsx`, used by
+  `Heading`): in a headline of two or more sentences each is an
+  inline-block, so one that doesn't fit beside the last starts a new line
+  whole ("Candidates don't compare ATSs." / "They compare experiences.").
+  Inside a sentence the lines are balanced and the no-widow tie is dropped,
+  because on a phone the tie could strand the first word ("They") alone.
+  Single-sentence headlines are untouched and still wrap "pretty". A grey
+  second line is held together only when it is its own sentence.
+- **Type stops growing where the container does.** SonicJobs' sizes grow to
+  a 1728px screen but the container stops at 1424px, so on a 16-inch
+  MacBook Pro each line held fewer words and headlines broke differently
+  than on a laptop ("They have a / completion problem."). The four headline
+  sizes are now capped at their 1424px values (display 96, heads 80, feature
+  68, statement 56; theirs run to 112 / 92 / 77.8 / 62), and the section
+  head measure is 1280, not 1120. Breaks are now identical from 1024 to
+  1728px wide.
+- **Leading**: display and heads 0.96 → 1.02; card titles get their own
+  `leading-crisp-title` at 1.1 (at 0.96 the descenders of one line touched
+  the ascenders of the next).
+
+## Three copy rules (Stephen, 15 Dec 2026)
+
+They bind every CRISP page, and are written at the top of
+`src/data/content/crisp.ts`:
+
+1. **"Aplify Intelligence", never "AI"**, for anything Aplify's own
+   technology does. "AI search" stays, because it names other people's
+   tools (ChatGPT and the like).
+2. **Applications land in the client's Aplify dashboard.** Never promise
+   they land in the ATS: that depends on an integration existing. An ATS
+   connection is done on request, and is worded that way.
+3. **No ATS is named**, anywhere: not Eploy, not TribePad, not Workday.
+
+These replace V2_HANDOVER §5 and §6.3, which allowed Eploy by name, and the
+Bible where it lists ATSs. What changed on the pages: Home's third "How it
+works" tab ("…it lands in your dashboard"), the "Your ATS" card and its
+section heading ("Nothing replaced. Connected where you need it."), the nav
+label ("Your setup"); Aplify Apply's "Into your dashboard" section and its
+record; Talent pool's wording, which no longer names OpenAI. The ATS as the
+thing candidates abandon ("the ATS form", "Keep the ATS. Lose the
+friction.") is unchanged.
+
+## Icons (15 Dec 2026)
+
+Stephen: "we're missing icons, they will add a lot". One set, lucide
+(`lucide-react`), at one stroke width (`ICON_STROKE`, 1.5). Two uses only,
+both in `primitives.tsx`:
+
+- **`CardIcon`**: a 40px tile, blue on a blue wash, at the top of a plain
+  card (Home's "Your ATS" cards, Talent pool's Joining and Profile checks).
+- **`LabelIcon`**: 16px, inline before a card's caps label, where the card
+  is a tab or already carries a drawing (How it works, Aplify Apply's "Why
+  people give up"). It takes the label's colour, so it turns blue on the
+  open tab.
+
+An icon names its card's subject; none is decoration. `CardArrow`, the
+record's ticks and the search glyph come from the same set. Lists keep their
+7px square markers.
+
 ## Sections (from the sitemap)
 
-1. **Hero** (no eyebrow): "You got them as far as Apply. Don't lose them there." The
-   last word is typed and cycles (Apply, the job page, the form), like
-   SonicJobs' "on ChatGPT". Beside it, `ApplyDevice`, the questions-first
-   step drawn on a phone, playing on a loop.
-2. **Logos:** the three cleared clients, in greyscale.
+1. **Hero** (no eyebrow): "You got them this far. Don't lose them at the job
+   search." The last words are typed and cycle (the job search, the job
+   page, the apply form), like
+   SonicJobs' "on ChatGPT". No phone for now (see Headlines above).
+2. **Logos:** five clients in greyscale, a carousel at the foot of the hero.
 3. **Problem:** the completion problem, then the Brandon Trust drop-off
    line, drawn left to right by a spring on its clip-path.
 4. **Compare:** the ATS way beside Aplify Apply, then "Nobody remembers
@@ -150,11 +233,132 @@ Measured again on Stephen's steer ("look a bit more closely"):
 8. **Close:** a two-tone statement and one button. Every "Book a demo"
    opens the existing `BookDemoOverlay`.
 
+## Aplify Apply (`/aplify-apply`, 15 Dec 2026)
+
+The second page of the sitemap, built from the Bible's "Module: Aplify
+Apply". Seven sections in the sitemap's order, all from the Home page's
+primitives:
+
+1. **Hero** (with an eyebrow, because a product page should say which
+   product it is): "No account. No redirect. Just apply.", the last two
+   words in the action blue. `JourneyDevice` (the whole application on one
+   phone under a step rail) is built but out of the hero for now.
+2. **Why people give up:** four cards, each headed by a small still drawing
+   (a password field, an address bar changing, a twenty-field grid, a desk
+   form on a phone). Generic form furniture only, never a product's screen.
+3. **What changes** (5 + 7): `FeatureList`, beside the "not suitable" page in
+   the Home comparison's product window.
+4. **Proof:** the page's one gradient. The figures run to their values once
+   (`CountUp`, a spring; 30% counts down from 85%). Under it, on plain
+   ground and labelled "An example, not a client result", the Bible's cost
+   example drawn as how many of 300 people finish.
+5. **Into your ATS** (7 + 5): `HandoffRecord`, one application's record from
+   Aplify's side, its four events lighting in turn. No ATS screen is drawn
+   (V2_HANDOVER §6.4).
+6. **Your choice:** with Aplify Apply and without it, two ruled columns.
+7. **Close:** the two-tone statement and one button.
+
+Shared parts added for it: `CrispShell`, `useLoopStep` (the on-screen,
+reduced-motion-aware frame loop the drawn scenes use) and `CountUp`. The
+header's "Aplify Apply" link and the footer's now go to the page; the other
+three header links still point at Home's sections.
+
+Claims are audited at the top of `crisp-apply.ts`: Eploy is the only ATS
+named, the 85 → 30 is always "application drop-off rate", and sample people
+sit on reserved example domains.
+
+## Talent pool (`/talent-pool`, 15 Dec 2026)
+
+Not in the sitemap's launch set (it sat under "phase two, when a client is
+live"). Stephen, 15 Dec 2026: it is ready to use, so it goes on the site
+now whether or not anyone is using it yet. Built from the Bible's "Module:
+Talent pool", with only the features marked Live or Ready to launch.
+
+1. **Hero:** "You already paid for that candidate." / "Keep them."
+2. **Joining:** six cards (join by choice, no password, a CV fills the
+   profile, what and where, a weekly job email, their data).
+3. **For recruiters** (7 + 4): `SearchScene`, a plain-words search for
+   "dementia care nights" returning three people whose own words differ,
+   beside the list.
+4. **Profile checks:** the AI score, timeline and CV check, said plainly,
+   with a line naming OpenAI.
+5. **Records and consent**, then the **close**.
+
+No proof section, logo or figure: no client uses it yet, and nothing on the
+page implies one does. Left off because planned or unreleased: one-click
+apply from the pool, sending a job to members, saved searches, the personal
+dashboard, company stories, "recommend a friend". It is in the header (after
+Aplify Apply), the footer and `sitemap.xml`.
+
+## Home v2 (`/v2`, 15 Dec 2026)
+
+A second version of Home, kept beside the first (Stephen: "on a new v2 of
+the page, I want to keep where we are up to"). `/` is untouched. v2 is
+`src/views/crisp/v2/`, noindexed and not in `sitemap.xml`; every section
+under the hero is Home's own component, so Home's changes carry into it.
+
+The difference is the hero, where the demo is the focus (second pass,
+Stephen: "bigger and more engaging... the demo should be the obvious
+focus"). Every competitor shows a screenshot of a form; Aplify sells a form
+people finish, so this one can be finished.
+
+- **Headline** at full display size, top left, held to 1040px so it sets on
+  three lines and its two short lines leave the right of the screen free.
+- **`LiveApply`** is the top half of a large phone (a dark frame, rounded
+  top, flat foot) rising from the hero's bottom-right corner into that
+  space: 448px wide, 512px from 1536px up. It speaks at statement size, one
+  thing at a time, with 56px buttons, the largest on the page. No job title
+  on it.
+- **It opens on a job search, not the form** (third pass: "there's a
+  danger we look like that's all we do"). Step 1 of 6 is "Jobs near you.":
+  three jobs nearest first, and a Car / Bus / On foot switch that re-orders
+  them. Tapping a job opens its page. The status reads "Try me",
+  and the clock starts on the first tap, so the last screen says "Found a
+  job and applied in N seconds." Six bars and one line ("Step 3 of 6 ·
+  Questions") replace the row of step labels, which don't fit a phone.
+- **A job page sits between the search and the form** (fourth pass). Step 2
+  of 6 is the job's own page: title, place and travel time, hours, the pay
+  up front, a short summary, "Apply now" and "Back to jobs". It is what
+  Aplify's job clean-up produces. Pay is illustrative.
+- **Screens use the phone's whole height** (fifth pass: "use available
+  height"). What a screen says sits at the top; what you tap sits at the
+  foot, 32px above the phone's cut-off edge. The CV drop zone and the
+  thank-you fill the space between.
+- **The job description is fuller, and fades.** Each job now has a summary,
+  "What you'll do" and "What you get". The description takes the height
+  left between the pay and the Apply button and fades out at its foot when
+  there isn't room; its own bottom padding is as deep as the fade, so when
+  it all fits nothing is faded. Nothing scrolls.
+- Because screens adapt, the hero's floor drops to 640px
+  (`--raw-crisp-hero-min`) and on a 720px-high window every button is above
+  the fold. Below 1280px the phone is a fixed 656px tall, so it doesn't
+  change height from step to step.
+- **A pointing finger bobs beside "Try me"** (lucide `Pointer`, turned to
+  point down) until the first tap, then stops for good. It is a looping
+  spring, not a keyframe, and never starts under reduced motion.
+- **The phone sits higher**: 80px down, not 208. It stands beside the
+  headline, whose longest line ends short of it.
+- **The headline floats** midway between the header and the copy, not
+  against the top.
+- **Copy and buttons** bottom left. **Logos** move under the fold, into a
+  strip after the hero.
+- Below 1280px the three stack (headline, copy, phone), because the
+  headline's short lines would run under the phone.
+
+- Start, three yes/no questions (a "no" shows the kind "not suitable" page),
+  an optional first name, a sample CV, then a thank-you with **how long it
+  took them**, timed from the first tap.
+- Nothing leaves the browser: it is not a `<form>`, nothing is posted, no
+  file picker opens. It says so before the first tap and after the last
+  (V2_HANDOVER §6.7). Copy in `data/content/crisp-v2.ts`.
+- Real buttons and a labelled input, an `aria-live` region for the step
+  changes, and no looping motion, because the visitor drives it.
+
 ## Motion
 
 - All reveals are the shared `Reveal` presets (springs).
-- Headings are **static**, not the text engine, so they keep the measured
-  0.96 leading. Anything moved onto the text engine must go to 1.1 (rule 3).
+- Headings are **static**, not the text engine, so they can sit at 1.02
+  leading. Anything moved onto the text engine must go to 1.1 (rule 3).
 - The typed word, the caret and the phone loop are discrete state changes
   (text swaps, opacity, colour) on token timing, which ADR-0014 allows.
   Nothing uses `@keyframes`.
@@ -167,8 +371,16 @@ Measured again on Stephen's steer ("look a bit more closely"):
 - Display weight: 400 (SonicJobs) or the Playbook's 550.
 - Whether to keep the gradient moment at all.
 - Which ATSs the site names, and whether with logos (Lee).
-- The nav links point at sections of this page until the four product
-  pages exist; the footer lists them as plain text.
+- The nav links point at sections of Home until the remaining three product
+  pages exist (Aplify Apply has its own); the footer lists those as plain
+  text.
+- **AI and people.** The Talent pool page says the AI reads profiles there;
+  the Bible's line elsewhere is "works on adverts, not on people". One
+  agreed wording is needed (Stephen and Lee).
+- Home's close and Aplify Apply's close both open on "How many people start
+  your application". The sitemap gives that line to Aplify Apply; Home's
+  needs a different one, and the sitemap's own suggestion for Home repeats
+  the hero.
 
 ## Related
 

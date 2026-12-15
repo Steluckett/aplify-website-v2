@@ -1,3 +1,5 @@
+import { ArrowRight, type LucideIcon } from "lucide-react";
+import { Fragment } from "react";
 import type { ElementType, ReactNode } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
@@ -41,8 +43,17 @@ export const Grid = ({
 );
 
 /**
- * A full-width section: the section padding, and a hairline across its top,
- * as every SonicJobs section after the hero has. `tone="band"` is the grey.
+ * The hairline across the top of a section, only where two white sections
+ * meet. A grey section carries none, and neither does a white one that
+ * follows a grey one: the change of ground already divides them (Stephen,
+ * 15 Dec 2026: "we don't need them").
+ */
+export const SECTION_RULE =
+  "border-t border-crisp-rule [.bg-crisp-band+&]:border-t-0";
+
+/**
+ * A full-width section: the section padding, and `SECTION_RULE` when it is
+ * white. `tone="band"` is the grey.
  */
 export const Band = ({
   id,
@@ -61,7 +72,7 @@ export const Band = ({
   <section
     id={id}
     aria-label={label}
-    className={`border-t border-crisp-rule py-crisp-section ${tone === "band" ? "bg-crisp-band" : "bg-crisp-ground"} ${className}`}
+    className={`py-crisp-section ${tone === "band" ? "bg-crisp-band" : `bg-crisp-ground ${SECTION_RULE}`} ${className}`}
   >
     {children}
   </section>
@@ -116,20 +127,52 @@ export const CardLabel = ({
  * ADR-0014 allows as a CSS transition.
  */
 export const CardArrow = ({ active = false }: { active?: boolean }) => (
-  <svg
-    viewBox="0 0 20 20"
-    fill="none"
+  <ArrowRight
     aria-hidden
+    strokeWidth={ICON_STROKE}
     className={`size-5 transition-[color,translate] duration-[var(--duration-base)] ease-entrance group-hover:translate-x-1 group-hover:text-crisp-accent ${active ? "text-crisp-accent" : "text-crisp-muted"}`}
+  />
+);
+
+/**
+ * ICONS (Stephen, 15 Dec 2026: "we're missing icons, they will add a lot").
+ * One set, lucide, at one stroke. Two uses only:
+ *   `CardIcon`   a 40px tile at the top of a plain card, blue on a blue wash
+ *                (violet for an outcome), the card's one spot of colour.
+ *   `LabelIcon`  16px, inline before a card's caps label, where the card
+ *                already carries a drawing or is a tab. It takes the label's
+ *                colour.
+ * Icons name the card's subject. They are never decoration on their own.
+ */
+export const ICON_STROKE = 1.5;
+
+export const CardIcon = ({
+  icon: Icon,
+  tone = "accent",
+}: {
+  icon: LucideIcon;
+  tone?: "accent" | "outcome";
+}) => (
+  <span
+    aria-hidden
+    className={`flex size-10 items-center justify-center rounded-crisp-panel ${tone === "outcome" ? "bg-crisp-outcome-wash text-crisp-outcome" : "bg-crisp-accent-wash text-crisp-accent"}`}
   >
-    <path
-      d="M4 10h11.5M11 5.5 15.5 10 11 14.5"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
+    <Icon strokeWidth={ICON_STROKE} className="size-5" />
+  </span>
+);
+
+export const LabelIcon = ({
+  icon: Icon,
+  active = false,
+}: {
+  icon: LucideIcon;
+  active?: boolean;
+}) => (
+  <Icon
+    aria-hidden
+    strokeWidth={ICON_STROKE}
+    className={`size-4 shrink-0 transition-colors duration-[var(--duration-base)] ease-entrance ${active ? "text-crisp-accent" : "text-crisp-muted"}`}
+  />
 );
 
 /** Small pills in a wrapping row. `tone="outcome"` sets them on a violet wash. */
@@ -178,8 +221,35 @@ export const FeatureList = ({
 );
 
 /**
+ * Keeps each sentence of a headline together (Stephen, 15 Dec 2026: no
+ * single word left at the end of a line to start the next sentence). Every
+ * sentence is an inline-block, so one that doesn't fit beside the last
+ * starts a new line whole, and only wraps inside itself when it is longer
+ * than the line, where its lines are balanced. Headlines then stack the way they are read:
+ * "Candidates don't compare ATSs." / "They compare experiences."
+ */
+export const Sentences = ({ children }: { children: string }) => {
+  const parts = children.split(/(?<=[.?!]) +/);
+  // A single sentence has nothing to keep together: it wraps as the heading does.
+  if (parts.length < 2) return <>{children}</>;
+  return (
+    <>
+      {parts.map((s, i) => (
+        <Fragment key={s}>
+          {i > 0 ? " " : null}
+          {/* Balanced, and without the no-widow tie: on a narrow screen the
+              tie ("compare experiences") could strand the first word
+              ("They") on a line of its own. Balance prevents both. */}
+          <span className="inline-block text-balance">{s.replace(/\u00a0/g, " ")}</span>
+        </Fragment>
+      ))}
+    </>
+  );
+};
+
+/**
  * The section heading. Static (no text engine), so it takes the measured
- * 0.96 leading. `muted` is the grey second sentence SonicJobs uses on its
+ * display leading (1.02). `muted` is the grey second sentence SonicJobs uses on its
  * closing statements.
  *
  * WIDTH (Stephen, 15 Dec 2026: "we're restricting headline widths a lot. We
@@ -212,11 +282,17 @@ export const Heading = ({
       <Tag
         className={`${sizes[size]} leading-crisp-display font-normal tracking-crisp-display text-crisp-ink ${className}`}
       >
-        {children}
+        {typeof children === "string" ? <Sentences>{children}</Sentences> : children}
         {muted ? (
           <>
             {" "}
-            <span className="text-crisp-muted">{muted}</span>
+            {/* A grey line that is its own sentence holds together; one that
+                finishes the ink sentence ("…and never finish it?") flows on. */}
+            <span
+              className={`text-crisp-muted ${typeof children === "string" && /[.?!]$/.test(children) ? "inline-block" : ""}`}
+            >
+              {muted}
+            </span>
           </>
         ) : null}
       </Tag>
