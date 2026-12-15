@@ -7,12 +7,12 @@ import { DemoButton } from "./demo-button";
 import { Container } from "./primitives";
 
 /**
- * The sticky header: 64px, the ground at 92% with a blur, a hairline under
- * it. Measured off SonicJobs. The links point at sections of this page for
+ * The sticky header: 64px, the ground at 92% with a blur. Measured off
+ * SonicJobs, but with no hairline under it (Stephen, 15 Dec 2026). The links point at sections of this page for
  * now; they move to the four product pages once those are built.
  */
 export const CrispNav = () => (
-  <header className="sticky top-0 z-40 border-b border-crisp-rule bg-crisp-veil backdrop-blur-md">
+  <header className="sticky top-0 z-40 bg-crisp-veil backdrop-blur-md">
     <Container className="flex h-crisp-header items-center gap-8">
       <Link href="/" aria-label="Aplify home" className="flex items-center">
         <Image
