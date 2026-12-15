@@ -5,7 +5,8 @@
    15 Dec 2026, then fitted to the Aplify Brand Playbook v3. Light, very
    little ornament: one face (Inter, which the Playbook also specifies) at a
    light display weight with tight tracking, navy on near-white, grey for
-   everything secondary, one blue for actions, 1px rules instead of shadows.
+   everything secondary, Aplify blue for actions and Aplify violet for
+   outcomes, 1px rules instead of shadows.
    Scoped: nothing here applies outside a `.crisp` root, so the Aurora page
    at /classic is untouched.
 
@@ -26,10 +27,24 @@
 
    Departures, each deliberate:
      - Ink is the Playbook's navy #041324, not SonicJobs' #101828.
-     - The action blue is #2563c9. White on the Playbook's #3c78eb is
-       4.37:1 and fails AA; #2563c9 carries white at 5.67:1.
-     - The Playbook's sky-to-violet sweep is kept, as a FILL only, once a
-       page (the proof band). SonicJobs uses none.
+     - COLOUR (Stephen, 15 Dec 2026: away from SonicJobs, Aplify's own
+       palette, two usable colours). Two hues, one job each:
+         Blue   #3268d8  ACTION: buttons, links, active tabs, progress,
+                         the typed word. The Playbook blue (#3c78eb)
+                         deepened just enough to clear AA everywhere:
+                         white on it 5.11:1, as text 5.05:1 on the ground
+                         and 4.55:1 on the band. #3c78eb itself fails
+                         (4.14 / 3.68), so it lives only in gradients.
+         Violet #5b4ee0  OUTCOME: what Aplify changes for the candidate
+                         (the Aplify Apply side, the 30% end, its pills,
+                         the confirmation tick). The Playbook's own value;
+                         white on it 5.82:1, as text 5.75 / 5.17. An older
+                         note in globals.css says violet fails as text; at
+                         these grounds it does not.
+       Rationed: roughly 90% navy, grey and white, 7% blue, 3% violet.
+       Sky is a gradient start only (2.8:1); cyan is the wordmark only.
+     - The gradient is the two brand colours meeting, blue into violet, as
+       a FILL only, once a page (the proof band). SonicJobs uses none.
      - Display headings here are static, so they take the measured 0.96
        leading. Anything handed to the text engine must use 1.1 instead
        (AGENTS.md rule 3).
@@ -43,9 +58,11 @@
   --raw-crisp-band: #eef2f7;
   --raw-crisp-white: #ffffff;
   --raw-crisp-line: #dbe2e9;
-  --raw-crisp-blue: #2563c9; /* white on it 5.67:1 */
-  --raw-crisp-blue-deep: #1d4fa3; /* hover */
-  --raw-crisp-blue-wash: rgb(37 99 201 / 0.08);
+  --raw-crisp-blue: #3268d8; /* Aplify blue for type and fills: white on it 5.11:1 */
+  --raw-crisp-blue-deep: #2853b0; /* hover */
+  --raw-crisp-blue-wash: rgb(50 104 216 / 0.08);
+  --raw-crisp-violet: #5b4ee0; /* Aplify violet: white on it 5.82:1, as text 5.75:1 */
+  --raw-crisp-violet-wash: rgb(91 78 224 / 0.07);
   --raw-crisp-ink-wash: rgb(4 19 36 / 0.04);
   --raw-crisp-ink-wash-strong: rgb(4 19 36 / 0.08);
   --raw-crisp-ground-veil: rgb(252 254 255 / 0.92); /* the sticky header */
@@ -100,26 +117,29 @@
   --crisp-action-ink: var(--raw-crisp-white);
   --crisp-accent: var(--raw-crisp-blue);
   --crisp-accent-wash: var(--raw-crisp-blue-wash);
+  --crisp-outcome: var(--raw-crisp-violet);
+  --crisp-outcome-wash: var(--raw-crisp-violet-wash);
   --crisp-wash: var(--raw-crisp-ink-wash);
   --crisp-wash-strong: var(--raw-crisp-ink-wash-strong);
   --crisp-veil: var(--raw-crisp-ground-veil);
-  /* The Playbook sweep, from the global primitives. A fill, never type. */
+  /* The gradient: blue into violet, the two brand colours meeting, with a
+     short sky lead-in from the Playbook sweep. A fill, never type. */
   --crisp-sweep: linear-gradient(
     115deg,
     var(--raw-color-sky),
-    var(--raw-color-blue) 52%,
-    var(--raw-color-violet)
+    var(--raw-color-blue) 28%,
+    var(--raw-crisp-violet)
   );
-
-  /* The same sweep on its deep stops, for white type: white clears AA on
-     every stop (sky-deep 4.6:1, royal 5.67:1, violet-deep 6.5:1), where the
-     light sky start of the sweep above carries white at only 2.8:1. */
+  /* The same on stops that carry white type: Aplify blue (5.11:1) into the
+     Playbook's deep violet (6.69:1). No sky, which carries white at 2.8:1. */
   --crisp-sweep-deep: linear-gradient(
     115deg,
-    var(--raw-color-sky-deep),
-    var(--raw-crisp-blue) 52%,
+    var(--raw-crisp-blue),
     var(--raw-color-violet-deep)
   );
+  /* The chart line's two ends, for SVG stops. */
+  --crisp-line-start: var(--raw-crisp-blue);
+  --crisp-line-end: var(--raw-crisp-violet);
 
   background: var(--crisp-ground);
   color: var(--crisp-ink);
@@ -139,6 +159,8 @@
   --color-crisp-action-ink: var(--crisp-action-ink);
   --color-crisp-accent: var(--crisp-accent);
   --color-crisp-accent-wash: var(--crisp-accent-wash);
+  --color-crisp-outcome: var(--crisp-outcome);
+  --color-crisp-outcome-wash: var(--crisp-outcome-wash);
   --color-crisp-wash: var(--crisp-wash);
   --color-crisp-wash-strong: var(--crisp-wash-strong);
   --color-crisp-veil: var(--crisp-veil);

@@ -10,6 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 ## 2026-12-15
 
+- **CRISP, Aplify's own colours.** Blue moves to `#3268d8` (the Playbook
+  blue, deepened to clear AA) for actions; Aplify violet `#5b4ee0` joins as
+  the second colour, for outcomes. The gradient is now blue into violet.
+  See [[crisp-option]].
 - **CRISP, the small details.** No hero eyebrow; caps eyebrows and card
   labels; SonicJobs-style tab cards with per-card progress tracks and
   bottom-right arrows; arrows on the box cards; pills; 16px buttons. Widows

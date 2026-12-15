@@ -13,8 +13,8 @@ import {
 } from "./primitives";
 
 /**
- * Proof. The page's ONE gradient moment: the Playbook sweep as the band's
- * ground on its deep stops, so white type clears AA on every part of it. Figures and quotes are the
+ * Proof. The page's ONE gradient moment: Aplify blue into violet as the
+ * band's ground, on stops where white type clears AA everywhere. Figures and quotes are the
  * approved ones from V2_HANDOVER §5, always worded "application drop-off
  * rate" so the 85 → 30 can't be read as a completion rate.
  */

@@ -37,11 +37,39 @@ src/app/classic/page.tsx     The Aurora page, for comparison
 | Body | 19px · 1.55 · −0.015em · grey | `text-crisp-body`, 17 → 19 |
 | Ink / grey | #101828 / #5e6a7a | Playbook navy #041324 / #5e6a7a |
 | Ground / band / rule | #fcfeff / #ecf2f7 / #dbe2e9 | #fcfeff / #eef2f7 / #dbe2e9 |
-| Action | #2556d8 | #2563c9 (white on it 5.67:1) |
+| Action | #2556d8 | Aplify blue #3268d8 (white on it 5.11:1) |
+| Second colour | none | Aplify violet #5b4ee0, for outcomes (white on it 5.82:1) |
 | Container | 1376px | `max-w` container + 12 columns, 24px gutter |
 | Sections | 124px top and bottom | `py-crisp-section`, 72 → 124 |
 | Radii | pill · 16 · 12 · 8 | the same |
-| Shadows, gradients | none | none, except the Playbook sweep once per page |
+| Shadows, gradients | none | none, except blue into violet once per page |
+
+## Colour: Aplify's own, two jobs (15 Dec 2026)
+
+Stephen's steer: away from SonicJobs, Aplify's palette, a couple of usable
+colours, keep the blue and the purple. Each hue has one job:
+
+- **Blue `#3268d8` = action.** Buttons, links, active tabs and labels,
+  progress lines, the typed word. It is the Playbook blue (`#3c78eb`)
+  deepened just enough to clear AA everywhere; `#3c78eb` itself fails for
+  white on a button (4.14:1) and as small text on the band (3.68:1), so it
+  stays inside gradients.
+- **Violet `#5b4ee0` = outcome.** What Aplify changes for the candidate: the
+  Aplify Apply side of the comparison (border, wash, label, marker, pills),
+  the 30% end of the chart and its label, the phone's confirmation tick.
+  The Playbook's own value; AA as text and under white. (An older note in
+  `globals.css` says violet fails as text; on these grounds it doesn't.)
+- **The gradient** is the two meeting: blue into violet, with a short sky
+  lead-in on the bright version (the phone glow) and none on the deep
+  version that carries white type (the proof band). The chart line runs
+  blue to violet.
+- Roughly 90% navy, grey and white, 7% blue, 3% violet. Sky is a gradient
+  start only; cyan is the wordmark only.
+
+Tokens: `--crisp-action` / `--crisp-accent` (blue), `--crisp-outcome` /
+`--crisp-outcome-wash` (violet), `--crisp-sweep`, `--crisp-sweep-deep`,
+`--crisp-line-start` / `-end`. `CardLabel`, `TagRow` and `Bullet` take a
+`tone` to switch to violet.
 
 ## The small details (second pass, 15 Dec 2026)
 

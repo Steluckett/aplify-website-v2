@@ -81,16 +81,27 @@ export const Eyebrow = ({ children }: { children: ReactNode }) => (
 export const CardLabel = ({
   children,
   active = false,
+  tone,
 }: {
   children: ReactNode;
   active?: boolean;
-}) => (
-  <span
-    className={`block text-crisp-label font-semibold tracking-crisp-label uppercase transition-colors duration-[var(--duration-base)] ease-entrance ${active ? "text-crisp-accent" : "text-crisp-muted"}`}
-  >
-    {children}
-  </span>
-);
+  /** Overrides `active`: "outcome" sets it in violet. */
+  tone?: "accent" | "outcome" | "muted";
+}) => {
+  const t = tone ?? (active ? "accent" : "muted");
+  const colour = {
+    accent: "text-crisp-accent",
+    outcome: "text-crisp-outcome",
+    muted: "text-crisp-muted",
+  }[t];
+  return (
+    <span
+      className={`block text-crisp-label font-semibold tracking-crisp-label uppercase transition-colors duration-[var(--duration-base)] ease-entrance ${colour}`}
+    >
+      {children}
+    </span>
+  );
+};
 
 /**
  * The small arrow SonicJobs pins to the bottom-right of its cards. Blue when
@@ -115,14 +126,20 @@ export const CardArrow = ({ active = false }: { active?: boolean }) => (
   </svg>
 );
 
-/** SonicJobs' small grey pills ("No PII collected"), in a wrapping row. */
-export const TagRow = ({ items }: { items: readonly string[] }) =>
+/** Small pills in a wrapping row. `tone="outcome"` sets them on a violet wash. */
+export const TagRow = ({
+  items,
+  tone = "neutral",
+}: {
+  items: readonly string[];
+  tone?: "neutral" | "outcome";
+}) =>
   items.length ? (
     <ul className="flex flex-wrap gap-1.5">
       {items.map((t) => (
         <li
           key={t}
-          className="rounded-full bg-crisp-wash px-2.5 py-1 text-crisp-label font-medium text-crisp-ink"
+          className={`rounded-full px-2.5 py-1 text-crisp-label font-medium ${tone === "outcome" ? "bg-crisp-outcome-wash text-crisp-outcome" : "bg-crisp-wash text-crisp-ink"}`}
         >
           {t}
         </li>
@@ -212,10 +229,14 @@ export const Lead = ({
   </Reveal>
 );
 
-/** The blue square SonicJobs uses as a list marker: 7px, square corners. */
-export const Bullet = () => (
+/** The square list marker: 7px, square corners. Blue, or violet for outcomes. */
+export const Bullet = ({
+  tone = "accent",
+}: {
+  tone?: "accent" | "outcome";
+}) => (
   <span
     aria-hidden
-    className="mt-[0.5em] size-crisp-marker shrink-0 bg-crisp-accent"
+    className={`mt-[0.5em] size-crisp-marker shrink-0 ${tone === "outcome" ? "bg-crisp-outcome" : "bg-crisp-accent"}`}
   />
 );

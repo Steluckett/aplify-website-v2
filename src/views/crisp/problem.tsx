@@ -86,9 +86,8 @@ export const CrispProblem = () => {
             >
               <defs>
                 <linearGradient id="crisp-line" x1="0" x2="1">
-                  <stop offset="0" stopColor="var(--raw-color-sky)" />
-                  <stop offset="0.55" stopColor="var(--raw-color-blue)" />
-                  <stop offset="1" stopColor="var(--raw-color-violet)" />
+                  <stop offset="0" stopColor="var(--crisp-line-start)" />
+                  <stop offset="1" stopColor="var(--crisp-line-end)" />
                 </linearGradient>
               </defs>
               {[0, 50, 100].map((v) => (
@@ -105,11 +104,11 @@ export const CrispProblem = () => {
               ))}
               <path d={path} fill="none" stroke="url(#crisp-line)" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               <circle cx={x(0)} cy={y(chart.before.value)} r={5} fill="var(--crisp-muted)" />
-              <circle cx={x(1)} cy={y(chart.after.value)} r={5} fill="var(--raw-color-violet)" />
+              <circle cx={x(1)} cy={y(chart.after.value)} r={5} fill="var(--crisp-outcome)" />
               <text x={x(0)} y={y(chart.before.value) - 14} fontSize={13} fill="var(--crisp-muted)">
                 {chart.before.value}% · {chart.before.label}
               </text>
-              <text x={x(1)} y={y(chart.after.value) - 14} fontSize={13} textAnchor="end" fill="var(--crisp-ink)">
+              <text x={x(1)} y={y(chart.after.value) - 14} fontSize={13} textAnchor="end" fill="var(--crisp-outcome)">
                 {chart.after.value}% · {chart.after.label}
               </text>
             </svg>
@@ -135,9 +134,9 @@ const Journey = ({
   good?: boolean;
 }) => (
   <div
-    className={`flex h-full flex-col rounded-crisp-card border p-6 md:p-8 ${good ? "border-crisp-accent bg-crisp-accent-wash" : "border-crisp-rule bg-crisp-surface"}`}
+    className={`flex h-full flex-col rounded-crisp-card border p-6 md:p-8 ${good ? "border-crisp-outcome bg-crisp-outcome-wash" : "border-crisp-rule bg-crisp-surface"}`}
   >
-    <CardLabel active={good}>{label}</CardLabel>
+    <CardLabel tone={good ? "outcome" : "muted"}>{label}</CardLabel>
     <ol className="mt-6 flex flex-col gap-2">
       {steps.map((s, i) => (
         <li
@@ -155,10 +154,10 @@ const Journey = ({
     </ol>
     <div className="mt-auto flex flex-col gap-4 pt-8">
       <p className="flex gap-3 text-crisp-ui text-crisp-ink">
-        <Bullet />
+        <Bullet tone={good ? "outcome" : "accent"} />
         {foot}
       </p>
-      <TagRow items={tags} />
+      <TagRow items={tags} tone="outcome" />
     </div>
   </div>
 );
