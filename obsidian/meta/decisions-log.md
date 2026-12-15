@@ -1,12 +1,41 @@
 ---
 tags: [meta, decision]
-updated: 2026-09-01
+updated: 2026-12-15
 ---
 
 # Decisions Log (ADRs)
 
 Architecture Decision Records. Each entry captures a choice, its context, and its
 consequences. Use [[templates/adr-note]] for new entries. Newest first.
+
+---
+
+## ADR-0036 — A third homepage direction, measured off sonicjobs.com
+
+- **Date:** 2026-12-15
+- **Status:** Proposed (on branch `design/crisp-home`)
+
+**Context.** Stephen set aside the design work so far (Aurora, the
+dark-luxury build, the SIGNALS option) and asked for a look "very close to"
+sonicjobs.com: big light type, black, white and grey with one highlight
+colour, the Aplify gradient only in places. The site launches in January as
+a light, five-page build, and the same look is to drive animated UI videos.
+(ADR-0035 is the SIGNALS option, on its own branch.)
+
+**Decision.** Build the Home page as a scoped option, CRISP: tokens in
+`src/app/crisp.css` under a `.crisp` root, copy in
+`src/data/content/crisp.ts`, sections in `src/views/crisp/`. Values are
+measured off SonicJobs and fitted to the Brand Playbook v3: Inter (both
+agree), navy ink, #2563c9 for actions because white on the Playbook's
+#3c78eb fails AA, and the sweep used once a page, on its deep stops, as a
+fill. Headings are static so they keep the measured 0.96 leading. The page
+follows the sitemap proposal of the same day. See [[crisp-option]].
+
+**Consequences.** `/` renders CRISP on this branch, with Aurora at `/classic`.
+Nothing outside `.crisp` changes. The other four product pages are still to
+build, and the nav points at sections of Home until they are. Open: the
+display weight (400 or the Playbook's 550), the gradient, and which ATSs to
+name.
 
 ---
 

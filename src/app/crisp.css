@@ -1,0 +1,164 @@
+/* ---------------------------------------------------------------------------
+   CRISP: the third homepage direction (branch `design/crisp-home`).
+
+   Measured off sonicjobs.com's home page at a 1728px viewport on
+   15 Dec 2026, then fitted to the Aplify Brand Playbook v3. Light, very
+   little ornament: one face (Inter, which the Playbook also specifies) at a
+   light display weight with tight tracking, navy on near-white, grey for
+   everything secondary, one blue for actions, 1px rules instead of shadows.
+   Scoped: nothing here applies outside a `.crisp` root, so the Aurora page
+   at /classic is untouched.
+
+   Same three tiers as globals.css:
+     Tier 1  --raw-crisp-*   primitives, the only literals
+     Tier 2  .crisp { }      semantic roles
+     Tier 3  @theme inline   Tailwind bindings (`text-crisp-*`, `bg-crisp-*`)
+
+   What was measured (SonicJobs → here):
+     display  Inter 400 · 112px · lh 0.96 · -0.055em  → fluid, capped at 112
+     heads    400 · 78-92px                            → fluid, capped at 80
+     statement 400 · 62px · grey                       → fluid, capped at 56
+     card     400 · 38px                               → fluid, capped at 38
+     body     400 · 19px · lh 1.55 · -0.015em · grey   → 17-19px
+     ink #101828 / grey #5e6a7a / ground #fcfeff / band #ecf2f7 / line #dbe2e9
+     container 1376px · sections 124px top and bottom · radii pill/16/12/8
+     no shadows, no gradients
+
+   Departures, each deliberate:
+     - Ink is the Playbook's navy #041324, not SonicJobs' #101828.
+     - The action blue is #2563c9. White on the Playbook's #3c78eb is
+       4.37:1 and fails AA; #2563c9 carries white at 5.67:1.
+     - The Playbook's sky-to-violet sweep is kept, as a FILL only, once a
+       page (the proof band). SonicJobs uses none.
+     - Display headings here are static, so they take the measured 0.96
+       leading. Anything handed to the text engine must use 1.1 instead
+       (AGENTS.md rule 3).
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* Colour */
+  --raw-crisp-ink: #041324; /* Playbook navy. 17.9:1 on the ground */
+  --raw-crisp-grey: #5e6a7a; /* 5.6:1 on the ground, 5.1:1 on the band */
+  --raw-crisp-ground: #fcfeff;
+  --raw-crisp-band: #eef2f7;
+  --raw-crisp-white: #ffffff;
+  --raw-crisp-line: #dbe2e9;
+  --raw-crisp-blue: #2563c9; /* white on it 5.67:1 */
+  --raw-crisp-blue-deep: #1d4fa3; /* hover */
+  --raw-crisp-blue-wash: rgb(37 99 201 / 0.08);
+  --raw-crisp-ink-wash: rgb(4 19 36 / 0.04);
+  --raw-crisp-ink-wash-strong: rgb(4 19 36 / 0.08);
+  --raw-crisp-ground-veil: rgb(252 254 255 / 0.92); /* the sticky header */
+
+  /* Type. Sizes are geometry, not a themeable role, so they bind straight
+     off Tier 1, as the global scale does. */
+  --raw-crisp-text-display: clamp(2.75rem, 6.4vw, 7rem); /* 44 → 112 */
+  --raw-crisp-text-head: clamp(2.25rem, 4.6vw, 5rem); /* 36 → 80 */
+  --raw-crisp-text-statement: clamp(1.75rem, 3.4vw, 3.5rem); /* 28 → 56 */
+  --raw-crisp-text-title: clamp(1.5rem, 2.2vw, 2.375rem); /* 24 → 38 */
+  --raw-crisp-text-figure: clamp(3rem, 6vw, 6rem); /* 48 → 96 */
+  --raw-crisp-text-body: clamp(1.0625rem, 1.1vw, 1.1875rem); /* 17 → 19 */
+  --raw-crisp-text-ui: 0.9375rem; /* 15 */
+  --raw-crisp-text-small: 0.8125rem; /* 13 */
+  --raw-crisp-leading-display: 0.96;
+  --raw-crisp-leading-body: 1.55;
+  --raw-crisp-tracking-display: -0.055em;
+  --raw-crisp-tracking-title: -0.04em;
+  --raw-crisp-tracking-body: -0.015em;
+
+  /* Geometry */
+  --raw-crisp-container: 86rem; /* 1376 */
+  --raw-crisp-margin: clamp(1.25rem, 6vw, 11rem);
+  --raw-crisp-gutter: 1.5rem; /* 24, the 12-column gutter */
+  --raw-crisp-section: clamp(4.5rem, 9vw, 7.75rem); /* 72 → 124 */
+  --raw-crisp-header: 4rem; /* 64 */
+  --raw-crisp-radius-card: 1rem; /* 16 */
+  --raw-crisp-radius-panel: 0.75rem; /* 12 */
+  --raw-crisp-radius-small: 0.5rem; /* 8 */
+  --raw-crisp-radius-device: 2.25rem; /* the phone in the hero */
+  --raw-crisp-hairline: 1px;
+}
+
+.crisp {
+  --crisp-ink: var(--raw-crisp-ink);
+  --crisp-muted: var(--raw-crisp-grey);
+  --crisp-ground: var(--raw-crisp-ground);
+  --crisp-band: var(--raw-crisp-band);
+  --crisp-surface: var(--raw-crisp-white);
+  --crisp-rule: var(--raw-crisp-line);
+  --crisp-action: var(--raw-crisp-blue);
+  --crisp-action-hover: var(--raw-crisp-blue-deep);
+  --crisp-action-ink: var(--raw-crisp-white);
+  --crisp-accent: var(--raw-crisp-blue);
+  --crisp-accent-wash: var(--raw-crisp-blue-wash);
+  --crisp-wash: var(--raw-crisp-ink-wash);
+  --crisp-wash-strong: var(--raw-crisp-ink-wash-strong);
+  --crisp-veil: var(--raw-crisp-ground-veil);
+  /* The Playbook sweep, from the global primitives. A fill, never type. */
+  --crisp-sweep: linear-gradient(
+    115deg,
+    var(--raw-color-sky),
+    var(--raw-color-blue) 52%,
+    var(--raw-color-violet)
+  );
+
+  /* The same sweep on its deep stops, for white type: white clears AA on
+     every stop (sky-deep 4.6:1, royal 5.67:1, violet-deep 6.5:1), where the
+     light sky start of the sweep above carries white at only 2.8:1. */
+  --crisp-sweep-deep: linear-gradient(
+    115deg,
+    var(--raw-color-sky-deep),
+    var(--raw-crisp-blue) 52%,
+    var(--raw-color-violet-deep)
+  );
+
+  background: var(--crisp-ground);
+  color: var(--crisp-ink);
+  font-family: var(--raw-font-sans);
+  letter-spacing: var(--raw-crisp-tracking-body);
+}
+
+@theme inline {
+  --color-crisp-ink: var(--crisp-ink);
+  --color-crisp-muted: var(--crisp-muted);
+  --color-crisp-ground: var(--crisp-ground);
+  --color-crisp-band: var(--crisp-band);
+  --color-crisp-surface: var(--crisp-surface);
+  --color-crisp-rule: var(--crisp-rule);
+  --color-crisp-action: var(--crisp-action);
+  --color-crisp-action-hover: var(--crisp-action-hover);
+  --color-crisp-action-ink: var(--crisp-action-ink);
+  --color-crisp-accent: var(--crisp-accent);
+  --color-crisp-accent-wash: var(--crisp-accent-wash);
+  --color-crisp-wash: var(--crisp-wash);
+  --color-crisp-wash-strong: var(--crisp-wash-strong);
+  --color-crisp-veil: var(--crisp-veil);
+
+  --text-crisp-display: var(--raw-crisp-text-display);
+  --text-crisp-head: var(--raw-crisp-text-head);
+  --text-crisp-statement: var(--raw-crisp-text-statement);
+  --text-crisp-title: var(--raw-crisp-text-title);
+  --text-crisp-figure: var(--raw-crisp-text-figure);
+  --text-crisp-body: var(--raw-crisp-text-body);
+  --text-crisp-ui: var(--raw-crisp-text-ui);
+  --text-crisp-small: var(--raw-crisp-text-small);
+  --leading-crisp-display: var(--raw-crisp-leading-display);
+  --leading-crisp-body: var(--raw-crisp-leading-body);
+  --tracking-crisp-display: var(--raw-crisp-tracking-display);
+  --tracking-crisp-title: var(--raw-crisp-tracking-title);
+  --tracking-crisp-body: var(--raw-crisp-tracking-body);
+
+  --container-crisp: var(--raw-crisp-container);
+  --spacing-crisp-margin: var(--raw-crisp-margin);
+  --spacing-crisp-gutter: var(--raw-crisp-gutter);
+  --spacing-crisp-section: var(--raw-crisp-section);
+  --spacing-crisp-header: var(--raw-crisp-header);
+  --spacing-crisp-hairline: var(--raw-crisp-hairline);
+  --radius-crisp-card: var(--raw-crisp-radius-card);
+  --radius-crisp-panel: var(--raw-crisp-radius-panel);
+  --radius-crisp-small: var(--raw-crisp-radius-small);
+  --radius-crisp-device: var(--raw-crisp-radius-device);
+}
+
+/* The sweep is a composite, not a Tailwind namespace, so it is consumed as
+   bg-[image:var(--crisp-sweep)] in markup. */

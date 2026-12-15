@@ -34,6 +34,7 @@ humans and AI agents (Claude Code, Cursor).
 ### 02 — Frontend
 - [[routing]] — App Router conventions, route → view delegation
 - [[design-system]] — Tailwind v4 tokens, CSS layers, styling rules
+- [[crisp-option]] — the CRISP homepage direction (sonicjobs.com-measured), branch `design/crisp-home`
 - [[animation-system]] — the spring component library (the core of this starter)
 - [[text-engine]] — `spring-text-engine` usage summary & project rules
 - [[text-engine-reference]] — full `spring-text-engine` API reference

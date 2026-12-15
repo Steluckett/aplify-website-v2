@@ -1,12 +1,22 @@
 ---
 tags: [meta, changelog]
-updated: 2026-09-01
+updated: 2026-12-15
 ---
 
 # Changelog
 
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
+
+## 2026-12-15
+
+- **CRISP, a third homepage direction** (branch `design/crisp-home`). Built
+  to the five-page sitemap proposal and measured off sonicjobs.com: Inter at
+  a light display weight with tight tracking, navy, grey and one blue, a
+  12-column 1376px grid, no shadows, and the Playbook sweep once a page.
+  Eight sections, with a typed hero word, a questions-first phone loop, a
+  drawn drop-off line and self-advancing tabs. Aurora moves to `/classic`.
+  See [[crisp-option]] and [[decisions-log#ADR-0036 — A third homepage direction, measured off sonicjobs.com|ADR-0036]].
 
 ## 2026-09-01
 

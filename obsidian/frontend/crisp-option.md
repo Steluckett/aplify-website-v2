@@ -1,0 +1,87 @@
+---
+tags: [frontend, design]
+updated: 2026-12-15
+---
+
+# The CRISP direction (branch `design/crisp-home`)
+
+A third homepage direction, set by Stephen on 15 Dec 2026: "very close to"
+sonicjobs.com without copying it. Light, plain and calm, with big light type,
+grey running copy, one blue, and product UI drawn in HTML. It replaces the
+earlier directions as the one being taken forward. On this branch it renders
+at `/`; the Aurora page is kept at `/classic` (noindex). See
+[[decisions-log#ADR-0036 — A third homepage direction, measured off sonicjobs.com|ADR-0036]].
+
+It is the Home page of the five-page sitemap proposed the same day
+(claude.ai/artifact/2hQZEQ5UKdJ77NiKxnGKAX). Content comes from the Aplify
+Bible, a Claude Doc that is now the source of truth for what Aplify does.
+
+## Where it lives
+
+```
+src/app/crisp.css            Tokens, scoped to .crisp (three tiers)
+src/data/content/crisp.ts    The page's copy; quotes re-used from site.ts
+src/views/crisp/             The page, one file per section
+src/app/classic/page.tsx     The Aurora page, for comparison
+```
+
+## What was measured (sonicjobs.com, 1728px, 15 Dec 2026)
+
+| | SonicJobs | Here |
+|---|---|---|
+| Face | Inter, 400 everywhere at display size | Inter (already the site's face; the Playbook agrees) |
+| Display | 112px · lh 0.96 · −0.055em | `text-crisp-display`, fluid 44 → 112 |
+| Section heads | 78–92px | `text-crisp-head`, 36 → 80 |
+| Statement | 62px, grey | `text-crisp-statement`, 28 → 56 |
+| Card titles | 38px | `text-crisp-title`, 24 → 38 |
+| Body | 19px · 1.55 · −0.015em · grey | `text-crisp-body`, 17 → 19 |
+| Ink / grey | #101828 / #5e6a7a | Playbook navy #041324 / #5e6a7a |
+| Ground / band / rule | #fcfeff / #ecf2f7 / #dbe2e9 | #fcfeff / #eef2f7 / #dbe2e9 |
+| Action | #2556d8 | #2563c9 (white on it 5.67:1) |
+| Container | 1376px | `max-w` container + 12 columns, 24px gutter |
+| Sections | 124px top and bottom | `py-crisp-section`, 72 → 124 |
+| Radii | pill · 16 · 12 · 8 | the same |
+| Shadows, gradients | none | none, except the Playbook sweep once per page |
+
+## Sections (from the sitemap)
+
+1. **Hero:** "You got them as far as Apply. Don't lose them there." The
+   last word is typed and cycles (Apply, the job page, the form), like
+   SonicJobs' "on ChatGPT". Beside it, `ApplyDevice`, the questions-first
+   step drawn on a phone, playing on a loop.
+2. **Logos:** the three cleared clients, in greyscale.
+3. **Problem:** the completion problem, then the Brandon Trust drop-off
+   line, drawn left to right by a spring on its clip-path.
+4. **Compare:** the ATS way beside Aplify Apply, then "Nobody remembers
+   which ATS you use. They remember how applying felt."
+5. **How it works:** three tabs that hand on to each other. The progress
+   line is a spring with a long linear `duration`; `onRest` advances it.
+6. **Proof:** the page's one gradient moment, on the sweep's deep stops so
+   white type clears AA everywhere.
+7. **Your ATS:** three cards, plus the Cygnet quote.
+8. **Close:** a two-tone statement and one button. Every "Book a demo"
+   opens the existing `BookDemoOverlay`.
+
+## Motion
+
+- All reveals are the shared `Reveal` presets (springs).
+- Headings are **static**, not the text engine, so they keep the measured
+  0.96 leading. Anything moved onto the text engine must go to 1.1 (rule 3).
+- The typed word, the caret and the phone loop are discrete state changes
+  (text swaps, opacity, colour) on token timing, which ADR-0014 allows.
+  Nothing uses `@keyframes`.
+- The phone and the tabs only run while on screen. Reduced motion shows a
+  still frame and turns autoplay off; without that, a skipped spring rests
+  at once and the tabs would spin.
+
+## Open decisions (from the sitemap artifact)
+
+- Display weight: 400 (SonicJobs) or the Playbook's 550.
+- Whether to keep the gradient moment at all.
+- Which ATSs the site names, and whether with logos (Lee).
+- The nav links point at sections of this page until the four product
+  pages exist; the footer lists them as plain text.
+
+## Related
+
+[[design-system]] · [[animation-system]] · [[signals-option]]

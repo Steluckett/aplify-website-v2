@@ -1,0 +1,102 @@
+import { Reveal } from "@/components/ui/reveal";
+import { crispAts, crispClose, crispProof } from "@/data/content/crisp";
+
+import { DemoButton } from "./demo-button";
+import { Band, Container, Eyebrow, Grid, Heading } from "./primitives";
+
+/**
+ * Proof. The page's ONE gradient moment: the Playbook sweep as the band's
+ * ground on its deep stops, so white type clears AA on every part of it. Figures and quotes are the
+ * approved ones from V2_HANDOVER §5, always worded "application drop-off
+ * rate" so the 85 → 30 can't be read as a completion rate.
+ */
+export const CrispProof = () => (
+  <section id="proof" aria-labelledby="crisp-proof" className="py-crisp-section">
+    <Container>
+      <Reveal variant="rise">
+        <div className="overflow-hidden rounded-crisp-card bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
+          <p className="text-crisp-small font-medium">{crispProof.eyebrow}</p>
+          <h2
+            id="crisp-proof"
+            className="mt-5 max-w-[16ch] text-crisp-head leading-crisp-display font-normal tracking-crisp-display"
+          >
+            {crispProof.heading}
+          </h2>
+          <Grid className="mt-14 gap-y-10 md:mt-20">
+            <dl className="col-span-12 grid grid-cols-2 gap-6 md:col-span-5">
+              <div className="border-t border-crisp-action-ink/30 pt-4">
+                <dt className="text-crisp-small">{crispProof.label}</dt>
+                <dd className="mt-2 text-crisp-figure leading-crisp-display tracking-crisp-display">
+                  {crispProof.figureAfter}
+                </dd>
+                <dd className="text-crisp-small">from {crispProof.figureBefore}</dd>
+              </div>
+              <div className="border-t border-crisp-action-ink/30 pt-4">
+                <dt className="text-crisp-small">{crispProof.second.label}</dt>
+                <dd className="mt-2 text-crisp-figure leading-crisp-display tracking-crisp-display">
+                  {crispProof.second.figure}
+                </dd>
+              </div>
+            </dl>
+            <figure className="col-span-12 md:col-span-6 md:col-start-7">
+              <blockquote className="text-crisp-body leading-crisp-body">
+                “{crispProof.quote.quote}”
+              </blockquote>
+              <figcaption className="mt-5 text-crisp-small">
+                {crispProof.quote.name}, {crispProof.quote.org}
+              </figcaption>
+            </figure>
+          </Grid>
+        </div>
+      </Reveal>
+    </Container>
+  </section>
+);
+
+/** Works with what you run: three cards on a 4/4/4 split. */
+export const CrispAts = () => (
+  <Band id="ats" label={crispAts.eyebrow}>
+    <Container>
+      <Eyebrow>{crispAts.eyebrow}</Eyebrow>
+      <Heading className="max-w-[18ch]">{crispAts.heading}</Heading>
+      <Grid className="mt-14 gap-y-4 md:mt-20">
+        {crispAts.cards.map((c, i) => (
+          <Reveal key={c.title} variant="up" delay={i * 80} className="col-span-12 md:col-span-4">
+            <article className="h-full rounded-crisp-card border border-crisp-rule bg-crisp-surface p-6 md:p-8">
+              <h3 className="text-crisp-title leading-crisp-display tracking-crisp-title text-crisp-ink">
+                {c.title}
+              </h3>
+              <p className="mt-6 text-crisp-ui leading-crisp-body text-crisp-muted">{c.body}</p>
+            </article>
+          </Reveal>
+        ))}
+      </Grid>
+      <Reveal variant="up">
+        <figure className="mt-4 rounded-crisp-card bg-crisp-band p-6 md:p-10">
+          <blockquote className="max-w-[46rem] text-crisp-body leading-crisp-body text-crisp-ink">
+            “{crispProof.secondQuote.quote}”
+          </blockquote>
+          <figcaption className="mt-4 text-crisp-small text-crisp-muted">
+            {crispProof.secondQuote.name}, {crispProof.secondQuote.org}
+          </figcaption>
+        </figure>
+      </Reveal>
+    </Container>
+  </Band>
+);
+
+/** The close: SonicJobs' two-tone statement, ink then grey, one button. */
+export const CrispClose = () => (
+  <section aria-label="Book a demo" className="border-t border-crisp-rule py-crisp-section">
+    <Container>
+      <Heading size="display" muted={crispClose.muted} className="max-w-[16ch]">
+        {crispClose.line}
+      </Heading>
+      <Reveal variant="up" delay={120}>
+        <div className="mt-10">
+          <DemoButton>{crispClose.cta}</DemoButton>
+        </div>
+      </Reveal>
+    </Container>
+  </section>
+);
