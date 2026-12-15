@@ -2,7 +2,15 @@ import { Reveal } from "@/components/ui/reveal";
 import { crispAts, crispClose, crispProof } from "@/data/content/crisp";
 
 import { DemoButton } from "./demo-button";
-import { Band, Container, Eyebrow, Grid, Heading } from "./primitives";
+import {
+  Band,
+  CardArrow,
+  CardLabel,
+  Container,
+  Eyebrow,
+  Grid,
+  Heading,
+} from "./primitives";
 
 /**
  * Proof. The page's ONE gradient moment: the Playbook sweep as the band's
@@ -62,11 +70,17 @@ export const CrispAts = () => (
       <Grid className="mt-14 gap-y-4 md:mt-20">
         {crispAts.cards.map((c, i) => (
           <Reveal key={c.title} variant="up" delay={i * 80} className="col-span-12 md:col-span-4">
-            <article className="h-full rounded-crisp-card border border-crisp-rule bg-crisp-surface p-6 md:p-8">
-              <h3 className="text-crisp-title leading-crisp-display tracking-crisp-title text-crisp-ink">
+            {/* The arrow is SonicJobs' card detail. It becomes a real link
+                when the product pages exist; until then it is decoration. */}
+            <article className="group relative flex h-full min-h-72 flex-col rounded-crisp-card border border-crisp-rule bg-crisp-surface p-6 transition-colors duration-[var(--duration-base)] ease-entrance hover:border-crisp-ink/20 md:p-8">
+              <CardLabel>{c.label}</CardLabel>
+              <h3 className="mt-10 text-crisp-title leading-crisp-display tracking-crisp-display text-crisp-ink">
                 {c.title}
               </h3>
-              <p className="mt-6 text-crisp-ui leading-crisp-body text-crisp-muted">{c.body}</p>
+              <p className="mt-4 pr-8 text-crisp-small leading-crisp-body text-crisp-muted">{c.body}</p>
+              <span className="absolute right-6 bottom-6 md:right-8 md:bottom-8">
+                <CardArrow />
+              </span>
             </article>
           </Reveal>
         ))}

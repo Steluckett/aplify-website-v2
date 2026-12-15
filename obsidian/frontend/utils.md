@@ -133,6 +133,14 @@ used internally by the scroll/animation system. Marked `@ts-nocheck`. `#do-not-m
 `getSiteStructuredData()` — builds the `Organization` + `WebSite` JSON-LD graph
 rendered by the root layout. See [[seo-metadata]].
 
+## `text/no-widow.ts`
+
+`noWidow(text)` ties a string's last two words with a non-breaking space so a
+sentence never ends with one word alone on its last line. `unwidow(obj)`
+applies it to every string in a content object, deep, keeping its type; the
+CRISP content module wraps each export in it. Pairs with `text-wrap: balance`
+on headings and `pretty` on copy in `crisp.css`. See [[crisp-option]].
+
 ## Adding a util
 
 Keep utilities **pure** and side-effect-free (server-only ones like `isBot` are the

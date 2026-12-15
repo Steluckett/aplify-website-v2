@@ -21,7 +21,7 @@ export const DemoButton = ({
     <button
       type="button"
       onClick={open}
-      className={`inline-flex items-center justify-center rounded-full bg-crisp-action font-medium text-crisp-action-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action ${size === "sm" ? "h-9 px-4 text-crisp-small" : "h-11 px-5 text-crisp-ui"}`}
+      className={`inline-flex items-center justify-center rounded-full bg-crisp-action font-medium text-crisp-action-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action ${size === "sm" ? "h-9 px-4 text-crisp-small" : "h-11 px-[1.125rem] text-crisp-button"}`}
     >
       {children}
     </button>
@@ -38,7 +38,7 @@ export const GhostLink = ({
 }) => (
   <a
     href={href}
-    className="inline-flex h-11 items-center justify-center rounded-full border border-crisp-rule px-5 text-crisp-ui font-medium text-crisp-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+    className="inline-flex h-11 items-center justify-center rounded-full border border-crisp-rule px-[1.125rem] text-crisp-button font-medium text-crisp-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
   >
     {children}
   </a>

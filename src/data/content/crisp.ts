@@ -9,6 +9,7 @@
  * correction there carries through.
  */
 import { testimonials } from "@/data/content/site";
+import { unwidow } from "@/utils/text/no-widow";
 
 const quote = (name: string) => {
   const q = testimonials.quotes.find((t) => t.name === name);
@@ -16,7 +17,7 @@ const quote = (name: string) => {
   return q;
 };
 
-export const crispNav = {
+export const crispNav = unwidow({
   links: [
     { label: "Aplify Apply", href: "#apply" },
     { label: "How it works", href: "#how-it-works" },
@@ -24,10 +25,9 @@ export const crispNav = {
     { label: "Your ATS", href: "#ats" },
   ],
   cta: "Book a demo",
-} as const;
+} as const);
 
-export const crispHero = {
-  eyebrow: "For organisations that hire in volume and already run an ATS",
+export const crispHero = unwidow({
   /** The full sentence, for screen readers and the static fallback. */
   sentence: "You got them as far as Apply. Don't lose them there.",
   lead: "You got them as far as",
@@ -54,18 +54,18 @@ export const crispHero = {
     done: "Application sent",
     doneNote: "We've emailed you a copy.",
   },
-} as const;
+} as const);
 
-export const crispLogos = {
+export const crispLogos = unwidow({
   label: "Trusted by care and support providers across the UK",
   logos: [
     { name: "Brandon Trust", src: "/assets/case-studies/brandon-lockup.png", ratio: 642 / 311 },
     { name: "Cygnet Group", src: "/assets/case-studies/cygnet.svg", ratio: 220 / 88 },
     { name: "HC-One", src: "/assets/case-studies/hc-one-mark.svg", ratio: 165 / 59 },
   ],
-} as const;
+} as const);
 
-export const crispProblem = {
+export const crispProblem = unwidow({
   eyebrow: "The problem",
   heading:
     "Most recruitment teams don't have a traffic problem. They have a completion problem.",
@@ -76,9 +76,9 @@ export const crispProblem = {
     after: { value: 30, label: "Aplify Apply" },
     note: "Same traffic, same jobs, same team.",
   },
-} as const;
+} as const);
 
-export const crispCompare = {
+export const crispCompare = unwidow({
   eyebrow: "Where it goes wrong",
   heading: "Candidates don't compare ATSs. They compare experiences.",
   left: {
@@ -91,6 +91,7 @@ export const crispCompare = {
       "Twenty fields, most already on your CV",
     ],
     foot: "On a phone, on a break. Most people leave.",
+    tags: [],
   },
   right: {
     label: "With Aplify Apply",
@@ -100,12 +101,13 @@ export const crispCompare = {
       "Add your CV from your phone",
     ],
     foot: "Same page, same brand. Into the ATS as if they applied there.",
+    tags: ["No account", "No redirect", "Built for phones"],
   },
   statementMuted: "Nobody remembers which ATS you use.",
   statement: "They remember how applying felt.",
-} as const;
+} as const);
 
-export const crispHow = {
+export const crispHow = unwidow({
   eyebrow: "How it works",
   heading: "Keep the ATS. Lose the friction.",
   standfirst:
@@ -114,6 +116,7 @@ export const crispHow = {
     {
       label: "Get found",
       title: "Jobs come in and get cleaned up",
+      short: "Tidied once, then sent to Google, AI search and the boards.",
       body: "Every job is collected from your ATS, tidied once by AI (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
       rows: [
         { raw: "HCA - Nights (Band 3) REF 2231", clean: "Night care assistant" },
@@ -124,6 +127,7 @@ export const crispHow = {
     {
       label: "Job search",
       title: "People find a job near them",
+      short: "Nearest first, with the travel time, on your own site.",
       body: "A job search on your own careers site and campaign pages: search by job and place, nearest first, and the travel time by car, bus or on foot.",
       rows: [
         { raw: "Night care assistant", clean: "12 min by car" },
@@ -134,6 +138,7 @@ export const crispHow = {
     {
       label: "Aplify Apply",
       title: "They apply, and it lands in your ATS",
+      short: "A short application, then into your ATS as if made there.",
       body: "A short application on the same page, built for phones. Each one goes into your ATS as if the person applied there, with the channel that brought them.",
       rows: [
         { raw: "Application received", clean: "Into your ATS" },
@@ -142,9 +147,9 @@ export const crispHow = {
       ],
     },
   ],
-} as const;
+} as const);
 
-export const crispProof = {
+export const crispProof = unwidow({
   eyebrow: "Brandon Trust",
   figureBefore: "85%",
   figureAfter: "30%",
@@ -153,34 +158,37 @@ export const crispProof = {
   second: { figure: "55%", label: "more applications submitted" },
   quote: quote("Louise Mitchell"),
   secondQuote: quote("Ben Hopwell"),
-} as const;
+} as const);
 
-export const crispAts = {
+export const crispAts = unwidow({
   eyebrow: "Works with what you run",
   heading: "Nothing replaced. Nobody working anywhere new.",
   cards: [
     {
+      label: "Applications",
       title: "Your ATS",
       body: "Applications land in it as if the person applied there, and their progress comes back. It is live today with Eploy.",
     },
     {
+      label: "Job search",
       title: "Your careers site",
       body: "The job search and the application sit on the site you already have, in your branding. On WordPress, two settings to go live.",
     },
     {
+      label: "Security",
       title: "Your data",
       body: "No candidate data is stored on your website. Personal details are encrypted, and old applications are anonymised after 12 months.",
     },
   ],
-} as const;
+} as const);
 
-export const crispClose = {
+export const crispClose = unwidow({
   line: "How many people start your application",
   muted: "and never finish it?",
   cta: "Book a demo",
-} as const;
+} as const);
 
-export const crispFooter = {
+export const crispFooter = unwidow({
   blurb: "The recruitment experience candidates actually finish.",
   columns: [
     {
@@ -190,4 +198,4 @@ export const crispFooter = {
     { title: "Company", links: ["Book a demo", "Privacy notice", "Cookies", "Terms"] },
   ],
   legal: "Aplify. All rights reserved.",
-} as const;
+} as const);

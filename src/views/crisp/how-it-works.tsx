@@ -6,7 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import { crispHow } from "@/data/content/crisp";
 
-import { Container, Eyebrow, Grid, Heading, Lead } from "./primitives";
+import {
+  CardArrow,
+  CardLabel,
+  Container,
+  Eyebrow,
+  Grid,
+  Heading,
+  Lead,
+} from "./primitives";
 
 /**
  * How it works, as SonicJobs' "Measure. Understand. Optimize." tabs: three
@@ -78,10 +86,13 @@ export const CrispHowItWorks = () => {
         </div>
         <Lead className="mt-8">{crispHow.standfirst}</Lead>
 
+        {/* SonicJobs' tab cards: a separate progress track above each card,
+            square cards split by hairlines, the open one on a faint fill,
+            a caps label, the title, one line, and an arrow bottom-right. */}
         <div
           role="tablist"
           aria-label={crispHow.eyebrow}
-          className="mt-14 grid overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface md:mt-20 md:grid-cols-3"
+          className="mt-14 grid gap-x-2 border-b border-crisp-rule md:mt-20 md:grid-cols-3"
         >
           {crispHow.tabs.map((t, i) => {
             const on = i === active;
@@ -94,9 +105,9 @@ export const CrispHowItWorks = () => {
                 aria-selected={on}
                 aria-controls="crisp-tab-panel"
                 onClick={() => pick(i)}
-                className={`relative border-crisp-rule p-6 text-left transition-colors duration-[var(--duration-base)] ease-entrance not-last:border-b md:p-8 md:not-last:border-r md:not-last:border-b-0 ${on ? "bg-crisp-band" : "hover:bg-crisp-wash"}`}
+                className="group flex flex-col text-left"
               >
-                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-crisp-wash-strong">
+                <span aria-hidden className="block h-0.5 w-full bg-crisp-wash-strong">
                   {on ? (
                     <animated.span
                       className="block h-full origin-left bg-crisp-accent"
@@ -108,11 +119,21 @@ export const CrispHowItWorks = () => {
                     />
                   ) : null}
                 </span>
-                <span className={`text-crisp-small font-medium ${on ? "text-crisp-accent" : "text-crisp-muted"}`}>
-                  {t.label}
-                </span>
-                <span className="mt-8 block text-crisp-title leading-crisp-display tracking-crisp-title text-crisp-ink">
-                  {t.title}
+                <span
+                  className={`relative mt-4 flex min-h-64 flex-1 flex-col p-6 transition-colors duration-[var(--duration-base)] ease-entrance md:p-8 md:group-not-last:border-r md:group-not-last:border-crisp-rule ${on ? "bg-crisp-wash" : "group-hover:bg-crisp-wash"}`}
+                >
+                  <CardLabel active={on}>
+                    {String(i + 1).padStart(2, "0")} · {t.label}
+                  </CardLabel>
+                  <span className="mt-10 block text-crisp-title leading-crisp-display tracking-crisp-display text-crisp-ink">
+                    {t.title}
+                  </span>
+                  <span className="mt-4 block max-w-[20rem] pr-8 text-crisp-small leading-crisp-body text-crisp-muted">
+                    {t.short}
+                  </span>
+                  <span className="absolute right-6 bottom-6 md:right-8 md:bottom-8">
+                    <CardArrow active={on} />
+                  </span>
                 </span>
               </button>
             );
@@ -123,7 +144,7 @@ export const CrispHowItWorks = () => {
           id="crisp-tab-panel"
           role="tabpanel"
           aria-labelledby={`crisp-tab-${active}`}
-          className="mt-4"
+          className="mt-10"
         >
           <Grid className="gap-y-6">
             <div className="col-span-12 lg:col-span-5">

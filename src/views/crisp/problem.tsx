@@ -4,14 +4,24 @@ import { Inview } from "@/components/animation/springs/in-view";
 import { Reveal } from "@/components/ui/reveal";
 import { crispCompare, crispLogos, crispProblem } from "@/data/content/crisp";
 
-import { Band, Bullet, Container, Eyebrow, Grid, Heading, Lead } from "./primitives";
+import {
+  Band,
+  Bullet,
+  CardLabel,
+  Container,
+  Eyebrow,
+  Grid,
+  Heading,
+  Lead,
+  TagRow,
+} from "./primitives";
 
 /** Cleared client logos only (V2_HANDOVER §5), in greyscale, one quiet row. */
 export const CrispLogos = () => (
   <section aria-label={crispLogos.label} className="pb-crisp-section">
     <Container>
       <Reveal variant="fade">
-        <p className="mb-8 text-crisp-small font-medium text-crisp-muted">
+        <p className="mb-8 text-crisp-label font-semibold tracking-crisp-label-wide text-crisp-muted uppercase">
           {crispLogos.label}
         </p>
       </Reveal>
@@ -115,36 +125,41 @@ const Journey = ({
   label,
   steps,
   foot,
+  tags,
   good,
 }: {
   label: string;
   steps: readonly string[];
   foot: string;
+  tags: readonly string[];
   good?: boolean;
 }) => (
   <div
     className={`flex h-full flex-col rounded-crisp-card border p-6 md:p-8 ${good ? "border-crisp-accent bg-crisp-accent-wash" : "border-crisp-rule bg-crisp-surface"}`}
   >
-    <p className={`text-crisp-small font-medium ${good ? "text-crisp-accent" : "text-crisp-muted"}`}>
-      {label}
-    </p>
+    <CardLabel active={good}>{label}</CardLabel>
     <ol className="mt-6 flex flex-col gap-2">
       {steps.map((s, i) => (
         <li
           key={s}
           className="flex items-center gap-3 rounded-crisp-panel bg-crisp-wash px-4 py-3 text-crisp-ui"
         >
-          <span className="w-5 text-crisp-small text-crisp-muted tabular-nums">{i + 1}</span>
+          <span className="w-6 text-crisp-label font-semibold tracking-crisp-label text-crisp-muted tabular-nums">
+            {String(i + 1).padStart(2, "0")}
+          </span>
           <span className={good ? "text-crisp-ink" : "text-crisp-muted line-through decoration-crisp-rule"}>
             {s}
           </span>
         </li>
       ))}
     </ol>
-    <p className="mt-auto flex gap-3 pt-8 text-crisp-ui text-crisp-ink">
-      <Bullet />
-      {foot}
-    </p>
+    <div className="mt-auto flex flex-col gap-4 pt-8">
+      <p className="flex gap-3 text-crisp-ui text-crisp-ink">
+        <Bullet />
+        {foot}
+      </p>
+      <TagRow items={tags} />
+    </div>
   </div>
 );
 

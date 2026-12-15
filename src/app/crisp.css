@@ -59,12 +59,20 @@
   --raw-crisp-text-figure: clamp(3rem, 6vw, 6rem); /* 48 → 96 */
   --raw-crisp-text-body: clamp(1.0625rem, 1.1vw, 1.1875rem); /* 17 → 19 */
   --raw-crisp-text-ui: 0.9375rem; /* 15 */
-  --raw-crisp-text-small: 0.8125rem; /* 13 */
+  --raw-crisp-text-small: 0.8125rem; /* 13 — also the section eyebrow, in caps */
+  --raw-crisp-text-label: 0.75rem; /* 12 — card labels and small caps. SonicJobs
+     sets these at 11px and its pills at 10px; 12 is our floor for legibility. */
+  --raw-crisp-text-button: 1rem; /* 16 — measured on SonicJobs' 44px pills */
   --raw-crisp-leading-display: 0.96;
   --raw-crisp-leading-body: 1.55;
   --raw-crisp-tracking-display: -0.055em;
   --raw-crisp-tracking-title: -0.04em;
   --raw-crisp-tracking-body: -0.015em;
+  /* Caps. Section eyebrows run at normal tracking (13px, 500); card labels
+     ("01 · Get found") at +0.06em, 600; the logo-strip label at +0.11em. */
+  --raw-crisp-tracking-caps: 0em;
+  --raw-crisp-tracking-label: 0.06em;
+  --raw-crisp-tracking-label-wide: 0.11em;
 
   /* Geometry */
   --raw-crisp-container: 86rem; /* 1376 */
@@ -77,6 +85,7 @@
   --raw-crisp-radius-small: 0.5rem; /* 8 */
   --raw-crisp-radius-device: 2.25rem; /* the phone in the hero */
   --raw-crisp-hairline: 1px;
+  --raw-crisp-marker: 0.4375rem; /* 7 — the square list marker */
 }
 
 .crisp {
@@ -142,11 +151,16 @@
   --text-crisp-body: var(--raw-crisp-text-body);
   --text-crisp-ui: var(--raw-crisp-text-ui);
   --text-crisp-small: var(--raw-crisp-text-small);
+  --text-crisp-label: var(--raw-crisp-text-label);
+  --text-crisp-button: var(--raw-crisp-text-button);
   --leading-crisp-display: var(--raw-crisp-leading-display);
   --leading-crisp-body: var(--raw-crisp-leading-body);
   --tracking-crisp-display: var(--raw-crisp-tracking-display);
   --tracking-crisp-title: var(--raw-crisp-tracking-title);
   --tracking-crisp-body: var(--raw-crisp-tracking-body);
+  --tracking-crisp-caps: var(--raw-crisp-tracking-caps);
+  --tracking-crisp-label: var(--raw-crisp-tracking-label);
+  --tracking-crisp-label-wide: var(--raw-crisp-tracking-label-wide);
 
   --container-crisp: var(--raw-crisp-container);
   --spacing-crisp-margin: var(--raw-crisp-margin);
@@ -154,10 +168,25 @@
   --spacing-crisp-section: var(--raw-crisp-section);
   --spacing-crisp-header: var(--raw-crisp-header);
   --spacing-crisp-hairline: var(--raw-crisp-hairline);
+  --spacing-crisp-marker: var(--raw-crisp-marker);
   --radius-crisp-card: var(--raw-crisp-radius-card);
   --radius-crisp-panel: var(--raw-crisp-radius-panel);
   --radius-crisp-small: var(--raw-crisp-radius-small);
   --radius-crisp-device: var(--raw-crisp-radius-device);
+}
+
+/* WIDOWS (Stephen, 15 Dec 2026: never one word alone on a last line).
+   Headings balance their lines; running copy uses the browser's "pretty"
+   wrap. Every string in `data/content/crisp.ts` also passes through
+   `unwidow()`, which ties its last two words with a non-breaking space, so
+   the rule holds in browsers without `text-wrap: pretty` too. */
+@layer base {
+  .crisp :is(h1, h2, h3, h4, blockquote) {
+    text-wrap: balance;
+  }
+  .crisp :is(p, li, dd, dt, figcaption) {
+    text-wrap: pretty;
+  }
 }
 
 /* The sweep is a composite, not a Tailwind namespace, so it is consumed as

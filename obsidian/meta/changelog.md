@@ -10,6 +10,12 @@ This is a human-curated log — not a mirror of `git log`.
 
 ## 2026-12-15
 
+- **CRISP, the small details.** No hero eyebrow; caps eyebrows and card
+  labels; SonicJobs-style tab cards with per-card progress tracks and
+  bottom-right arrows; arrows on the box cards; pills; 16px buttons. Widows
+  are now impossible on the page: balanced and pretty wrapping plus a
+  non-breaking space between every string's last two words (`unwidow()`).
+  See [[crisp-option]].
 - **CRISP, a third homepage direction** (branch `design/crisp-home`). Built
   to the five-page sitemap proposal and measured off sonicjobs.com: Inter at
   a light display weight with tight tracking, navy, grey and one blue, a

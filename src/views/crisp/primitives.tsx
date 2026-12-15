@@ -61,13 +61,97 @@ export const Band = ({
   </section>
 );
 
-/** The small label above a heading. Sentence case, no tracking. */
+/**
+ * The small label above a section heading: caps, 13px, weight 500, normal
+ * tracking, grey, as SonicJobs sets "THE SHIFT". Never in the hero (it has
+ * none there).
+ */
 export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <Reveal variant="fade">
-    <p className="mb-5 text-crisp-small font-medium text-crisp-muted">
+    <p className="mb-6 text-crisp-small font-medium tracking-crisp-caps text-crisp-muted uppercase">
       {children}
     </p>
   </Reveal>
+);
+
+/**
+ * A card's label: caps, 12px, weight 600, +0.06em ("01 · GET FOUND").
+ * `active` turns it blue, as on the open tab.
+ */
+export const CardLabel = ({
+  children,
+  active = false,
+}: {
+  children: ReactNode;
+  active?: boolean;
+}) => (
+  <span
+    className={`block text-crisp-label font-semibold tracking-crisp-label uppercase transition-colors duration-[var(--duration-base)] ease-entrance ${active ? "text-crisp-accent" : "text-crisp-muted"}`}
+  >
+    {children}
+  </span>
+);
+
+/**
+ * The small arrow SonicJobs pins to the bottom-right of its cards. Blue when
+ * the card is active or hovered (the parent carries `group`), grey
+ * otherwise, nudging right on hover: a small decorative nudge, which
+ * ADR-0014 allows as a CSS transition.
+ */
+export const CardArrow = ({ active = false }: { active?: boolean }) => (
+  <svg
+    viewBox="0 0 20 20"
+    fill="none"
+    aria-hidden
+    className={`size-5 transition-[color,translate] duration-[var(--duration-base)] ease-entrance group-hover:translate-x-1 group-hover:text-crisp-accent ${active ? "text-crisp-accent" : "text-crisp-muted"}`}
+  >
+    <path
+      d="M4 10h11.5M11 5.5 15.5 10 11 14.5"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** SonicJobs' small grey pills ("No PII collected"), in a wrapping row. */
+export const TagRow = ({ items }: { items: readonly string[] }) =>
+  items.length ? (
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((t) => (
+        <li
+          key={t}
+          className="rounded-full bg-crisp-wash px-2.5 py-1 text-crisp-label font-medium text-crisp-ink"
+        >
+          {t}
+        </li>
+      ))}
+    </ul>
+  ) : null;
+
+/**
+ * SonicJobs' feature list: a hairline above the list and under every item,
+ * a 7px blue square marker, the lead phrase in bold and the rest in grey.
+ */
+export const FeatureList = ({
+  items,
+}: {
+  items: readonly { lead: string; text: string }[];
+}) => (
+  <ul className="border-t border-crisp-rule">
+    {items.map((it) => (
+      <li
+        key={it.lead}
+        className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-crisp-rule py-4 text-crisp-ui leading-crisp-body text-crisp-muted"
+      >
+        <Bullet />
+        <span>
+          <b className="font-semibold text-crisp-ink">{it.lead}</b> {it.text}
+        </span>
+      </li>
+    ))}
+  </ul>
 );
 
 /**
@@ -128,10 +212,10 @@ export const Lead = ({
   </Reveal>
 );
 
-/** The blue square bullet SonicJobs uses in its feature lists. */
+/** The blue square SonicJobs uses as a list marker: 7px, square corners. */
 export const Bullet = () => (
   <span
     aria-hidden
-    className="mt-[0.55em] size-1.5 shrink-0 rounded-xs bg-crisp-accent"
+    className="mt-[0.5em] size-crisp-marker shrink-0 bg-crisp-accent"
   />
 );

@@ -43,9 +43,33 @@ src/app/classic/page.tsx     The Aurora page, for comparison
 | Radii | pill · 16 · 12 · 8 | the same |
 | Shadows, gradients | none | none, except the Playbook sweep once per page |
 
+## The small details (second pass, 15 Dec 2026)
+
+Measured again on Stephen's steer ("look a bit more closely"):
+
+- **No eyebrow in the hero.** SonicJobs opens straight on the headline.
+- **Section eyebrows are caps**: 13px, weight 500, normal tracking, grey
+  (`Eyebrow`). Card labels are caps at 12px, 600, +0.06em, blue when active
+  (`CardLabel`, "01 · GET FOUND"); the logo-strip label is +0.11em. SonicJobs
+  sets labels at 11px and pills at 10px; 12px is our floor.
+- **Tab cards**: a separate 2px progress track above each card, square cards
+  split by hairlines with one under the row, the open card on a 4% ink fill,
+  a short line under the title, and an arrow bottom-right (`CardArrow`),
+  blue when open or hovered, nudging right on hover.
+- **Box cards** (Your ATS) carry the same label and arrow. The arrows are
+  decoration until the product pages exist, then they become links.
+- **Pills** (`TagRow`): ink on a 4% wash, under the Aplify Apply journey.
+- **Lists** (`FeatureList`, ready for the product pages): hairline above and
+  under every item, a 7px square blue marker, bold lead phrase, grey rest.
+- **Buttons** are 16px, weight 500, 44px tall, as measured.
+- **No widows, ever** (Stephen's rule). Three layers: `text-wrap: balance` on
+  headings and `pretty` on copy (`crisp.css`); every content string passes
+  through `unwidow()` (`utils/text/no-widow.ts`), which ties the last two
+  words; and a check run in the browser at 1440, 1024 and 375px found none.
+
 ## Sections (from the sitemap)
 
-1. **Hero:** "You got them as far as Apply. Don't lose them there." The
+1. **Hero** (no eyebrow): "You got them as far as Apply. Don't lose them there." The
    last word is typed and cycles (Apply, the job page, the form), like
    SonicJobs' "on ChatGPT". Beside it, `ApplyDevice`, the questions-first
    step drawn on a phone, playing on a loop.

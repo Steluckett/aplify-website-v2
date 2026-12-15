@@ -10,7 +10,8 @@ import { TypedWord } from "./typed-word";
  * The hero. Copy on seven columns, the phone on five, as SonicJobs sets its
  * headline beside a live graphic. The headline is the line Stephen chose on
  * 2026-11-05 ("You got them as far as Apply. Don't lose them there."), with
- * the last word typed and cycled. The page title and meta keep the approved
+ * the last word typed and cycled. No eyebrow: SonicJobs opens straight on
+ * the headline. The page title and meta keep the approved
  * position line (see `app/page.tsx`).
  */
 export const CrispHero = () => (
@@ -18,11 +19,6 @@ export const CrispHero = () => (
     <Container>
       <Grid className="items-center gap-y-14">
         <div className="col-span-12 lg:col-span-7">
-          <Reveal variant="fade">
-            <p className="mb-6 text-crisp-small font-medium text-crisp-muted">
-              {crispHero.eyebrow}
-            </p>
-          </Reveal>
           <Reveal variant="up">
             <h1
               id="crisp-hero"
