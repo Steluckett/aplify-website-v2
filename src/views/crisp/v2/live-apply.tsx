@@ -230,7 +230,6 @@ export const LiveApply = () => {
                   </li>
                 ))}
               </ol>
-              <p className={`${foot} text-center text-crisp-label text-crisp-muted`}>{v2Demo.search.note}</p>
             </div>
           ) : null}
 
@@ -406,7 +405,6 @@ export const LiveApply = () => {
                 <RotateCcw aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
                 {v2Demo.done.again}
               </button>
-              <p className="mt-3 text-center text-crisp-label text-crisp-muted">{v2Demo.done.note}</p>
             </div>
           ) : null}
         </div>

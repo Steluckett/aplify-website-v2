@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "@/lib/site";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
-import { CrispView } from "@/views/crisp";
+import { CrispHomeV2View } from "@/views/crisp/v2";
 
 /**
  * The home route's own title, built from the headline the hero actually sets —
@@ -21,5 +21,5 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Home() {
-  return <CrispView />;
+  return <CrispHomeV2View />;
 }

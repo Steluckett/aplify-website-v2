@@ -7,15 +7,24 @@
  * tour's. Every figure and quote is from the approved list in
  * V2_HANDOVER §5 and is re-used from `site.ts` rather than retyped, so a
  * correction there carries through.
+ *
+ * NO "Illustrative" LABELS (Stephen, 15 Dec 2026). A drawn example is
+ * obviously an example, and the label was clutter. Do not caption drawings
+ * as illustrative. Two guards stay, because they are claims, not labels:
+ * "An example, not a client result" on the Aplify Apply cost sum, and
+ * "Nobody can promise the answer" under the AI search chat.
  */
 /*
  * THREE COPY RULES (Stephen, 15 Dec 2026). They bind every CRISP page:
  *
  * 1. Aplify's own AI is "Aplify Intelligence", never "AI". ("AI search"
  *    stays: that names other people's tools, such as ChatGPT, not ours.)
- * 2. Applications land in the client's Aplify DASHBOARD. Never promise that
- *    they land in the ATS: that depends on an integration existing. An ATS
- *    connection is something Aplify does on request, and is worded that way.
+ * 2. Applications land in the client's Aplify DASHBOARD. On ATSs, be open:
+ *    "already integrated with major ATSs; if yours isn't yet, it is on its
+ *    way or can be built for you" (Stephen, later on 15 Dec 2026, replacing
+ *    the earlier "only on request" wording, which read as a blocker). A
+ *    client does not need an ATS at all: jobs can be created in Aplify.
+ *    The pages were reworded to this on 15 Dec 2026.
  * 3. No ATS is named, anywhere. Not Eploy, not TribePad, not Workday. This
  *    replaces V2_HANDOVER §5/§6.3, which allowed Eploy by name.
  */
@@ -29,14 +38,13 @@ const quote = (name: string) => {
 };
 
 export const crispNav = unwidow({
+  /* The five product pages, in the sitemap's order. The demo is the button. */
   links: [
-    /* Aplify Apply has its page. The other three still point at sections of
-       Home until Job search, Get found and Platform are built. */
     { label: "Aplify Apply", href: "/aplify-apply" },
+    { label: "Job search", href: "/job-search" },
+    { label: "Get found", href: "/get-found" },
+    { label: "Platform", href: "/platform" },
     { label: "Talent pool", href: "/talent-pool" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Proof", href: "/#proof" },
-    { label: "Your setup", href: "/#ats" },
   ],
   cta: "Book a demo",
 } as const);
@@ -55,11 +63,11 @@ export const crispHero = unwidow({
      (Stephen, 15 Dec 2026). */
   words: ["the job search", "the job page", "the apply form"],
   standfirst:
-    "Aplify sits between your ATS and the people looking for your jobs: a job search that works like the apps on their phone, and an application they actually finish.",
+    "Aplify sits between your jobs and the people looking for them: a job search that works like the apps on their phone, and an application they actually finish.",
   standfirstStrong: "No account. No redirect.",
   primary: "Book a demo",
   secondary: "See how it works",
-  secondaryHref: "#how-it-works",
+  secondaryHref: "#what-aplify-does",
   device: {
     context: "Warehouse operative · Leeds",
     step: "Before you apply",
@@ -94,7 +102,27 @@ export const crispProblem = unwidow({
   eyebrow: "The problem",
   heading:
     "Most recruitment teams don't have a traffic problem. They have a completion problem.",
-  body: "The money goes into adverts, job boards, social and the careers site. Then the candidate is handed to a system built for HR, and most of them leave.",
+  /* Widened 17 Dec 2026 (Stephen): people drop out across the whole
+     journey, not only at the form, and Home has to say so before it shows
+     what Aplify does about each part. No figures beyond the approved one. */
+  body: "The money goes into adverts, job boards, social and the careers site. Then people meet a job advert they can't make sense of, a search that can't tell them how far away it is, and a form built for HR. At each one, more of them leave.",
+  /* The leak (Stephen, 17 Dec 2026): the problem drawn as people dropping
+     away at each of the three places, which is what the paragraph says and
+     what the rest of Home answers. It replaced a single line on a chart,
+     which was SonicJobs' own device. No figures on the gates: there are no
+     approved ones. Only the form's share is real, and it is drawn to it
+     (Brandon Trust: 85% left at the ATS form). */
+  leak: {
+    label:
+      "People who click through to a job drop away at three places: the job advert, the job search and the apply form. Few are left to apply",
+    start: "They click through",
+    end: "They apply",
+    gates: [
+      { label: "The job advert", short: "Advert", why: "They can't make sense of it" },
+      { label: "The job search", short: "Search", why: "It can't say how far away it is" },
+      { label: "The apply form", short: "Form", why: "It asks for an account first" },
+    ],
+  },
   chart: {
     title: "Brandon Trust · application drop-off rate",
     before: { value: 85, label: "ATS form" },
@@ -107,31 +135,37 @@ export const crispCompare = unwidow({
   eyebrow: "Where it goes wrong",
   heading: "Candidates don't compare ATSs. They compare experiences.",
   lead: "Every redirect is a moment to wonder whether this is still the right place. Most people find out on a phone, on a break.",
+  /* The race (Stephen, 17 Dec 2026): two candidates tap Apply at the same
+     moment. Each lane is a window that follows its candidate through the
+     journey, one stop in focus at a time. No timings: there are no approved
+     figures for how long either takes. The step counts are real. */
+  start: "Taps Apply",
+  apply: "Apply",
+  step: "Step",
+  of: "of",
   left: {
     label: "The ATS way",
-    window: "Your ATS · apply",
-    flow: ["Account", "Password", "Email", "Form"],
-    steps: [
+    stops: [
       "Create an account",
       "Choose a password",
       "Check your email to confirm",
       "Sent to a different web address",
       "Twenty fields, most already on your CV",
     ],
-    foot: "On a phone, on a break. Most people leave.",
-    tags: [],
+    /** The stop that takes the candidate somewhere else: the path to it is broken. */
+    leavesAt: 3,
+    /** The address bar on that stop, before and after. Invented, on example domains. */
+    address: { before: "yourcompany.example", after: "apply.another-site.example" },
+    foot: "Most people leave.",
   },
   right: {
     label: "With Aplify Apply",
-    window: "Your careers site · apply",
-    flow: ["Questions", "Details", "CV", "Done"],
-    steps: [
-      "A few yes / no questions first",
-      "Your details, on the same page",
-      "Add your CV from your phone",
-    ],
+    stops: ["A few yes / no questions", "Your details, on the same page", "Your CV, from your phone"],
+    done: "Done",
     foot: "Same page, same brand. Straight into your Aplify dashboard.",
     tags: ["No account", "No redirect", "Built for phones"],
+    yes: "Yes",
+    no: "No",
   },
   statementMuted: "Nobody remembers which ATS you use.",
   statement: "They remember how applying felt.",
@@ -139,26 +173,34 @@ export const crispCompare = unwidow({
 
 export const crispHow = unwidow({
   eyebrow: "How it works",
-  heading: "Keep the ATS. Lose the friction.",
+  heading: "Keep what you run. Lose the friction.",
   standfirst:
-    "Aplify replaces nothing you already run. Jobs still start in your ATS, and every application lands in your Aplify dashboard.",
+    "Aplify replaces nothing you already run. Jobs come from your ATS, or you create them in Aplify, and every application lands in your Aplify dashboard.",
   tabs: [
     {
       label: "Get found",
       title: "Jobs come in and get cleaned up",
       short: "Tidied once, then sent to Google, AI search and the boards.",
-      body: "Every job is collected from your ATS, tidied once by Aplify Intelligence (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
+      body: "Every job is collected from your ATS, or created in Aplify, tidied once by Aplify Intelligence (clearer titles, the pay up front, a pin on the map) and sent to Google for Jobs, AI search and the job boards. When it closes, it comes down everywhere.",
       rows: [
         { raw: "WHSE OP - Nights (Grade 2) REF 2231", clean: "Night warehouse operative" },
         { raw: "£25,500-£26,100 pa pro rata", clean: "£12.60 an hour" },
         { raw: "W.Yorks / LDS / Leeds North", clean: "Leeds · 2.1 miles" },
       ],
+      /* The platforms' own marks, as on Get found (Stephen, 15 Dec 2026:
+         logos for trust). On the tab card, and with a label in its panel. */
+      sent: {
+        label: "Sent to",
+        marks: ["google", "bing", "openai", "gemini", "perplexity"],
+        and: "and your job boards",
+        link: { label: "See where your jobs go", href: "/get-found#google-for-jobs" },
+      },
     },
     {
       label: "Job search",
       title: "People find a job near them",
       short: "Nearest first, with the travel time, on your own site.",
-      body: "A job search on your own careers site and campaign pages: search by job and place, nearest first, and the travel time by car, bus or on foot.",
+      body: "A job search on your own careers site and landing pages: search by job and place, nearest first, and the travel time by car, bus or on foot.",
       rows: [
         { raw: "Night warehouse operative", clean: "12 min by car" },
         { raw: "Customer service adviser", clean: "18 min by bus" },
@@ -169,7 +211,7 @@ export const crispHow = unwidow({
       label: "Aplify Apply",
       title: "They apply, and it lands in your dashboard",
       short: "A short application, then straight into your dashboard.",
-      body: "A short application on the same page, built for phones. Each one lands in your Aplify dashboard with the channel that brought them. If you want it in your ATS too, we connect the two on request.",
+      body: "A short application on the same page, built for phones. Each one lands in your Aplify dashboard with the channel that brought them, and in your ATS too where it is connected.",
       rows: [
         { raw: "Application received", clean: "In your dashboard" },
         { raw: "Source", clean: "Facebook · Nights campaign" },
@@ -177,6 +219,388 @@ export const crispHow = unwidow({
       ],
     },
   ],
+} as const);
+
+/**
+ * Home as the one-stop overview (Stephen, 17 Dec 2026): "someone to get the
+ * message straight away, what Aplify does. It's the whole experience", not
+ * only Aplify Apply. So after the completion problem comes one section that
+ * says what Aplify is, as the five stages of the journey in order, and then
+ * a chapter for each stage that links to its own page. These replace the
+ * three "How it works" tabs, which hid two thirds of the story behind
+ * clicks and left out candidate emails and the talent pool.
+ */
+export const crispWhat = unwidow({
+  id: "what-aplify-does",
+  eyebrow: "What Aplify does",
+  heading: "One platform for the whole candidate journey.",
+  lead: "Aplify takes your jobs, cleans them up and gets them found. It gives people a proper job search and a short application, keeps them informed, and remembers them for next time.",
+  stages: [
+    {
+      href: "#get-found",
+      label: "Get found",
+      title: "Jobs in, cleaned up, sent out",
+      text: "From your ATS or created in Aplify, tidied once, then sent to Google for Jobs, AI search and the job boards.",
+    },
+    {
+      href: "#job-search",
+      label: "Job search",
+      title: "A search people can use",
+      text: "Nearest first, with the travel time, on your own careers site and landing pages.",
+    },
+    {
+      href: "#aplify-apply",
+      label: "Aplify Apply",
+      title: "An application they finish",
+      text: "A short form on the same page. No account, no redirect, built for phones.",
+    },
+    {
+      href: "#platform",
+      label: "Platform",
+      title: "Everyone kept informed",
+      text: "Every application in your dashboard, and every candidate emailed at each step.",
+    },
+    {
+      href: "#talent-pool",
+      label: "Talent pool",
+      title: "Kept for next time",
+      text: "People who missed out on this job hear about the next one that fits.",
+    },
+  ],
+} as const);
+
+export const crispChapters = unwidow({
+  found: {
+    id: "get-found",
+    eyebrow: "Get found",
+    heading: "Your jobs, cleaned up once and sent everywhere.",
+    problem:
+      "Most jobs leave the ATS with an internal title, the pay buried and a vague location. They are hard to find and harder to read, so fewer people ever see them.",
+    /* Not one part of it (Stephen, 17 Dec 2026): the tidy-up, the writing,
+       and being found everywhere, not on a named few engines. */
+    points: [
+      { lead: "Cleaned up once.", text: "A clear title, the pay up front and a pin on the map." },
+      {
+        lead: "Written to be read.",
+        text: "Aplify Intelligence writes a short summary for the job card and can improve the full description.",
+      },
+      {
+        lead: "Found wherever people look.",
+        text: "Structured for every search engine and AI assistant, and sent to your job boards. When a job closes, it comes down everywhere.",
+      },
+    ],
+    marks: ["google", "bing", "openai", "gemini", "perplexity"],
+    link: { label: "See where your jobs go", href: "/get-found" },
+  },
+  search: {
+    id: "job-search",
+    eyebrow: "Job search",
+    heading: "A job search that works like the apps on their phone.",
+    problem:
+      "Most careers sites offer a keyword box and a long list. People want to know one thing first: can I get there?",
+    points: [
+      { lead: "Nearest first.", text: "Every result shows the travel time by car, by bus or on foot." },
+      { lead: "List, grid or map.", text: "People browse the way they prefer." },
+      { lead: "On your own site.", text: "Your careers site and landing pages, in your brand." },
+    ],
+    link: { label: "See the job search", href: "/job-search" },
+  },
+  apply: {
+    id: "aplify-apply",
+    eyebrow: "Aplify Apply",
+    heading: "An application people actually finish.",
+    problem:
+      "A typical ATS asks for an account, a password and an email confirmation before the first question. On a phone, on a break, most people give up.",
+    points: [
+      { lead: "No account, no redirect.", text: "They apply on the page they are already on." },
+      { lead: "A few questions first.", text: "People find out early whether the job is for them." },
+      { lead: "Built for phones.", text: "They add a CV from the phone in their hand." },
+    ],
+    link: { label: "See Aplify Apply", href: "/aplify-apply" },
+  },
+  platform: {
+    id: "platform",
+    eyebrow: "Platform",
+    heading: "Every application in one place. Every candidate kept informed.",
+    problem:
+      "After they apply, most candidates hear nothing. And recruiters are left piecing together who applied, and from where.",
+    points: [
+      { lead: "One dashboard.", text: "Every application lands with the channel that brought it." },
+      { lead: "Emails in your voice.", text: "Candidates hear from you at each step." },
+      {
+        lead: "With your ATS, or without one.",
+        text: "Aplify is already integrated with major ATSs, and you don't need one at all.",
+      },
+    ],
+    link: { label: "See the platform", href: "/platform" },
+  },
+  talent: {
+    id: "talent-pool",
+    eyebrow: "Talent pool",
+    heading: "The people you didn't hire this time, ready for next time.",
+    problem:
+      "Good people apply for one job, miss out and are never contacted again. The talent pool gives them a reason to stay in touch, and gives you somewhere to find them.",
+    /* Both halves (Stephen, 17 Dec 2026: "only half of it is recruiter"):
+       what the candidate gets, then what the recruiter can do. */
+    points: [
+      {
+        lead: "A dashboard of their own.",
+        text: "Candidates sign in with an email link and see the latest jobs for them, stories from you and their profile.",
+      },
+      { lead: "A weekly email.", text: "New jobs near them, and never the same job twice." },
+      {
+        lead: "Search by skills.",
+        text: "Recruiters find people in plain words, each with a quality score and the reasons behind it.",
+      },
+    ],
+    link: { label: "See the talent pool", href: "/talent-pool" },
+  },
+} as const);
+
+/**
+ * Home's own job search scene (Stephen, 17 Dec 2026): the search being used,
+ * not a still of it. Somebody types where they live, picks a suggestion and
+ * gets jobs nearest first by car, each with its pay, then looks at them as a grid, a list and a
+ * map. Four jobs in the grid and on the map, eight in the list. Every job has an Apply button. Places are real parts of Leeds; the jobs and
+ * times are invented, and match the hero demo's.
+ */
+export const crispSearchScene = unwidow({
+  label:
+    "A job search: somebody types Kirkstall, picks it from the suggestions, and four jobs appear nearest first with the drive time, shown as a grid, a list and a map",
+  placeholder: "Where do you live?",
+  typed: "Kirk",
+  suggestions: ["Kirkstall, Leeds", "Kirkstall Forge, Leeds", "Kirkstall Road, Leeds"],
+  mode: "Nearest first, by car",
+  views: [
+    { id: "grid", label: "Grid" },
+    { id: "list", label: "List" },
+    { id: "map", label: "Map" },
+  ],
+  jobs: [
+    /* Pay is invented, and above the National Living Wage. The warehouse
+       rate matches the Get found scene's. */
+    { title: "Support worker", place: "Headingley", pay: "£13.10 an hour", min: "7 min" },
+    { title: "Care assistant", place: "Bramley", pay: "£12.90 an hour", min: "9 min" },
+    { title: "Night warehouse operative", place: "Holbeck", pay: "£13.40 an hour", min: "11 min" },
+    { title: "Customer service adviser", place: "City centre", pay: "£13.00 an hour", min: "13 min" },
+  ],
+  /* The list view carries on with these: it is the compact view, so it
+     shows twice as many in the same space. */
+  more: [
+    { title: "Kitchen assistant", place: "Burley", pay: "£12.80 an hour", min: "14 min" },
+    { title: "Cleaner", place: "Armley", pay: "£12.75 an hour", min: "15 min" },
+    { title: "Delivery driver", place: "Hunslet", pay: "£13.20 an hour", min: "17 min" },
+    { title: "Receptionist", place: "Chapel Allerton", pay: "£13.00 an hour", min: "19 min" },
+  ],
+  apply: "Apply",
+  area: "Search this area",
+} as const);
+
+/**
+ * Home's own Aplify Apply scene (Stephen, 17 Dec 2026), on the pattern set
+ * by the job search scene: the thing being used, in one take, with the
+ * camera moving in and out. Somebody taps Apply on a job page and the form
+ * opens there, on the same address; three questions, their details, a CV
+ * from the phone, done, and it lands in the dashboard. The person is
+ * invented, on an example domain and a reserved phone number.
+ */
+export const crispApplyScene = unwidow({
+  label:
+    "An application with Aplify Apply: somebody taps Apply on a job page, answers three yes or no questions, gives their details, adds a CV and is done, without leaving the page. The application lands in the Aplify dashboard",
+  address: "yourcompany.example/jobs",
+  job: { title: "Night warehouse operative", meta: "Holbeck · £13.40 an hour" },
+  /* The job page the Apply button sits on: its facts as chips, and the
+     advert under headings, so the page is a page and not a button in a
+     blank frame. The body text is drawn as lines. */
+  page: {
+    chips: ["£13.40 an hour", "Holbeck, Leeds", "Nights"],
+    sections: ["About the job", "What you'll do", "Shifts and pay"],
+  },
+  apply: "Apply",
+  next: "Continue",
+  send: "Send application",
+  yes: "Yes",
+  no: "No",
+  questions: [
+    "Do you have the right to work in the UK?",
+    "Can you work night shifts?",
+    "Do you hold a full driving licence?",
+  ],
+  fields: [
+    { label: "Name", value: "Sam Taylor" },
+    { label: "Email", value: "sam.taylor@example.com" },
+    { label: "Phone", value: "07700 900123" },
+  ],
+  cv: { ask: "Add your CV", hint: "From your phone or your files", file: "Sam-Taylor-CV.pdf", added: "Added" },
+  done: { title: "Application sent", text: "No account. No redirect." },
+  landed: { label: "In your Aplify dashboard", who: "Sam Taylor", when: "Just now" },
+} as const);
+
+/**
+ * Home's own Platform scene (Stephen, 17 Dec 2026), on the job search
+ * scene's pattern and laid out after the live Applications dashboard: four
+ * headline tiles, one search bar, then applications as rows with a status,
+ * the channel that brought them, the distance and whether their email
+ * arrived. An application lands, the candidate is emailed at each step, and
+ * the recruiter finds them again by name.
+ *
+ * Only the layout comes from the product. Every person, job and figure
+ * here is invented: nothing is copied from a client's dashboard.
+ */
+export const crispPlatformScene = unwidow({
+  label:
+    "The Aplify dashboard: a new application lands, the candidate is emailed as they move from received to interview to offer, and the recruiter finds them by searching their name",
+  title: "Applications",
+  tiles: [
+    { label: "New this week", value: 42 },
+    { label: "Waiting for review", value: 12 },
+    { label: "In progress", value: 118 },
+    { label: "Hired", value: 9 },
+  ],
+  search: { placeholder: "Name, email or phone number", typed: "Sam", button: "Search" },
+  count: { all: "applications", one: "1 application" },
+  /** The application that lands. Its status moves through `statuses` as the emails go out. */
+  fresh: {
+    initials: "ST",
+    name: "Sam Taylor",
+    job: "Night warehouse operative",
+    place: "Holbeck",
+    source: "Google for Jobs",
+    distance: "2 mi",
+  },
+  statuses: ["Submitted", "Interview booked", "Offer made"],
+  rows: [
+    {
+      initials: "PS",
+      name: "Priya Shah",
+      job: "Support worker",
+      place: "Headingley",
+      status: "Reviewed",
+      source: "ChatGPT",
+      distance: "4 mi",
+    },
+    {
+      initials: "DO",
+      name: "Daniel Okoye",
+      job: "Care assistant",
+      place: "Bramley",
+      status: "Interview booked",
+      source: "Facebook",
+      distance: "6 mi",
+    },
+    {
+      initials: "MH",
+      name: "Megan Hughes",
+      job: "Customer service adviser",
+      place: "City centre",
+      status: "Submitted",
+      source: "Careers site",
+      distance: "3 mi",
+    },
+  ],
+  mail: { sending: "Sending", delivered: "Delivered" },
+} as const);
+
+/**
+ * Home's own Talent pool scene (Stephen, 17 Dec 2026), on the job search
+ * scene's pattern, laid out after the product's Talent Pool screen and its
+ * candidate panel, and drawn dark: the product has a dark mode, and the
+ * Home scenes are to alternate light and dark so they do not all look the
+ * same. This is the first dark one.
+ *
+ * What it shows is what is particular to the talent pool: a search by
+ * skills in plain words, people ranked for it, a quality score out of 100
+ * with the reasons behind it, and "Find similar".
+ *
+ * Only the layout is the product's. Every person, score and figure is
+ * invented; the three people are the Talent pool page's own.
+ */
+export const crispPoolScene = unwidow({
+  label:
+    "The Aplify talent pool: a recruiter searches by skills, three people who fit are ranked with a quality score, and one profile opens to show the score out of 100 and the reasons for it",
+  title: "Talent pool",
+  tiles: [
+    { label: "New this week", value: 6 },
+    { label: "Ready now", value: 11 },
+    { label: "Active this week", value: 9 },
+    { label: "Your invites", value: 3 },
+  ],
+  search: {
+    placeholder: "Skills or experience",
+    typed: "dementia care, nights",
+    near: "Leeds · 15 miles",
+    button: "Search",
+  },
+  count: { all: "46 people", found: "3 people fit" },
+  /** Before the search: newest first. */
+  before: [
+    { initials: "TB", name: "Tom Bennett", line: "Kitchen assistant", place: "Leeds", status: "Open to offers", score: 38 },
+    { initials: "MH", name: "Megan Hughes", line: "Healthcare assistant", place: "Wakefield", status: "Actively looking", score: 71 },
+    { initials: "AK", name: "Amir Khan", line: "Delivery driver", place: "Leeds", status: "Open to offers", score: 55 },
+    { initials: "DO", name: "Daniel Okoye", line: "Senior carer, waking nights", place: "Bradford", status: "Actively looking", score: 84 },
+  ],
+  /** After it: best fit first. */
+  found: [
+    { initials: "PS", name: "Priya Shah", line: "Night support worker, memory care", place: "Leeds", status: "Actively looking", score: 92 },
+    { initials: "DO", name: "Daniel Okoye", line: "Senior carer, waking nights", place: "Bradford", status: "Actively looking", score: 84 },
+    { initials: "MH", name: "Megan Hughes", line: "Healthcare assistant", place: "Wakefield", status: "Actively looking", score: 71 },
+  ],
+  profile: {
+    meta: "Leeds · Actively looking · Available now",
+    scoreLabel: "Quality score",
+    scoreNote: "Scored on their profile and their CV.",
+    parts: [
+      { label: "Experience", got: 23, of: 25, why: "Five years in dementia and memory care." },
+      { label: "Right to work", got: 20, of: 20, why: "UK citizen." },
+      { label: "Qualifications", got: 13, of: 15, why: "NVQ Level 3 Health and Social Care." },
+      { label: "Availability", got: 15, of: 15, why: "Free now, nights." },
+    ],
+    actions: ["Email", "CV"],
+    similar: "Find similar",
+  },
+} as const);
+
+/**
+ * Home's own Get found scene (Stephen, 17 Dec 2026): dark, edge to edge,
+ * on the job search scene's pattern. One job arrives as the ATS sent it and
+ * Aplify Intelligence does all of its work on it, not one part: the title,
+ * pay and place, a short summary written for the job card, and the full
+ * description improved. Then the result: somebody searches, and the job is
+ * the answer.
+ *
+ * The end is a result and not a checklist of engines (Stephen: "it should
+ * feel less of a tick box and more of a result"). Jobs are structured for
+ * every search engine and AI assistant, so the marks shown are examples
+ * and the line says "every". The job is the Get found page's (`foundHero`),
+ * and every word of the summary can be traced to what the ATS sent.
+ */
+export const crispFoundScene = unwidow({
+  label:
+    "One job arrives from the ATS with an internal title and buried pay. Aplify Intelligence gives it a clear title, pay and place, writes a short summary for the job card and improves the description. Then somebody searches for night warehouse jobs and it is the answer",
+  by: "Aplify Intelligence",
+  before: "As your ATS sent it",
+  working: "Working on it",
+  after: "Ready",
+  /** How many of `foundHero.clean.pairs` the scene shows: title, pay, place. */
+  lines: 3,
+  summary: {
+    label: "Summary for the job card",
+    tag: "Written",
+    /** Arrives in these parts, in order. */
+    parts: ["Night shifts in Holbeck,", "four on, four off,", "at £13.40 an hour."],
+  },
+  description: {
+    label: "Job description",
+    tag: "Improved",
+    headings: ["The role", "Shifts and pay"],
+  },
+  result: {
+    query: "night warehouse jobs near me",
+    site: "yourcompany.example",
+    apply: "Apply",
+    marks: ["google", "bing", "openai", "gemini", "perplexity"],
+    line: "Read by every search engine and AI assistant, and sent to your job boards.",
+  },
 } as const);
 
 export const crispProof = unwidow({
@@ -197,12 +621,12 @@ export const crispAts = unwidow({
     {
       label: "Applications",
       title: "Your ATS",
-      body: "Keep it. Jobs come in from it, and applications land in your Aplify dashboard. If you want them in your ATS as well, we build that connection on request.",
+      body: "Keep it. Jobs come in from it, and applications land in your Aplify dashboard and your ATS. Aplify is already integrated with major ATSs, and you don't need one at all to use it.",
     },
     {
       label: "Job search",
-      title: "Your careers site",
-      body: "The job search and the application sit on the site you already have, in your branding. On WordPress, two settings to go live.",
+      title: "Your careers site and landing pages",
+      body: "The job search and the application sit on the site you already have, and on your campaign landing pages, in your branding. On WordPress, two settings to go live.",
     },
     {
       label: "Security",
@@ -223,19 +647,20 @@ export const crispFooter = unwidow({
   columns: [
     {
       title: "Product",
-      /* An entry gets an href when its page exists; the rest are plain text. */
       links: [
         { label: "Aplify Apply", href: "/aplify-apply" },
-        { label: "Job search" },
-        { label: "Get found" },
-        { label: "Platform" },
+        { label: "Job search", href: "/job-search" },
+        { label: "Get found", href: "/get-found" },
+        { label: "Platform", href: "/platform" },
         { label: "Talent pool", href: "/talent-pool" },
       ],
     },
     {
       title: "Company",
+      /* An entry gets an href when its page exists; the rest are plain text. */
       links: [
-        { label: "Book a demo" },
+        { label: "Book a demo", href: "/demo" },
+        { label: "Security and GDPR", href: "/platform#security" },
         { label: "Privacy notice" },
         { label: "Cookies" },
         { label: "Terms" },

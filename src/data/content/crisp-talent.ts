@@ -18,6 +18,12 @@
  *   page no longer names OpenAI; the processor still has to be disclosed
  *   in the privacy notice and to any buyer's IT lead who asks. How this
  *   sits beside "works on adverts, not on people" is still open.
+ * - `talentProblem`, `talentEmail` and `talentMatch` are the deeper
+ *   sections (15 Dec 2026): the problem first, then points, then one
+ *   drawing. `talentProblem.problem` is the Bible's own wording. The
+ *   profile checks section is deliberately NOT deepened: whether the site
+ *   mentions scoring at all is still Lee and Stephen's call.
+ * - The "without a pool" drawing carries no figures: there are none to use.
  * - Sample people are invented; the places are real (V2_HANDOVER §6.5, §6.6).
  */
 import { unwidow } from "@/utils/text/no-widow";
@@ -33,73 +39,160 @@ export const talentHero = unwidow({
   eyebrow: "Talent pool",
   lead: "You already paid for that candidate.",
   accent: "Keep them.",
-  standfirst:
-    "People who applied and chose to stay in touch, kept in one place and found again in plain words. Keeping them is cheaper than finding them again.",
+  standfirst: "People who applied and chose to stay in touch, kept in one place and found again in plain words.",
   primary: "Book a demo",
-  secondary: "See how people join",
-  secondaryHref: "#joining",
+} as const);
+
+export const talentProblem = unwidow({
+  id: "talent-problem",
+  eyebrow: "The people you don't hire",
+  heading: "What happens to the good people you don't hire?",
+  problem:
+    "Recruitment teams pay to attract good people, turn most of them down for today's job, and never contact them again. Next month they pay to attract the same people. Old applicants sit in the ATS, where nobody can search them by what they can actually do.",
+  points: [
+    {
+      lead: "You already paid for them.",
+      text: "Keeping the people who chose to stay in touch is cheaper than finding them again.",
+    },
+    {
+      lead: "By choice.",
+      text: "People join because they want to, and their consent is recorded, so the pool stays usable under GDPR.",
+    },
+    {
+      lead: "They already know you.",
+      text: "A growing pool of people who have seen your jobs and wanted one.",
+    },
+  ],
+  loop: {
+    without: {
+      label: "Without a pool",
+      steps: ["Pay to attract people", "Turn most of them down", "Never contact them again", "Pay to attract them again"],
+      again: "And round again",
+    },
+    with: {
+      label: "With a talent pool",
+      steps: ["Pay to attract people", "Invite everyone to stay in touch", "Search them when the next job opens"],
+    },
+    label: "The same applicants, without a talent pool and with one",
+  },
+} as const);
+
+export const talentMatch = unwidow({
+  id: "talent-match",
+  eyebrow: "Finding people again",
+  heading: "Search for the person, not the keyword.",
+  problem:
+    "A keyword search only finds the words someone happened to type. Search for dementia care and you miss the carer who wrote memory care unit, who is exactly who you wanted.",
+  points: [
+    {
+      lead: "Search the way you think.",
+      text: "Describe the person you need in plain words. The search works by meaning, not exact keywords.",
+    },
+    {
+      lead: "Filters that matter.",
+      text: "Right to work, availability, driving licence, type of work and more.",
+    },
+    {
+      lead: "Start from the job.",
+      text: "Open a job and see the people already in your pool who fit it.",
+    },
+  ],
+  scene: {
+    jobLabel: "New job",
+    job: "Night support worker",
+    place: "Headingley, Leeds",
+    fitLabel: "People in your pool who fit",
+    label: "A new job, and three people already in the talent pool who fit it",
+  },
 } as const);
 
 export const talentJoin = unwidow({
   eyebrow: "Joining",
   heading: "As easy to join as it was to apply.",
-  lead: "People join because they want to, so the pool stays usable under GDPR.",
-  cards: [
-    {
-      label: "The invitation",
-      title: "Join by choice",
-      body: "Every application and its thank-you email carry an invitation, and consent is recorded.",
-    },
-    {
-      label: "Signing in",
-      title: "No password",
-      body: "People sign in with a one-time link sent to their email.",
-    },
-    {
-      label: "The profile",
-      title: "A CV fills it in",
-      body: "They upload a CV, Aplify Intelligence fills in the profile, and they check it.",
-    },
-    {
-      label: "Preferences",
-      title: "What and where",
-      body: "They choose the kinds of work they want, and where.",
-    },
-    {
-      label: "Staying in touch",
-      title: "A weekly job email",
-      body: "New jobs near them, once a week, and never the same job twice.",
-    },
-    {
-      label: "Control",
-      title: "Their data, their say",
-      body: "Full control of their settings and their data, whenever they want it.",
-    },
+  copy: "People join because they want to, so the pool stays usable under GDPR.",
+  steps: [
+    { title: "They're invited", text: "On every application and its thank-you email. Consent is recorded." },
+    { title: "A link, no password", text: "They sign in with a one-time link sent to their email." },
+    { title: "A CV fills the profile", text: "Aplify Intelligence fills it in, and they check it." },
+    { title: "They say what and where", text: "The kinds of work they want, and how far they'll go." },
   ],
 } as const);
 
-export const talentSearch = unwidow({
-  eyebrow: "For recruiters",
-  heading: "Search the way recruiters think.",
-  lead: "Describe the person you need. The search works by meaning, not exact keywords.",
-  items: [
+/**
+ * The candidate's half of the talent pool (Stephen, 17 Dec 2026: "only half
+ * of it is recruiter"). People who join get a dashboard of their own on the
+ * client's site: the latest jobs for the work they chose, stories matched
+ * to their field, and their profile, CV and job alerts. From the talent
+ * pool build notes; the person, jobs and stories drawn are invented.
+ */
+export const talentCandidate = unwidow({
+  id: "talent-candidate",
+  eyebrow: "The candidate's side",
+  heading: "A place of their own on your site.",
+  problem:
+    "A talent pool is only worth having if people come back to it. So joining gets them something: their own dashboard, in your brand.",
+  points: [
+    { lead: "The latest jobs for them.", text: "Chosen by the kinds of work they said they want." },
+    { lead: "Stories from you.", text: "Articles and news matched to their field, so there is a reason to return." },
     {
-      lead: "Search by meaning.",
-      text: "\"Dementia care nights\" finds the right people even when their words differ.",
-    },
-    {
-      lead: "Filters.",
-      text: "Right to work, availability, driving licence, type of work and more.",
-    },
-    {
-      lead: "Matching people for a job.",
-      text: "Start from a job and see who in the pool fits it.",
-    },
-    {
-      lead: "Invite someone.",
-      text: "Add a person and send them a personal invitation in your branding.",
+      lead: "Their profile, in their hands.",
+      text: "They update their details, CV and job alerts, or leave, at any time.",
     },
   ],
+  scene: {
+    label: "A candidate's talent pool dashboard: their profile, CV, job alerts and stories, with the latest jobs for them",
+    hello: "Hello, Priya",
+    context: "Care and support in Leeds",
+    tiles: [
+      { label: "Your profile", value: "8 of 8" },
+      { label: "Your CV", value: "Added" },
+      { label: "Job alerts", value: "On" },
+      { label: "Stories", value: "2 new" },
+    ],
+    jobsLabel: "Latest jobs for you",
+    jobs: [
+      { title: "Night support worker", place: "Headingley" },
+      { title: "Senior carer", place: "Bramley" },
+      { title: "Healthcare assistant", place: "City centre" },
+    ],
+    storiesLabel: "Stories for you",
+    story: { title: "A night shift on the memory care unit", read: "3 min read" },
+  },
+} as const);
+
+export const talentEmail = unwidow({
+  id: "talent-email",
+  eyebrow: "Staying in touch",
+  heading: "A weekly email of new jobs near them. Never the same job twice.",
+  problem:
+    "The people you turned down for one job don't check your careers site every week. Unless something tells them, the next right job passes them by, and you pay to reach them all over again.",
+  points: [
+    {
+      lead: "New jobs, near them.",
+      text: "A weekly email, built from the kinds of work they asked for and how far they said they would travel.",
+    },
+    {
+      lead: "Never the same job twice.",
+      text: "Each email only carries jobs they have not been sent before.",
+    },
+    {
+      lead: "Their data, their control.",
+      text: "They can change what they hear about, or leave, whenever they want.",
+    },
+  ],
+  email: {
+    from: "Your organisation",
+    subject: "3 new jobs near you this week",
+    jobs: [
+      { title: "Support worker", place: "Headingley · 7 min" },
+      { title: "Night support worker", place: "Kirkstall · 4 min" },
+      { title: "Senior carer", place: "Horsforth · 12 min" },
+    ],
+    foot: "Change what you hear about, or leave, at any time.",
+  },
+} as const);
+
+export const talentSearch = unwidow({
   scene: {
     window: "Talent pool · search",
     query: "dementia care nights",
@@ -110,50 +203,39 @@ export const talentSearch = unwidow({
       { name: "Daniel Okoye", line: "Senior carer, residential home, waking nights", place: "Bradford" },
       { name: "Megan Hughes", line: "Healthcare assistant, older people's ward", place: "Wakefield" },
     ],
-    caption: "Illustrative example. None of the three profiles uses the words searched for.",
+    caption: "None of the three profiles uses the words searched for.",
   },
 } as const);
 
 export const talentChecks = unwidow({
   eyebrow: "Profile checks",
   heading: "A second read of every profile. Your team still decides.",
-  lead: "This is the one place Aplify Intelligence reads people's profiles as well as adverts, so it shows its working.",
-  cards: [
-    {
-      label: "Quality",
-      title: "A score with its reasons",
-      body: "A quality score out of 100 for each profile, with the reasoning shown beside it.",
-    },
-    {
-      label: "History",
-      title: "A career timeline",
-      body: "Career history laid out as a timeline, with the gaps highlighted.",
-    },
-    {
-      label: "Consistency",
-      title: "CV against profile",
-      body: "A check of what the CV says against what the profile says.",
-    },
-  ],
-  note: "Aplify Intelligence reads CVs and powers search by meaning. Both are switched on per company.",
+  copy: "This is the one place Aplify Intelligence reads people's profiles as well as adverts, so it shows its working.",
+  profile: {
+    name: "Priya Shah",
+    role: "Night support worker",
+    score: 82,
+    outOf: "out of 100",
+    scoreLabel: "Profile quality",
+    reasonsLabel: "Why",
+    reasons: ["Three years of night support work", "Right to work confirmed"],
+    timelineLabel: "Career history",
+    gap: "Gap: 5 months",
+    checkLabel: "CV against profile",
+    check: "Driving licence is on the CV, not on the profile",
+  },
 } as const);
 
 export const talentRecords = unwidow({
   eyebrow: "Records and consent",
   heading: "One record per person. Consent on record.",
-  items: [
-    {
-      lead: "One record per person.",
-      text: "Everything someone has applied for, in one place.",
-    },
-    {
-      lead: "Pool numbers.",
-      text: "Members, active members, CVs read and alert subscribers, on your main dashboard.",
-    },
-    {
-      lead: "Consent and deletion.",
-      text: "Consent, do-not-contact and deletion requests are recorded and acted on.",
-    },
+  copy: "Everything a recruiter needs to know about someone, and everything that person agreed to.",
+  rows: [
+    { label: "One record per person", value: "Everything they have applied for, in one place" },
+    { label: "Consent", value: "Recorded when they join" },
+    { label: "Do-not-contact and deletion", value: "Recorded and acted on" },
+    { label: "Pool numbers", value: "Members, active, CVs read and alert subscribers" },
+    { label: "Invite someone", value: "A personal invitation in your branding" },
   ],
 } as const);
 

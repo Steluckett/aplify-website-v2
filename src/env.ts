@@ -23,6 +23,8 @@ import { z } from "zod";
 const optionalUrl = () =>
   z.preprocess((v) => (v === "" ? undefined : v), z.url().optional());
 
+const optionalText = () => z.preprocess((v) => (v === "" ? undefined : v), z.string().optional());
+
 const publicSchema = z.object({
   NEXT_PUBLIC_SITE_URL: optionalUrl(),
 });
@@ -30,6 +32,12 @@ const publicSchema = z.object({
 const serverSchema = z.object({
   /** Optional upstream the contact endpoint forwards leads to (CRM / webhook). */
   CONTACT_ENDPOINT: optionalUrl(),
+  /** OpenAI key and model for "Ask Aplify" (`app/api/ask`). OpenAI because
+   *  Aplify already uses it, so the site adds no new supplier. Use a key
+   *  made for the website alone. Without both, the route answers from a
+   *  fixed sample in development and is off in production. */
+  OPENAI_API_KEY: optionalText(),
+  OPENAI_MODEL: optionalText(),
 });
 
 /** Public env — safe to read anywhere (server or client). */
@@ -46,6 +54,8 @@ let cachedServerEnv: z.infer<typeof serverSchema> | undefined;
 export function getServerEnv() {
   cachedServerEnv ??= serverSchema.parse({
     CONTACT_ENDPOINT: process.env.CONTACT_ENDPOINT,
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    OPENAI_MODEL: process.env.OPENAI_MODEL,
   });
   return cachedServerEnv;
 }

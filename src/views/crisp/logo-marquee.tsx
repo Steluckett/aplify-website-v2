@@ -15,7 +15,7 @@ import { Container } from "./primitives";
  * loops, so the seam never shows. It is a linear `duration` spring rather
  * than a CSS keyframe (rule 1).
  *
- * It pauses on hover and while off screen. Reduced motion shows one still,
+ * It stops while off screen and picks up where it was on return. Reduced motion shows one still,
  * wrapping row instead. Edges fade out with a mask so logos slide in and out
  * rather than being cut. Like theirs, it runs the width of the container.
  * It sits at the foot of the Home hero, which fills the screen.
@@ -51,7 +51,6 @@ export const CrispLogoMarquee = () => {
   const row = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [visible, setVisible] = useState(false);
-  const [hover, setHover] = useState(false);
 
   useEffect(() => {
     const el = row.current;
@@ -70,42 +69,39 @@ export const CrispLogoMarquee = () => {
   }, []);
 
   const [{ x }, api] = useSpring(() => ({ x: 0 }));
-  /** The row width the running loop was started for (0 = not started). */
-  const startedFor = useRef(0);
+  /** Bumped whenever the loop is stopped or restarted, so a finished lap from
+   *  an older run cannot start another one. */
+  const run = useRef(0);
 
-  /* The loop is started by hand the moment the row has a width and is on
-     screen (Stephen, 15 Dec 2026: "takes ages to start"). It used to be
-     declared paused and resumed from an effect, and every width change, as
-     each logo loaded, rebuilt the spring paused, which is the likely cause
-     of the wait. Now a width change restarts the
-     loop from where the row is, and pausing is only for hover and off
-     screen. */
+  /* The loop is one lap at a time, each started by hand: slide from where
+     the row is to one row's width, then jump back to zero and go again.
+
+     It used to pause and resume a looping spring, and stopped for good
+     after the row had been scrolled off screen and back (Stephen, 16 Dec
+     2026: "why does it stop scrolling?"): a paused looping spring did not
+     pick its lap back up. Now leaving the screen STOPS the lap, and coming
+     back starts a new one from the same place, so there is nothing to
+     resume. It no longer pauses on hover either: on a phone a tap counted
+     as a hover that never ended. */
   useEffect(() => {
-    if (reduced || !width) return;
-    if (!visible || hover) {
-      api.pause();
-      return;
-    }
-    if (startedFor.current !== width) {
-      startedFor.current = width;
-      const from = x.get() % width;
+    if (reduced || !width || !visible) return;
+    const mine = ++run.current;
+    const lap = (from: number) => {
       api.start({
         from: { x: from },
         to: { x: -width },
         config: { duration: ((width + from) / PX_PER_SECOND) * 1000 },
         onRest: (r) => {
-          if (!r.finished || startedFor.current !== width) return;
-          api.start({
-            from: { x: 0 },
-            to: { x: -width },
-            loop: true,
-            config: { duration: (width / PX_PER_SECOND) * 1000 },
-          });
+          if (r.finished && run.current === mine) lap(0);
         },
       });
-    }
-    api.resume();
-  }, [api, x, reduced, visible, hover, width]);
+    };
+    lap(x.get() % width || 0);
+    return () => {
+      run.current += 1;
+      api.stop();
+    };
+  }, [api, x, reduced, visible, width]);
 
   return (
     <div role="group" aria-label={crispLogos.label} className="pb-10 md:pb-14">
@@ -124,8 +120,6 @@ export const CrispLogoMarquee = () => {
         <Container>
         <div
           ref={wrap}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
           className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
         >
           <animated.div ref={row} className="flex w-max" style={{ x }}>

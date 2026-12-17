@@ -19,11 +19,11 @@ export const ApplyProof = () => (
   <section
     id="proof"
     aria-labelledby="apply-proof"
-    className="bg-crisp-band py-crisp-section"
+    className="py-20 md:py-28"
   >
     <Container>
       <Reveal variant="rise">
-        <div className="overflow-hidden rounded-crisp-card bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
+        <div className="overflow-hidden rounded-crisp-stage bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
           <p className="text-crisp-small font-medium uppercase">{applyProof.eyebrow}</p>
           <h2
             id="apply-proof"
@@ -60,7 +60,7 @@ export const ApplyProof = () => (
       </Reveal>
 
       <Reveal variant="up">
-        <div className="mt-4 rounded-crisp-card border border-crisp-rule bg-crisp-surface p-6 md:p-10">
+        <div className="mt-4 rounded-crisp-stage bg-crisp-band p-6 md:p-14">
           <Grid className="items-end gap-y-8">
             <div className="col-span-12 lg:col-span-4">
               <CardLabel>{cost.label}</CardLabel>

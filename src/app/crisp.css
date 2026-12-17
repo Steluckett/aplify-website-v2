@@ -55,14 +55,22 @@
   --raw-crisp-ink: #041324; /* Playbook navy. 17.9:1 on the ground */
   --raw-crisp-grey: #5e6a7a; /* 5.6:1 on the ground, 5.1:1 on the band */
   --raw-crisp-ground: #fcfeff;
-  --raw-crisp-band: #eef2f7;
+  --raw-crisp-band: #f0f2f7; /* the dashboard's own cool lilac-grey ground */
   --raw-crisp-white: #ffffff;
   --raw-crisp-line: #dbe2e9;
-  --raw-crisp-blue: #3268d8; /* Aplify blue for type and fills: white on it 5.11:1 */
-  --raw-crisp-blue-deep: #2853b0; /* hover */
-  --raw-crisp-blue-wash: rgb(50 104 216 / 0.08);
+  /* 17 Dec 2026: the cobalt (#3268d8) is gone. It was a shade off
+     SonicJobs' own (#2556d8), and it is not in the product: the Aplify
+     dashboard runs on navy, a sky that leans to cyan, and violet. So the
+     site now does too. Navy acts (buttons), sky points (links, highlights,
+     what is active), violet is the outcome. */
+  --raw-crisp-ink-soft: #1a2c44; /* navy, lifted: a navy button's hover */
+  --raw-crisp-sky: #0879b8; /* the dashboard's deep sky: white on it 4.9:1, as text 4.9:1 on the ground */
+  --raw-crisp-sky-wash: rgb(8 121 184 / 0.08);
   --raw-crisp-violet: #5b4ee0; /* Aplify violet: white on it 5.82:1, as text 5.75:1 */
   --raw-crisp-violet-wash: rgb(91 78 224 / 0.07);
+  /* The two brand colours lightened to read on the navy (dark scenes): 10.9:1 and 7.2:1 on --raw-crisp-ink. */
+  --raw-crisp-sky-light: #7dcdf5;
+  --raw-crisp-violet-light: #a79df5;
   --raw-crisp-ink-wash: rgb(4 19 36 / 0.04);
   --raw-crisp-ink-wash-strong: rgb(4 19 36 / 0.08);
   --raw-crisp-ground-veil: rgb(252 254 255 / 0.92); /* the sticky header */
@@ -83,6 +91,11 @@
   --raw-crisp-text-feature: clamp(2.25rem, 1.4885rem + 3.1241vw, 4.25rem); /* 36 → 68 (theirs to 77.8) */
   --raw-crisp-text-statement: clamp(2.1938rem, 1.7038rem + 2.01vw, 3.5rem); /* 35 → 56 (theirs to 62) */
   --raw-crisp-text-title: clamp(1.5rem, 1.2449rem + 1.0463vw, 2.375rem); /* 24 → 38, their text-h3 */
+  /* INNER PAGES (Stephen, 15 Dec 2026: "each section should be clear, no
+     clutter on the eyes"). A product page's sections speak at 30 to 48px,
+     not at the 80px of a Home section head: the big sizes are for the hero
+     and the close, and the drawn product carries the rest. */
+  --raw-crisp-text-section: clamp(1.875rem, 1.4rem + 1.6vw, 3rem); /* 30 → 48 */
   --raw-crisp-text-figure: clamp(3rem, 6vw, 6rem); /* 48 → 96 */
   --raw-crisp-text-body: clamp(1rem, 0.9456rem + 0.224vw, 1.1875rem); /* 16 → 19, their text-lead */
   --raw-crisp-text-card: 0.875rem; /* 14, their text-base: card copy */
@@ -119,6 +132,18 @@
      NOT held to a narrow measure: a section head runs to 1120 of 1376. */
   --raw-crisp-measure-head: 80rem; /* 1280. Was their 1120, which broke "They have a completion problem." in two */
   --raw-crisp-measure-lead: 47.5rem; /* 760 */
+  --raw-crisp-measure-section: 50rem; /* 800: an inner-page section heading */
+  --raw-crisp-measure-copy: 30rem; /* 480: the one sentence under it */
+  --raw-crisp-radius-stage: 1.5rem; /* 24: the tinted panel a drawn scene sits on */
+  --raw-crisp-stage: 30rem; /* 480: a stage's least height */
+  /* A stage beside a longer, problem-first block of copy: near square at
+     desktop width, so the picture is never shorter than its words. */
+  --raw-crisp-race-tile: clamp(15rem, 10rem + 14vw, 20rem); /* 240 → 320: one stop in the race (Home) */
+  --raw-crisp-race-gap: clamp(3rem, 2rem + 3vw, 6rem); /* 48 → 96: the path between two stops */
+  --raw-crisp-stage-tall: 45rem; /* 720: a little taller than a six-column stage is wide */
+  /* The centred hero's copy block: 62% of the screen less the header, so the
+     headline has air round it and the product starts above the fold. */
+  --raw-crisp-hero-copy: calc(62svh - var(--raw-crisp-header));
   /* Home v2's hero: the headline is held to 1040 so it sets on three lines
      (the first sentence, then two short ones), the copy under it to 520, and
      the phone starts 80px down and stands beside the headline, whose longest
@@ -165,33 +190,36 @@
   --crisp-band: var(--raw-crisp-band);
   --crisp-surface: var(--raw-crisp-white);
   --crisp-rule: var(--raw-crisp-line);
-  --crisp-action: var(--raw-crisp-blue);
-  --crisp-action-hover: var(--raw-crisp-blue-deep);
+  --crisp-action: var(--raw-crisp-ink);
+  --crisp-action-hover: var(--raw-crisp-ink-soft);
   --crisp-action-ink: var(--raw-crisp-white);
-  --crisp-accent: var(--raw-crisp-blue);
-  --crisp-accent-wash: var(--raw-crisp-blue-wash);
+  --crisp-accent: var(--raw-crisp-sky);
+  --crisp-accent-wash: var(--raw-crisp-sky-wash);
   --crisp-outcome: var(--raw-crisp-violet);
   --crisp-outcome-wash: var(--raw-crisp-violet-wash);
+  --crisp-accent-light: var(--raw-crisp-sky-light);
+  --crisp-outcome-light: var(--raw-crisp-violet-light);
   --crisp-wash: var(--raw-crisp-ink-wash);
   --crisp-wash-strong: var(--raw-crisp-ink-wash-strong);
   --crisp-veil: var(--raw-crisp-ground-veil);
   /* The gradient: blue into violet, the two brand colours meeting, with a
      short sky lead-in from the Playbook sweep. A fill, never type. */
-  --crisp-sweep: linear-gradient(
-    115deg,
-    var(--raw-color-sky),
-    var(--raw-color-blue) 28%,
-    var(--raw-crisp-violet)
-  );
-  /* The same on stops that carry white type: Aplify blue (5.11:1) into the
-     Playbook's deep violet (6.69:1). No sky, which carries white at 2.8:1. */
+  --crisp-sweep: linear-gradient(115deg, var(--raw-color-sky), var(--raw-crisp-violet));
+  /* The same on stops that carry white type, and the dashboard's own
+     button gradient: deep sky (4.9:1) into deep violet (6.69:1). */
   --crisp-sweep-deep: linear-gradient(
     115deg,
-    var(--raw-crisp-blue),
+    var(--raw-crisp-sky),
     var(--raw-color-violet-deep)
   );
+  /* The faint light behind a full-screen overlay (Ask Aplify): the two
+     brand washes, blue from the top left and violet from the top right,
+     falling away to the ground. Barely there on purpose. */
+  --crisp-glow:
+    radial-gradient(50% 55% at 20% 0%, var(--raw-crisp-sky-wash), transparent),
+    radial-gradient(50% 55% at 85% 5%, var(--raw-crisp-violet-wash), transparent);
   /* The chart line's two ends, for SVG stops. */
-  --crisp-line-start: var(--raw-crisp-blue);
+  --crisp-line-start: var(--raw-crisp-sky);
   --crisp-line-end: var(--raw-crisp-violet);
 
   background: var(--crisp-ground);
@@ -202,6 +230,8 @@
 
 @theme inline {
   --color-crisp-ink: var(--crisp-ink);
+  --color-crisp-accent-light: var(--crisp-accent-light);
+  --color-crisp-outcome-light: var(--crisp-outcome-light);
   --color-crisp-muted: var(--crisp-muted);
   --color-crisp-ground: var(--crisp-ground);
   --color-crisp-band: var(--crisp-band);
@@ -223,6 +253,7 @@
   --text-crisp-feature: var(--raw-crisp-text-feature);
   --text-crisp-statement: var(--raw-crisp-text-statement);
   --text-crisp-title: var(--raw-crisp-text-title);
+  --text-crisp-section: var(--raw-crisp-text-section);
   --text-crisp-figure: var(--raw-crisp-text-figure);
   --text-crisp-body: var(--raw-crisp-text-body);
   --text-crisp-card: var(--raw-crisp-text-card);
@@ -246,6 +277,13 @@
   --spacing-crisp-section: var(--raw-crisp-section);
   --spacing-crisp-measure-head: var(--raw-crisp-measure-head);
   --spacing-crisp-measure-lead: var(--raw-crisp-measure-lead);
+  --spacing-crisp-measure-section: var(--raw-crisp-measure-section);
+  --spacing-crisp-measure-copy: var(--raw-crisp-measure-copy);
+  --spacing-crisp-stage: var(--raw-crisp-stage);
+  --spacing-crisp-stage-tall: var(--raw-crisp-stage-tall);
+  --spacing-crisp-race-tile: var(--raw-crisp-race-tile);
+  --spacing-crisp-race-gap: var(--raw-crisp-race-gap);
+  --spacing-crisp-hero-copy: var(--raw-crisp-hero-copy);
   --spacing-crisp-measure-hero: var(--raw-crisp-measure-hero);
   --spacing-crisp-measure-aside: var(--raw-crisp-measure-aside);
   --spacing-crisp-phone-top: var(--raw-crisp-phone-top);
@@ -264,6 +302,7 @@
   --radius-crisp-panel: var(--raw-crisp-radius-panel);
   --radius-crisp-small: var(--raw-crisp-radius-small);
   --radius-crisp-device: var(--raw-crisp-radius-device);
+  --radius-crisp-stage: var(--raw-crisp-radius-stage);
   --radius-crisp-bezel: var(--raw-crisp-radius-bezel);
   --spacing-crisp-bezel: var(--raw-crisp-bezel);
 }

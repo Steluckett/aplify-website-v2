@@ -1,27 +1,31 @@
-import { CrispHowItWorks } from "../how-it-works";
+import { CrispChapters } from "../chapters";
 import { CrispLogoMarquee } from "../logo-marquee";
-import { CrispCompare, CrispProblem } from "../problem";
+import { CrispOverview } from "../overview";
+import { CrispProblem } from "../problem";
 import { CrispAts, CrispClose, CrispProof } from "../proof";
 import { CrispShell } from "../shell";
 import { CrispHeroV2 } from "./hero";
 
 /**
- * Home v2 (`/v2`): the current Home with a live application in the hero.
- * Built beside Home, which stays at `/` exactly as it was (Stephen,
- * 15 Dec 2026: "on a new v2 of the page, I want to keep where we are up
- * to"). Every section below the hero is Home's own component, so a change
- * to Home carries into v2. Not for indexing.
+ * Home (`/`), from 15 Dec 2026: the version with a live application in the
+ * hero. It was built beside the first Home as "v2" and Stephen made it the
+ * home page the same day; the folder keeps the name. The first Home is kept
+ * at `/v1`, not for indexing, and every section below the hero is still its
+ * component, so the two only differ in the hero.
  */
 export const CrispHomeV2View = () => (
-  <CrispShell current="/v2">
+  <CrispShell current="/">
     <CrispHeroV2 />
     {/* The logos, under the fold: the hero is the demo's alone. */}
     <div className="border-t border-crisp-rule pt-12">
       <CrispLogoMarquee />
     </div>
+    {/* The problem, then what Aplify is, then each part of it in the order
+        a job and a candidate meet them. The race that used to follow the
+        problem was about the application alone, and now leads Aplify Apply. */}
     <CrispProblem />
-    <CrispCompare />
-    <CrispHowItWorks />
+    <CrispOverview />
+    <CrispChapters />
     <CrispProof />
     <CrispAts />
     <CrispClose />

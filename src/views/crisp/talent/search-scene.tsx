@@ -29,7 +29,7 @@ export const SearchScene = () => {
         ref={ref}
         role="img"
         aria-label={`A talent pool search for "${scene.query}" returning ${scene.people.map((p) => p.name).join(", ")}`}
-        className="overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface"
+        className="overflow-hidden rounded-t-crisp-card border border-b-0 border-crisp-rule bg-crisp-surface"
       >
         <div className="flex min-h-16 items-center gap-3 border-b border-crisp-rule bg-crisp-band px-5 py-3.5">
           <span aria-hidden className="flex gap-1.5">
@@ -39,14 +39,14 @@ export const SearchScene = () => {
           </span>
           <span className="text-crisp-small font-medium text-crisp-ink">{scene.window}</span>
         </div>
-        <div className="flex flex-col gap-4 p-5 md:p-8">
-          <div className="flex items-center gap-3 rounded-full border border-crisp-accent px-5 py-3">
+        <div className="mx-auto flex max-w-3xl flex-col gap-4 p-5 md:p-10">
+          <div className="flex items-center gap-3 rounded-full border border-crisp-accent px-6 py-4">
             <Search aria-hidden strokeWidth={ICON_STROKE} className="size-4 shrink-0 text-crisp-accent" />
-            <span className="text-crisp-ui font-medium text-crisp-ink">{scene.query}</span>
+            <span className="text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">{scene.query}</span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <TagRow items={scene.filters} />
-            <span className="text-crisp-label text-crisp-muted">{scene.resultsLabel}</span>
+            <span className="text-crisp-small text-crisp-muted">{scene.resultsLabel} · {scene.caption}</span>
           </div>
           <ol className="flex flex-col gap-2">
             {scene.people.map((p, i) => (
@@ -72,7 +72,7 @@ export const SearchScene = () => {
           </ol>
         </div>
       </div>
-      <figcaption className="mt-3 text-crisp-small text-crisp-muted">{scene.caption}</figcaption>
+      
     </figure>
   );
 };

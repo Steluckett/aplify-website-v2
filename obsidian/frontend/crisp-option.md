@@ -197,6 +197,65 @@ record; Talent pool's wording, which no longer names OpenAI. The ATS as the
 thing candidates abandon ("the ATS form", "Keep the ATS. Lose the
 friction.") is unchanged.
 
+Update, 17 Dec 2026: no page may imply an ATS is required. The Home hero
+says "between your jobs and the people looking for them", and "Keep the
+ATS." became "Keep what you run." on Home and Platform. The ATS as the
+thing candidates abandon still stands.
+
+## Home is the overview (17 Dec 2026)
+
+Stephen: Home was "focusing too much in on Aplify Apply. It's the whole
+experience." Home is the one-stop overview of everything Aplify does; the
+other pages hold the detail. Order: hero, logos, the completion problem
+(which covers the whole journey, not only the form), "What Aplify does"
+(one sentence and the five stages in one frame, each linking down), then a
+chapter per stage in journey order, each problem first with a link to its
+page, then proof, ATS and close. Chapters reuse the inner pages' own scenes
+so a visitor recognises the page they land on. Anything that is only about
+the application (the race) lives on Aplify Apply, not Home.
+
+## Scenes: the pattern (17 Dec 2026)
+
+Stephen approved Home's job search scene and said every animation from now
+on follows it. The pattern:
+
+- The product being used, in one self-playing take on a loop (10 to 15
+  seconds), only while on screen. Not a still, and not a phone sat there.
+- A camera. Push in on the part being filled in, far enough (about 1.5x)
+  that it bleeds off the card; pull back for the result.
+- Things are typed, picked and filled in; results arrive first to last
+  (`useArrive`).
+- The card is the device: the scene runs edge to edge in the chapter's
+  card, taller than the copy beside it, and is not drawn as a phone or a
+  browser. Light scene: one grey hairline. Dark scene (navy, with
+  `crisp-accent-light` / `crisp-outcome-light`): no border.
+- Mix dark and light so the scenes do not all look alike. Forms stay on
+  white.
+- Lay a scene out after the real product screen, but copy only the layout:
+  invent every name, figure and client. Never draw UI the product does not
+  have.
+- One self-contained file per scene (`views/crisp/home-*.tsx`), so any can
+  be swapped for an animation crafted elsewhere.
+
+## The race (17 Dec 2026)
+
+Home's "Where it goes wrong" section is one animated comparison, not two
+grids: `CrispRace` (`views/crisp/race.tsx`). It took three cuts the same
+day, and the first two are the lesson:
+
+1. Two hairline tracks on open white: "weak, floaty and plonked".
+2. The same on the deep sweep panel with drawn tiles: "cheap" and "messy",
+   and the gradient is wanted for the callouts further down Home.
+3. Kept: a white frame with one grey hairline, and zoomed in. Each lane is
+   a window that follows its candidate, one stop in focus at a time, large,
+   panning on a spring. The ATS window keeps moving and runs out into
+   nothing; the Aplify window rests on a tick.
+
+So: for a process, travel it, don't map it. Don't draw the whole journey
+small. A step counter ("3 of 5") is allowed because the counts are real;
+never add timings without approved figures. Tokens `--raw-crisp-race-tile`
+and `--raw-crisp-race-gap`.
+
 ## Icons (15 Dec 2026)
 
 Stephen: "we're missing icons, they will add a lot". One set, lucide
@@ -290,7 +349,194 @@ apply from the pool, sending a job to members, saved searches, the personal
 dashboard, company stories, "recommend a friend". It is in the header (after
 Aplify Apply), the footer and `sitemap.xml`.
 
-## Home v2 (`/v2`, 15 Dec 2026)
+## The inner pages (redesigned 15 Dec 2026)
+
+The first build of the six inner pages was rejected by Stephen: "no design
+consideration at all... not just copy and paste the same bad styles across
+every section... you need to really consider every section of every page",
+and then, of the first redesign, "you're still not considering the page
+holistically as a user experience". Every section had been the same shape
+(an 80px heading, a paragraph, then a grid of icon cards or a small window
+beside a bulleted list). They were rebuilt on these rules, taken from how
+Productboard, Tailwind, Microsoft Clarity, Balsamiq and Graphite compose
+feature sections:
+
+1. **One idea a section**, said in a heading at 30 to 48px
+   (`text-crisp-section`) and at most one sentence. The 80px size is for the
+   hero and the close only.
+2. **One large piece of drawn product a section**, on a tinted stage. No
+   walls of icon cards, no bullet lists.
+3. **No two neighbours alike.** Each section has a different composition or
+   ground from the ones beside it, so chapters can't run into each other.
+4. **No loose text.** Every line belongs to the picture it explains (a note
+   under its screen, a label in its card). Nothing is listed apart.
+5. **One gradient a page at most**, used as the chapter break (`Statement`).
+6. **Review the whole page zoomed out**, as one scroll, and on a phone,
+   before it is shown.
+
+**The secondary-page hero** (set on Get found, 15 Dec 2026, signed off and
+rolled out the same day to Job search, Aplify Apply, Platform and Talent
+pool): `StageHero layout="center"`. A headline can run to two rows, the
+second in blue (`accent`), as on Get found: "Better jobs start / with better
+data." The
+label (caps), headline, one sentence and the Book a demo button are stacked
+and centred, in a block 62% of the screen high so the headline has air. The
+product follows on a whole grey stage, starting above the fold and running
+past it. The centred button sits well clear of the one in the header, which
+the old right-aligned one did not. No page uses `layout="left"` now; it stays in
+`stage.tsx` in case one needs it.
+
+**Eyebrows are caps** on the inner pages too (`EYEBROW` in `stage.tsx`):
+they had drifted to sentence case.
+
+**Get found's four channel sections** (15 Dec 2026, Stephen). "Where your
+jobs go" was one section with a switch. It is now an index panel and a full
+section each for Google for Jobs, organic search, AI search and job boards
+(`src/views/crisp/found/channels.tsx`, anchors `#google-for-jobs`,
+`#organic-search`, `#ai-search`, `#job-boards`). Three things are new here:
+
+- **Problem before fix.** Each of the four says why the job is not found
+  today (and why the ATS alone does not fix it) in a short paragraph, then
+  three ruled points for what Aplify does, then one drawing. These sections
+  are allowed to run longer than the one-sentence rule, because the fix
+  means nothing until the problem is understood. The rest of the page keeps
+  the short rule.
+- **Platform marks.** Google, Bing, ChatGPT, Gemini and Perplexity marks sit
+  beside the labels, in small white discs (`src/views/crisp/marks.tsx`,
+  files in `public/assets/marks/`, from svgl.app). They are the platforms'
+  own artwork, so their colours are not tokens. The panels beside them are
+  still Aplify's own drawings: a mark is shown, a screen is never copied.
+  This relaxes V2_HANDOVER 6.4 on Stephen's say.
+- **Still no ranking promise.** The copy says what Google and assistants can
+  read, never where a job will appear.
+
+The job board names in the feed drawing are placeholders. The hero's section
+no longer has bottom padding: the next section brings the gap, so hero and
+next section sit one section-space apart, not two.
+
+**Job search, deepened the same way** (15 Dec 2026). Three sections were
+added, each problem first, using the shared `Brief` block in `stage.tsx`
+(label, heading, a short paragraph on what goes wrong today, three ruled
+points; Get found's channels use it too): the problem (the ATS's keyword
+search against Aplify's, drawn as the same search twice), list, grid or map
+(a working switch), and the job page and closed jobs. Campaign's sentence
+now states its problem. Events moved to copy left on a grey band so no two
+neighbours share a shape. The problem paragraphs are the Bible's "The
+problem it solves", close to verbatim.
+
+**Aplify Apply, deepened the same way** (15 Dec 2026). "Questions first"
+and "Into your dashboard" now use `Brief` (problem, then points), and a new
+"Your form" section shows a form being built: six fields, one conditional.
+The four reasons band now carries its sentence. The problem paragraphs here
+are written for the site from the Bible's facts, not the Bible's words.
+
+**Platform, deepened the same way** (15 Dec 2026). A new dashboard section
+(four headline figures and one person's timeline), and the two side-by-side
+tiles for emails and sources became two full `Brief` sections, candidate
+emails and reporting, each problem first in the Bible's words. Distance in
+the hero table is now the dashboard's own bands (Local, Nearby, Further
+out), not miles. Reporting never claims cost per hire.
+
+**Talent pool, deepened the same way** (15 Dec 2026), which completes the
+five inner pages. A problem section after the hero ("What happens to the
+good people you don't hire?", the Bible's wording, drawn as the same
+applicants without a pool and with one, no figures), the weekly email as a
+`Brief`, and a new "Search for the person, not the keyword" section showing
+a job and the people in the pool who fit. Profile checks was left as it
+was: whether the site mentions scoring is still an open decision.
+
+**Platform marks on Home** (15 Dec 2026). The "Get found" tab of How it
+works carries the same marks as the Get found page: on the tab card (from
+`sm` up) and, with a "Sent to" label and a link to `/get-found`, in its
+panel. Data is `crispHow.tabs[0].sent` in `crisp.ts`.
+
+**Get found, reordered** (15 Dec 2026, Stephen). Where the jobs go comes
+first: the hero's picture is now the four ways in as one panel of quick
+links with the platforms' marks (`StageHero bare` + `ChannelStrip`), not the
+before-and-after drawing. The four channel sections follow straight away.
+The before-and-after drawing opens the second half of the page on a grey
+band ("One clean job, before it goes anywhere"), then the gradient, then the
+import.
+
+**Tall stages** (`Stage tall`, token `--raw-crisp-stage-tall`, 45rem). A
+stage beside a `Brief` is at least 720px high from `lg`, a little taller
+than it is wide, so the copy is never the taller of the two. `Stage` also
+has a `white` tone for a stage that sits on the grey band. On Get found
+first, then rolled out the same day to every stage beside a `Brief` on Job
+search, Aplify Apply, Platform and Talent pool.
+
+**Drawings, not text in a box** (15 Dec 2026, Stephen). Where a drawing
+stands for something a person would recognise, draw that thing. AI search
+on Get found is now a chat (`AskScene` in `found/scenes.tsx`): the question,
+a "reading job pages" beat, the answer, then the job with its facts and
+source, arriving in turn on the scene loop, with the assistants' marks in
+its header. It is Aplify's own chat, not a copy of anyone's screen, and it
+says underneath that nobody can promise the answer. The hero's four-link
+panel is white, ruled into four, with a round arrow that fills on hover.
+
+**Get found: "What you might find" under Google for Jobs** (15 Dec 2026,
+Stephen: show the problem and what it costs the client). A second section
+on the same grey band (`GoogleSeen`, copy `foundSeen`): three listings
+drawn as a results list, numbered, and the same numbers beside it. Someone
+else's fuller listing above yours; yours there through a job board, whose
+apply leads to the long ATS form; a closed job still listed. It makes NO
+ranking claim: it says what the other listing shows, never that missing
+facts are why yours is lower. The job board point rests on the Bible's
+Indeed module plus one observed case, not a measured figure. Organic search
+and job boards swapped sides so the run still alternates.
+
+**Ask Aplify** (15 Dec 2026). A pill beside Book a demo opens a full-screen
+overlay (`src/views/crisp/ask/`, mounted once in the shell) that dissolves
+in on a spring, as Book a demo does, over a faint blue and violet light
+(`--crisp-glow`). Nothing is framed: a large title, one fully rounded
+question box that grows on focus (a spring on its width) with the brand
+gradient as a soft halo behind it, the starter questions as open pills, and
+an answer laid out like a section of the site
+(headline, a sentence or two, one approved proof as a violet figure, ruled
+points, links, Book a demo). It is a search, not a chat. The answer comes
+from `app/api/ask`; see the ADR in [[decisions-log]] for how it is kept to
+what Aplify may say. UI words are in `crisp-ask.ts`.
+
+**Book a demo, restyled** (15 Dec 2026). The CRISP shell now mounts
+`src/views/crisp/book-demo.tsx` (`CrispBookDemo`), a copy of the Aurora
+form in the CRISP look: same seven screens, same spring motion (overlay
+dissolve, steps out then in, cascade, drawn tick), on the ground and faint
+glow Ask Aplify uses, with fully rounded bordered fields, the brand
+gradient as the focus halo and progress line, blue for action and violet
+for the tick. The Aurora original (`views/site/book-demo.tsx`) is untouched
+and still serves `/classic` and the styleguide. Words come from
+`crisp-demo-form.ts`, which overrides only the topic names. Submission is
+still not wired, and "within one working day" is still unconfirmed.
+
+The building blocks are in `src/views/crisp/stage.tsx`: `Intro` (how a
+section speaks), `Stage` (the tinted panel), `StageHero` (headline, then the
+product rising out of a grey stage), `Statement` (the gradient chapter),
+`Steps` (a real sequence on a line) and `Spec` (a spec sheet of label and
+value). `ui.tsx` has `Chrome` and `Segments`. `sections.tsx` keeps only
+`CloseBand`.
+
+| Page | Hero | Then |
+|---|---|---|
+| **Job search** | The search on a map; a travel switch re-orders it | Gradient: one job, three journey times · campaign flow with a note under each screen · a page mock with tabs · an event ticket · a brand switch |
+| **Get found** | One job before and after, lighting field by field | Gradient: what Aplify Intelligence never does · last night's import in three figures · one clean job with a switch for Google, AI search and job boards |
+| **Platform** | The applications list | The Cygnet quote in type alone · gradient: keep your ATS, as a three-node line · an email tile and a sources tile · security as a spec sheet · getting started as steps |
+| **Aplify Apply** | The ATS way fading out beside the phone that finishes | Four reasons as tabs, one large drawing each · the "not suitable" page · gradient: Brandon Trust and the cost example · the dashboard record · with it and without it |
+| **Talent pool** | The pool's search | Joining as four steps · the weekly email · one profile with its score and reasons · records as a spec sheet. No gradient, no proof |
+| **Book a demo** | The ask, beside what happens next as three steps | Five questions set large |
+
+Google for Jobs, AI search and job boards are one section on Get found, not
+three: they are one idea (where the clean job goes) seen three ways.
+
+The header links the five product pages; the footer links them plus Book a
+demo and Security. `sitemap.xml` lists all six. Still to do: the header has
+no menu below 768px, so on a phone the pages are reached from the footer.
+
+## Home v2 (now the home page at `/`, 15 Dec 2026)
+
+Stephen made v2 the home page on 15 Dec 2026. `/` renders
+`CrispHomeV2View`; the first Home is kept at `/v1`, noindexed, for
+comparison; `/v2` no longer exists. What follows was written while it was
+still a side-by-side option.
 
 A second version of Home, kept beside the first (Stephen: "on a new v2 of
 the page, I want to keep where we are up to"). `/` is untouched. v2 is
@@ -371,9 +617,8 @@ people finish, so this one can be finished.
 - Display weight: 400 (SonicJobs) or the Playbook's 550.
 - Whether to keep the gradient moment at all.
 - Which ATSs the site names, and whether with logos (Lee).
-- The nav links point at sections of Home until the remaining three product
-  pages exist (Aplify Apply has its own); the footer lists those as plain
-  text.
+- The nav links now go to the five product pages. Privacy notice, Cookies
+  and Terms are still plain text in the footer.
 - **AI and people.** The Talent pool page says the AI reads profiles there;
   the Bible's line elsewhere is "works on adverts, not on people". One
   agreed wording is needed (Stephen and Lee).

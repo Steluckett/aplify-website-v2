@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { crispNav } from "@/data/content/crisp";
 
+import { AskButton } from "./ask";
 import { DemoButton } from "./demo-button";
 import { Container } from "./primitives";
 
@@ -40,7 +41,8 @@ export const CrispNav = ({ current }: { current?: string }) => (
           ))}
         </ul>
       </nav>
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-2">
+        <AskButton />
         <DemoButton size="sm">{crispNav.cta}</DemoButton>
       </div>
     </Container>

@@ -1,12 +1,14 @@
 "use client";
 
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { MapPin, ScanSearch, Send } from "lucide-react";
+import { ArrowRight, MapPin, ScanSearch, Send } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
 import { crispHow } from "@/data/content/crisp";
 
+import { Marks } from "./marks";
 import {
   CardArrow,
   CardLabel,
@@ -14,6 +16,7 @@ import {
   Eyebrow,
   Grid,
   Heading,
+  ICON_STROKE,
   LabelIcon,
   Lead,
 } from "./primitives";
@@ -130,11 +133,20 @@ export const CrispHowItWorks = () => {
                 onClick={() => pick(i)}
                 className={`group relative flex flex-col p-crisp-card-pad text-left transition-colors duration-[var(--duration-base)] ease-entrance not-last:border-b not-last:border-crisp-rule md:min-h-crisp-card-min md:not-last:border-r md:not-last:border-b-0 ${on ? "bg-crisp-wash" : "hover:bg-crisp-wash"}`}
               >
-                <span className="flex items-center gap-2">
-                  <LabelIcon icon={TAB_ICONS[i]} active={on} />
-                  <CardLabel active={on}>
-                    {String(i + 1).padStart(2, "0")} · {t.label}
-                  </CardLabel>
+                {/* Every card's label row is as tall as the marks, so the three
+                    titles start on one line whether a card has marks or not. */}
+                <span className="flex w-full items-center justify-between gap-4 sm:min-h-10">
+                  <span className="flex items-center gap-2">
+                    <LabelIcon icon={TAB_ICONS[i]} active={on} />
+                    <CardLabel active={on}>
+                      {String(i + 1).padStart(2, "0")} · {t.label}
+                    </CardLabel>
+                  </span>
+                  {"sent" in t ? (
+                    <span className="hidden sm:block">
+                      <Marks names={t.sent.marks} />
+                    </span>
+                  ) : null}
                 </span>
                 <span className="mt-crisp-card-title-gap block max-w-crisp-measure-card text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">
                   {t.title}
@@ -162,6 +174,22 @@ export const CrispHowItWorks = () => {
                 <p className="text-crisp-body leading-crisp-body text-crisp-muted">
                   {tab.body}
                 </p>
+                {"sent" in tab ? (
+                  <div className="mt-8 border-t border-crisp-rule pt-6">
+                    <p className="text-crisp-small font-medium text-crisp-muted">{tab.sent.label}</p>
+                    <p className="mt-3 flex flex-wrap items-center gap-3 text-crisp-ui text-crisp-ink">
+                      <Marks names={tab.sent.marks} />
+                      {tab.sent.and}
+                    </p>
+                    <Link
+                      href={tab.sent.link.href}
+                      className="mt-5 inline-flex items-center gap-2 text-crisp-ui font-medium text-crisp-accent transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+                    >
+                      {tab.sent.link.label}
+                      <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+                    </Link>
+                  </div>
+                ) : null}
               </Reveal>
             </div>
             <div className="col-span-12 lg:col-span-7">
@@ -178,7 +206,6 @@ export const CrispHowItWorks = () => {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-crisp-small text-crisp-muted">Illustrative example.</p>
               </Reveal>
             </div>
           </Grid>

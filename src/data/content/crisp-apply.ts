@@ -18,6 +18,11 @@
  *   Intelligence". See the three rules at the top of `crisp.ts`.
  * - Never "one-click apply": that is a planned talent pool feature.
  * - No ATS screen is drawn (§6.4). The record is Aplify's own dashboard.
+ * - `applyChanges`, `applyForm` and `applyAts` are the deeper sections
+ *   (15 Dec 2026, after Get found and Job search): a short paragraph on
+ *   what goes wrong today, then ruled points, then one drawing. The
+ *   "problem" paragraphs are written for the site from the Bible's facts;
+ *   they are not the Bible's own words.
  * - Sample people are invented, on reserved example.* domains and Ofcom's
  *   drama phone range (§6.5).
  */
@@ -27,7 +32,7 @@ import { unwidow } from "@/utils/text/no-widow";
 export const applyMeta = {
   title: "Aplify Apply - Reduce application drop-off",
   description:
-    "Aplify Apply replaces the long ATS form with a short application on your own careers site, built for phones. Brandon Trust's application drop-off rate fell from 85% to 30%.",
+    "Aplify Apply replaces the long ATS form with a short application on your own careers site or landing pages, built for phones. Brandon Trust's application drop-off rate fell from 85% to 30%.",
   path: "/aplify-apply",
 } as const;
 
@@ -38,8 +43,23 @@ export const applyHero = unwidow({
   standfirst:
     "Aplify Apply sits behind every Apply button and replaces the long ATS form with a short application in your own branding, on the same page, built for phones.",
   primary: "Book a demo",
-  secondary: "See what changes",
-  secondaryHref: "#changes",
+  /* The hero sets the two ways to apply side by side: length is the picture. */
+  compare: {
+    ats: {
+      label: "The ATS way",
+      steps: [
+        "Create an account",
+        "Choose a password",
+        "Check your email to confirm",
+        "Sent to a different web address",
+        "Sign in again",
+        "Twenty fields, most already on your CV",
+        "Upload the CV you just retyped",
+      ],
+      foot: "On a phone, on a break. Most people leave.",
+    },
+    aplify: { label: "With Aplify Apply", foot: "Same page, same brand. Done." },
+  },
   device: {
     context: "Night warehouse operative · Leeds",
     steps: ["Questions", "Details", "CV", "Done"],
@@ -70,7 +90,8 @@ export const applyReasons = unwidow({
   eyebrow: "Why people give up",
   heading:
     "Nobody has ever thanked you for making them create another password.",
-  lead: "The application is where recruitment marketing either pays for itself or doesn't. Four things send people away.",
+  copy: "The application is where recruitment marketing either pays for itself or doesn't. Four things send people away.",
+  tabsLabel: "What sends people away",
   cards: [
     {
       kind: "account",
@@ -110,29 +131,24 @@ export const applyReasons = unwidow({
 } as const);
 
 export const applyChanges = unwidow({
-  eyebrow: "What changes",
+  id: "apply-questions",
+  eyebrow: "Questions first",
   heading:
     "Questions first, so nobody fills in a form for a job they can't do.",
-  items: [
+  problem:
+    "On most forms the question that rules someone out comes last, if it is asked at all. They give twenty minutes to a job they could never have had, and your team reads an application it has to turn down.",
+  points: [
     {
-      lead: "Questions first.",
-      text: "A few yes or no questions (right to work, licence, hours) come before the form.",
+      lead: "A few questions, before anything else.",
+      text: "Yes or no: right to work, a licence, the hours. They come before the form, not after it.",
     },
     {
-      lead: "As long as it needs to be.",
-      text: "You build your own form. We recommend short, with longer details collected later.",
+      lead: "A kind no, early.",
+      text: "Someone who isn't right finds out on a page that says so kindly, before they have filled anything in.",
     },
     {
-      lead: "A CV from the phone.",
-      text: "People add a CV or other files where they are, checked for type and size.",
-    },
-    {
-      lead: "Consent and privacy.",
-      text: "Consent boxes and a link to your privacy notice sit on the form.",
-    },
-    {
-      lead: "Your branding throughout.",
-      text: "From the job search to the thank-you page, it looks like you.",
+      lead: "Your questions, for each job.",
+      text: "Whatever the role really needs, asked once and in plain words.",
     },
   ],
   scene: {
@@ -143,7 +159,46 @@ export const applyChanges = unwidow({
     title: "This one isn't the right fit",
     body: "This job needs a full driving licence. Thank you for telling us before you filled anything in.",
     foot: "They find out here, kindly and early.",
-    caption: "Illustrative example.",
+  },
+} as const);
+
+export const applyForm = unwidow({
+  id: "apply-form",
+  eyebrow: "Your form",
+  heading: "The form is yours. We'd keep it short.",
+  problem:
+    "An ATS form asks everything it might ever need, of everyone, on day one. Most of it is already on the CV, and the rest can wait until you know you want to talk to them.",
+  points: [
+    {
+      lead: "Build your own.",
+      text: "Questions that only appear when they apply, follow-ups, your own fields and file uploads.",
+    },
+    {
+      lead: "A CV from the phone.",
+      text: "People add a CV or other files from wherever they are, checked for type and size.",
+    },
+    {
+      lead: "Consent in the right place.",
+      text: "Consent boxes and a link to your privacy notice sit on the form itself.",
+    },
+    {
+      lead: "Your branding throughout.",
+      text: "From the job search to the thank-you page, it looks like you.",
+    },
+  ],
+  builder: {
+    title: "Application form",
+    job: "Delivery driver",
+    fields: [
+      { name: "Full name", kind: "Text" },
+      { name: "Mobile number", kind: "Phone" },
+      { name: "Do you hold a full driving licence?", kind: "Yes or no" },
+      { name: "Which categories?", kind: "Follow-up", when: "Only if they answer yes" },
+      { name: "Your CV", kind: "File" },
+      { name: "Consent and privacy notice", kind: "Tick box" },
+    ],
+    foot: "Six fields. One only shows if it is needed.",
+    label: "An application form being built: six fields, one of which only appears after a yes",
   },
 } as const);
 
@@ -171,10 +226,16 @@ export const applyProof = unwidow({
 } as const);
 
 export const applyAts = unwidow({
+  id: "apply-lands",
   eyebrow: "Into your dashboard",
   heading: "Every application lands in your dashboard.",
-  lead: "The person, their CV and their answers arrive in your Aplify dashboard, in one list your recruiters can work from.",
-  items: [
+  problem:
+    "An application that arrives as an email, or waits in a queue nobody opens, is a person left waiting. And if you can't see which advert brought them, you can't tell which of your spend is working.",
+  points: [
+    {
+      lead: "The whole application, in one list.",
+      text: "The person, their CV and their answers, where your recruiters can work from them.",
+    },
     {
       lead: "Every applicant carries its channel.",
       text: "The source that brought them is captured with the application.",
@@ -184,8 +245,12 @@ export const applyAts = unwidow({
       text: "Candidates get an email in your branding when their status changes.",
     },
     {
-      lead: "Your ATS, on request.",
-      text: "If you want applications in your ATS as well, we connect the two.",
+      lead: "A way to stay in touch.",
+      text: "Every application carries an invitation to join your talent pool.",
+    },
+    {
+      lead: "Into your ATS too.",
+      text: "Aplify is already integrated with major ATSs. If yours isn't one of them yet, it is on its way or we build it for you.",
     },
   ],
   record: {
@@ -200,14 +265,13 @@ export const applyAts = unwidow({
     ],
     sourceLabel: "Source",
     source: "Facebook · Nights campaign",
-    caption: "Illustrative example.",
   },
 } as const);
 
 export const applyChoice = unwidow({
   eyebrow: "Your choice",
   heading: "With it, your jobs get pages Google can read.",
-  lead: "Aplify Apply is optional. The job search works on your site either way.",
+  copy: "Aplify Apply is optional. The job search works on your site either way.",
   columns: [
     {
       label: "With Aplify Apply",

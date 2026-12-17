@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # Changelog
@@ -8,8 +8,111 @@ updated: 2026-12-15
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-17 (Palette off the cobalt; the leak)
+
+- The cobalt action blue (#3268d8) is gone: it was a shade off SonicJobs'
+  (#2556d8) and is not in the product. From the Aplify dashboard instead:
+  navy acts (buttons), deep sky #0879b8 points (links, highlights, active
+  states), violet is the outcome. Bands are the dashboard's #f0f2f7. Tokens
+  `--raw-crisp-sky*`, `--raw-crisp-ink-soft`; `--raw-crisp-blue*` removed.
+  A trial: not signed off.
+- The problem section is back on its line chart for now. Saved as an
+  option behind `DRAWING` in `views/crisp/problem.tsx`: the
+  line chart (SonicJobs' device) replaced by the
+  leak (`views/crisp/leak.tsx`): a winding river of 240 dots that comes in
+  off the left edge of the screen, thins at three gates as people peel
+  away, and leaves a few violet winners to run off the right. Full bleed,
+  on the grey band, with the gate names beneath. No Brandon Trust figure
+  here: the proof section carries it.
+
+## 2026-12-17 (Home: five animated scenes, edge to edge)
+
+- "What Aplify does" is a bento of five cards, two wide over three
+  (`views/crisp/overview.tsx`). Across the top of each is a simplified
+  scene of its stage, full width (`overview-minis.tsx`): greyed and still
+  at rest, playing from the start at full strength on hover or focus, and
+  always live where there is no hover.
+- Every Home chapter has its own animated scene, one self-playing take
+  with a moving camera: `home-found.tsx` (dark), `home-search.tsx`,
+  `home-apply.tsx`, `home-platform.tsx`, `home-pool.tsx` (dark). Shared
+  arrival stagger in `use-arrive.ts`. Sample content in `crisp.ts`
+  (`crisp*Scene`). See `crisp-option.md`.
+- The card is the scene: edge to edge, no stage round it. Light scenes
+  have a grey hairline, dark ones none. New tokens `--raw-crisp-blue-light`
+  and `--raw-crisp-violet-light` for the navy.
+- Platform and Talent pool scenes are laid out after the product's own
+  screens; every name and number in them is invented.
+- Talent pool copy covers the candidate's side: Home's chapter, and a new
+  "The candidate's side" section on the Talent pool page
+  (`talent/candidate-home.tsx`).
+
+## 2026-12-17 (Home restructured as the one-stop overview)
+
+- Home is now: hero, logos, the completion problem (widened beyond the
+  form), "What Aplify does" (`views/crisp/overview.tsx`), five chapters in
+  journey order (`views/crisp/chapters.tsx`: Get found, Job search, Aplify
+  Apply, Platform, Talent pool), proof, ATS, close. Copy in `crispWhat` and
+  `crispChapters`.
+- The three "How it works" tabs are off Home (still on `/v1`).
+- The race moved to the Aplify Apply hero, with "Nobody remembers which ATS
+  you use" beneath it. `ApplyCompare` is no longer used.
+- `EmailCard` (platform) and `MatchScene` (talent) exported for reuse;
+  `CleanUp` takes `stacked`.
+
+## 2026-12-17 (Home: the race, no-ATS wording, small fixes)
+
+- "Candidates don't compare ATSs" rebuilt as the race
+  (`views/crisp/race.tsx`): each journey is a window that follows its
+  candidate, one stop in focus at a time, in a white frame with a grey
+  hairline. The two product windows and the boxed flow panel are gone; the
+  statement stays. New tokens `--raw-crisp-race-tile`, `--raw-crisp-race-gap`.
+  No timings are shown: none are approved. See `crisp-option.md`.
+- Home and Platform no longer imply an ATS is needed: hero intro, "Keep
+  what you run. Lose the friction.", jobs "from your ATS, or created in
+  Aplify".
+- Logo carousel restarts its lap after leaving the screen (it used to
+  stall), and no longer pauses on hover.
+- Demo disclaimer lines removed from the Home phone demo.
+- Ask Aplify's thinking dots animate as a wave (`views/crisp/ask/dots.tsx`).
+
+## 2026-12-15 (Get found: centred hero, four channel sections)
+
+- Secondary-page hero style set on Get found: caps label, centred headline,
+  copy and button, the product stage running past the fold.
+- "Where your jobs go" split into an index and four full sections (Google
+  for Jobs, organic search, AI search, job boards), each problem first.
+- Platform marks added (`public/assets/marks/`, `src/views/crisp/marks.tsx`).
+- Gap under the centred hero halved.
+- Book a demo restyled for the CRISP site (`views/crisp/book-demo.tsx`);
+  Ask Aplify made full screen and moved to OpenAI.
+- "Ask Aplify" added: header button, panel, `app/api/ask`, public knowledge
+  file. New dependency `openai`; new env `OPENAI_API_KEY`, `OPENAI_MODEL`.
+- "Illustrative" labels removed site-wide.
+- Talent pool deepened: problem, weekly email and matching sections.
+- Platform deepened: dashboard, candidate emails and reporting sections,
+  problem first.
+- Aplify Apply deepened: problem-first questions and dashboard sections,
+  and a new "Your form" section.
+- Job search deepened: the problem, list/grid/map and closed-job sections
+  added, problem first (`Brief` in `stage.tsx`).
+- Centred hero rolled out to Job search, Aplify Apply, Platform and Talent
+  pool; Get found headline on two rows, the second in blue.
+- Home v2 (live demo in the hero) is now `/`; the first Home moved to `/v1`
+  (noindex); `/v2` removed.
+
 ## 2026-12-15
 
+- **CRISP, the inner pages redesigned.** The templated first build of Job
+  search, Get found, Platform, Book a demo, Aplify Apply and Talent pool was
+  rejected and rebuilt section by section: one idea and one large drawn
+  scene a section, no two neighbours alike, no loose text, one gradient a
+  page. New blocks in `views/crisp/stage.tsx`; `sections.tsx` reduced to
+  `CloseBand`. See [[crisp-option]].
+- **CRISP, the sitemap is complete.** Job search, Get found, Platform and
+  Book a demo are built from shared section patterns
+  (`views/crisp/sections.tsx`). The header links the five product pages,
+  the footer links them all, and `sitemap.xml` lists six. See
+  [[crisp-option]].
 - **CRISP, three copy rules.** "Aplify Intelligence" in place of "AI";
   applications land in the dashboard, with an ATS connection on request;
   no ATS named (Eploy removed). Supersedes V2_HANDOVER §5/§6.3 on naming

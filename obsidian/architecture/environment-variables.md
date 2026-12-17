@@ -51,3 +51,10 @@ When the next variable is introduced:
 ## Related
 
 [[tech-stack]] · [[seo-metadata]] · [[backend/README]]
+
+## `OPENAI_API_KEY` and `OPENAI_MODEL` (server-only, optional)
+
+The OpenAI key and model name for "Ask Aplify" (`src/app/api/ask/route.ts`), read
+through `getServerEnv()`. Never `NEXT_PUBLIC_`. Use a key made for the website alone. With either missing the route answers
+from one fixed sample in development, so the panel can be seen, and returns
+503 in production.

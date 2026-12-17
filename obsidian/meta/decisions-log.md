@@ -10,6 +10,34 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0037 — "Ask Aplify" answers from a curated public file, by id
+
+**Date:** 2026-12-15 · **Status:** first version built, knowledge file not yet signed off
+
+**Context.** Stephen wants an ask-us-anything search in the header that
+answers a buyer from everything in the Aplify Bible. The Bible itself holds
+internal names, suppliers, named ATSs, client figures marked Internal and
+open questions, so it cannot be the model's source.
+
+**Decision.**
+- The model reads `src/data/knowledge/aplify-public.ts`, a public cut of the
+  Bible, and nothing else. That file is what the site is allowed to say.
+- The call is server-side in `app/api/ask/route.ts` (hard rule 9), to
+  OpenAI, because Aplify already uses it and the site then adds no new
+  supplier (Stephen, 15 Dec 2026; first built on Claude the same day). The
+  model is named by `OPENAI_MODEL`. It is one question and one answer, not a chat.
+- The answer is a validated shape (structured output): headline, detail,
+  points, one proof and links. Proof and links are chosen BY ID from fixed
+  lists in code, so the model cannot show a figure or an address of its own.
+- Questions are not stored or logged. A small in-memory per-address limit
+  brakes abuse; it is not a quota across servers.
+
+**Consequences.** Cost per hire cannot be answered with a figure: the Bible
+forbids it and Aplify holds no spend data, so the assistant says so and
+offers the Brandon Trust drop-off and the worked cost example. More cleared
+proof makes it better. A new page or proof must be added to the lists in
+the knowledge file before the assistant can use it. A refusal is answered as "one for a conversation".
+
 ## ADR-0036 — A third homepage direction, measured off sonicjobs.com
 
 - **Date:** 2026-12-15

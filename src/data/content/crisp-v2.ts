@@ -1,5 +1,5 @@
 /**
- * Copy for Home v2 (`/v2`): the same page as Home with a live demo in the
+ * Copy for Home (`/`, built as "v2"): the same page as Home with a live demo in the
  * hero. Built 15 Dec 2026 beside the current Home, which stays at `/`
  * untouched, so the two can be compared.
  *
@@ -100,7 +100,6 @@ export const v2Demo = unwidow({
     ],
     min: "min",
     pick: "See the job:",
-    note: "A demo: nothing you enter is sent or stored.",
   },
   job: {
     by: { car: "by car", bus: "by bus", walk: "on foot" },
@@ -138,7 +137,6 @@ export const v2Demo = unwidow({
     seconds: "seconds",
     second: "second",
     points: "No account. No password. No redirect.",
-    note: "Nothing was sent or stored.",
     again: "Start again",
   },
   unsuitable: {

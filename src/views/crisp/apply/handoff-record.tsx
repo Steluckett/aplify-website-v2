@@ -62,7 +62,6 @@ export const HandoffRecord = () => {
           <span className="text-crisp-muted">{record.sourceLabel}</span> · {record.source}
         </p>
       </div>
-      <figcaption className="mt-3 text-crisp-small text-crisp-muted">{record.caption}</figcaption>
     </figure>
   );
 };

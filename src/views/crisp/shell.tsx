@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
-import { BookDemoOverlay } from "@/views/site/book-demo";
 
+import { AskPanel } from "./ask";
+import { CrispBookDemo } from "./book-demo";
 import { CrispFooter } from "./footer";
+import { HashScroll } from "./hash-scroll";
 import { CrispNav } from "./nav";
 
 /**
@@ -19,7 +21,9 @@ export const CrispShell = ({
 }) => (
   <div className="crisp">
     <CrispNav current={current} />
-    <BookDemoOverlay />
+    <CrispBookDemo />
+    <AskPanel />
+    <HashScroll />
     <main className="w-full overflow-x-clip">{children}</main>
     <CrispFooter />
   </div>
