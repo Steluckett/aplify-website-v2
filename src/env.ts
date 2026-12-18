@@ -38,6 +38,13 @@ const serverSchema = z.object({
    *  fixed sample in development and is off in production. */
   OPENAI_API_KEY: optionalText(),
   OPENAI_MODEL: optionalText(),
+  /** "Book a demo" (`app/api/demo`): a SendGrid key limited to Mail Send,
+   *  where requests go, and the address they come from (on the domain
+   *  SendGrid is authenticated for). Without all three the form logs in
+   *  development and is off in production. */
+  SENDGRID_API_KEY: optionalText(),
+  DEMO_TO_EMAIL: optionalText(),
+  DEMO_FROM_EMAIL: optionalText(),
 });
 
 /** Public env — safe to read anywhere (server or client). */
@@ -56,6 +63,9 @@ export function getServerEnv() {
     CONTACT_ENDPOINT: process.env.CONTACT_ENDPOINT,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     OPENAI_MODEL: process.env.OPENAI_MODEL,
+    SENDGRID_API_KEY: process.env.SENDGRID_API_KEY,
+    DEMO_TO_EMAIL: process.env.DEMO_TO_EMAIL,
+    DEMO_FROM_EMAIL: process.env.DEMO_FROM_EMAIL,
   });
   return cachedServerEnv;
 }

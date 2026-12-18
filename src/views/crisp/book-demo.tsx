@@ -8,6 +8,7 @@ import { Spring } from "@/components/animation/springs/spring";
 import { crispDemoForm } from "@/data/content/crisp-demo-form";
 import { useScroll } from "@/hooks/smooth-scroll/use-scroll";
 import { useContactModal } from "@/hooks/use-contact-modal";
+import { ApiClientError, apiFetch } from "@/lib/api-client";
 
 import { Container, ICON_STROKE } from "./primitives";
 import { EYEBROW } from "./stage";
@@ -25,8 +26,9 @@ import { EYEBROW } from "./stage";
  * fields with the brand gradient as their halo, blue for action and violet
  * for the outcome (the tick).
  *
- * SUBMISSION IS STILL NOT WIRED, as in the original: the answers are
- * assembled and go nowhere. Wire the API route before launch.
+ * Submitting posts the answers to `/api/demo`, which emails them through
+ * SendGrid (wired 18 Dec 2026). The confirmation shows only once the server
+ * says it was sent; a failure stays on the last step with the reason.
  */
 
 const TOTAL_STEPS = 5;
@@ -216,6 +218,9 @@ export const CrispBookDemo = () => {
   const [topics, setTopics] = useState<string[]>([]);
   const [ats, setAts] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  /** The field people never see; a script that fills everything fills it. */
+  const [website, setWebsite] = useState("");
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const errorId = useId();
@@ -228,20 +233,32 @@ export const CrispBookDemo = () => {
     setStep(next);
   }, []);
 
-  /* Not wired yet — see the file comment. The answers object is assembled so
-     the eventual API call is a one-line change. */
-  const submit = () => {
-    const enquiry: Enquiry = {
-      name,
-      email,
-      organisation,
-      hiresBand,
-      teamBand,
-      topics,
-      ats,
-    };
-    void enquiry;
-    go("done");
+  const submit = async () => {
+    if (sending) return;
+    const enquiry: Enquiry = { name, email, organisation, hiresBand, teamBand, topics, ats };
+    setError(null);
+    setSending(true);
+    try {
+      await apiFetch<{ sent: boolean }>("/api/demo", {
+        method: "POST",
+        body: JSON.stringify({
+          ...enquiry,
+          name: name.trim(),
+          email: email.trim(),
+          organisation: organisation.trim(),
+          website,
+        }),
+      });
+      go("done");
+    } catch (cause) {
+      /* A bad answer (400) is ours to explain; the server's own message is
+         already written for the visitor. */
+      setError(
+        cause instanceof ApiClientError && cause.code !== "invalid_input" ? cause.message : content.failed,
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const stopScroll = useScroll((s) => s.stop);
@@ -283,7 +300,7 @@ export const CrispBookDemo = () => {
       if (!root) return;
       const focusables = [
         ...root.querySelectorAll<HTMLElement>(
-          'button, input, [tabindex]:not([tabindex="-1"])',
+          'button, input:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
         ),
       ].filter((el) => !el.hasAttribute("disabled"));
       if (focusables.length === 0) return;
@@ -349,7 +366,7 @@ export const CrispBookDemo = () => {
     }
     if (step === "volume") return go("team");
     if (step === "team") return go("agenda");
-    if (step === "agenda") return submit();
+    if (step === "agenda") return void submit();
   };
 
   /* From the first question, Back returns to the intro rather than dying. */
@@ -556,6 +573,21 @@ export const CrispBookDemo = () => {
           )}
         </FlowIn>
 
+        {s === "agenda" ? (
+          <div aria-hidden className="sr-only">
+            <label htmlFor="bd-website">Website</label>
+            <input
+              id="bd-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+            />
+          </div>
+        ) : null}
+
         {error ? (
           <p
             id={errorId}
@@ -571,8 +603,8 @@ export const CrispBookDemo = () => {
             <button type="button" onClick={back} className={SECONDARY}>
               {content.nav.back}
             </button>
-            <button type="submit" className={PRIMARY}>
-              {s === "agenda" ? content.agenda.submit : content.nav.next}
+            <button type="submit" disabled={sending} aria-busy={sending} className={`${PRIMARY} disabled:opacity-60`}>
+              {s !== "agenda" ? content.nav.next : sending ? content.sending : content.agenda.submit}
             </button>
           </div>
         </FlowIn>

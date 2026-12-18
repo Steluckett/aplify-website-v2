@@ -1,0 +1,117 @@
+import { z } from "zod";
+
+import { crispDemoForm } from "@/data/content/crisp-demo-form";
+import { getServerEnv } from "@/env";
+import { ApiError, handle } from "@/lib/api";
+
+/**
+ * "Book a demo": the form's answers in, one email out.
+ *
+ * The browser posts the answers here; this route checks them and sends a
+ * plain email through SendGrid to `DEMO_TO_EMAIL`, from `DEMO_FROM_EMAIL`
+ * (an address on the domain SendGrid is authenticated for), with the
+ * enquirer as Reply-To so answering the email answers them.
+ *
+ * Nothing is stored: the email is the record. The key is server-only.
+ * Without the three settings the route logs the enquiry in development and
+ * is off in production, so a missing key can never look like a sent form.
+ */
+
+const bands = (list: readonly string[]) => z.number().int().min(0).max(list.length - 1);
+
+const demoSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  email: z.email().max(200),
+  organisation: z.string().trim().min(1).max(150),
+  hiresBand: bands(crispDemoForm.volume.bands),
+  teamBand: bands(crispDemoForm.team.bands),
+  // Only the topics the form offers, so nothing else can be put in the email.
+  topics: z.array(z.enum(crispDemoForm.agenda.topics)).max(crispDemoForm.agenda.topics.length),
+  ats: z.string().trim().max(150),
+  /** A field people never see. A script that fills every field fills it. */
+  website: z.string().max(200).optional(),
+});
+
+/** A brake on one address posting the form over and over, not a quota. */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_IN_WINDOW = 10;
+const seen = new Map<string, number[]>();
+
+const allow = (who: string) => {
+  const now = Date.now();
+  const recent = (seen.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_IN_WINDOW) {
+    seen.set(who, recent);
+    return false;
+  }
+  seen.set(who, [...recent, now]);
+  return true;
+};
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** A header value on one line: a name with a line break in it must not be
+ *  able to add headers of its own. */
+const oneLine = (text: string) => text.replace(/[\r\n]+/g, " ").trim();
+
+const FAILED = "We couldn't send that just now. Try again in a moment, or email us and we'll book it by hand.";
+
+export const POST = handle(async (req) => {
+  const input = demoSchema.parse(await req.json());
+
+  // The hidden field was filled: say thanks and send nothing.
+  if (input.website) return { sent: true };
+
+  const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!allow(who)) throw new ApiError(429, "too_many", FAILED);
+
+  const rows: [string, string][] = [
+    ["Name", input.name],
+    ["Email", input.email],
+    ["Organisation", input.organisation],
+    ["Hires", crispDemoForm.volume.bands[input.hiresBand]],
+    ["Recruitment team", crispDemoForm.team.bands[input.teamBand]],
+    ["Wants to see", input.topics.length ? input.topics.join(", ") : "Everything (none picked)"],
+    ["ATS", input.ats || "Not given"],
+  ];
+
+  const { SENDGRID_API_KEY, DEMO_TO_EMAIL, DEMO_FROM_EMAIL } = getServerEnv();
+  if (!SENDGRID_API_KEY || !DEMO_TO_EMAIL || !DEMO_FROM_EMAIL) {
+    if (process.env.NODE_ENV === "production") {
+      throw new ApiError(503, "not_configured", FAILED);
+    }
+    console.log("[api/demo] not sent (no SendGrid settings):", Object.fromEntries(rows));
+    return { sent: false };
+  }
+
+  const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const html = `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
+    .map(([label, value]) => `<tr><td style="color:#5e6a7a">${label}</td><td>${escapeHtml(value)}</td></tr>`)
+    .join("")}</table>`;
+
+  const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
+    method: "POST",
+    headers: { authorization: `Bearer ${SENDGRID_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      personalizations: [{ to: [{ email: DEMO_TO_EMAIL }] }],
+      from: { email: DEMO_FROM_EMAIL, name: "Aplify website" },
+      reply_to: { email: input.email, name: oneLine(input.name) },
+      subject: oneLine(`Demo request: ${input.organisation} (${input.name})`),
+      content: [
+        { type: "text/plain", value: `${text}\n\nReply to this email to answer them directly.` },
+        { type: "text/html", value: `${html}<p style="font-family:sans-serif;font-size:13px;color:#5e6a7a">Reply to this email to answer them directly.</p>` },
+      ],
+      // An internal note: no rewritten links or tracking pixel.
+      tracking_settings: { click_tracking: { enable: false }, open_tracking: { enable: false } },
+    }),
+  });
+
+  if (!res.ok) {
+    // SendGrid's reason, for the server log only. Never the key.
+    console.error("[api/demo] SendGrid refused:", res.status, (await res.text()).slice(0, 300));
+    throw new ApiError(502, "upstream_error", FAILED);
+  }
+
+  return { sent: true };
+});

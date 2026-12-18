@@ -8,6 +8,17 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Book a demo sends through SendGrid)
+
+- New `app/api/demo/route.ts`: checks the form's answers (zod; only the
+  topics the form offers), then emails them through SendGrid's API to
+  `DEMO_TO_EMAIL` from `DEMO_FROM_EMAIL`, Reply-To the enquirer. Nothing is
+  stored. A hidden field and a per-address brake keep scripts out.
+- `env.ts`: `SENDGRID_API_KEY`, `DEMO_TO_EMAIL`, `DEMO_FROM_EMAIL` (all
+  server-only). Missing: logs in development, 503 in production.
+- `views/crisp/book-demo.tsx` posts to it; "Sending" on the button, the
+  confirmation only after the server says sent, the reason shown if not.
+
 ## 2026-12-18 (Ask Aplify: live, and faster)
 
 - `OPENAI_API_KEY` is set on Vercel production (its own key in the
