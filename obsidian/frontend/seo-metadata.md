@@ -80,7 +80,7 @@ PageSpeed, HeadlessChrome, GTmetrix, Pingdom, Bingbot, Yandexbot.
 
 Nothing meta-related is a static file any more — the icon, the Apple icon, the
 share cards and the web manifest are all **generated** by the `app/` file
-conventions (`icon.svg`, `apple-icon.tsx`, `opengraph-image.tsx`,
+conventions (`icon.png`, `apple-icon.png`, `opengraph-image.tsx`,
 `twitter-image.tsx`, `manifest.ts`), which is why there is no `manifest.json`,
 `browserconfig.xml` or `open-graph.png` in `public/`. The cards come out at
 1200×630 and are built from `src/lib/brand.ts` — the mark, the two site faces

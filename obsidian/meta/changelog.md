@@ -8,6 +8,13 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Favicon: the white mark on black)
+
+- `app/favicon.ico` (16/32/48), `app/icon.png` (512) and
+  `app/apple-icon.png` (180) are now the mark Stephen supplied, white on
+  black. Source: `public/assets/brand/aplify-mark-white.png`. The old
+  `icon.svg` ("i" stem and cyan dot) and generated `apple-icon.tsx` are gone.
+
 ## 2026-12-18 (Whole site set to noindex)
 
 - New `src/lib/indexing.ts` (`isIndexingAllowed()`): indexing is off

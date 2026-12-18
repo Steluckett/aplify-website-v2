@@ -21,7 +21,7 @@ export function getSiteStructuredData() {
         "@id": `${siteConfig.url}/#organization`,
         name: siteConfig.name,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/icon.svg`,
+        logo: `${siteConfig.url}/icon.png`,
       },
       {
         "@type": "WebSite",

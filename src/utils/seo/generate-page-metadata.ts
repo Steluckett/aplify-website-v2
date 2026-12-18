@@ -68,7 +68,7 @@ export function generateMetadata({
       ...(twitterHandle ? { site: twitterHandle, creator: twitterHandle } : {}),
       ...(ogImage ? { images: [ogImage] } : {}),
     },
-    // No `icons` block: `app/icon.svg` and `app/apple-icon.tsx` are the source,
+    // No `icons` block: `app/icon.png` and `app/apple-icon.png` are the source,
     // and an explicit entry here would override them rather than supplement.
     manifest: "/manifest.webmanifest",
     // Off until the site is switched on for search: see `lib/indexing.ts`.
