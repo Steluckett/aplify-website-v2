@@ -19,15 +19,31 @@ const NAMES: Record<MarkName, string> = {
   perplexity: "Perplexity",
 };
 
-export const Marks = ({ names }: { names: readonly MarkName[] }) =>
+/** Marks whose own artwork is black, so it is shown white where the circle is black. */
+const INVERT_ON_DARK: readonly MarkName[] = ["openai"];
+
+export const Marks = ({
+  names,
+  dark = false,
+}: {
+  names: readonly MarkName[];
+  /** On a black card: black circles with a light key line, not white ones (Stephen, 18 Dec 2026). */
+  dark?: boolean;
+}) =>
   names.length ? (
     <span className="flex shrink-0 -space-x-2">
       {names.map((n) => (
         <span
           key={n}
-          className="flex size-10 items-center justify-center rounded-full border border-crisp-rule bg-crisp-surface"
+          className={`flex size-10 items-center justify-center rounded-full border ${dark ? "border-crisp-ground/25 bg-crisp-night" : "border-crisp-rule bg-crisp-surface"}`}
         >
-          <Image src={`/assets/marks/${n}.svg`} alt={NAMES[n]} width={20} height={20} className="size-5 object-contain" />
+          <Image
+            src={`/assets/marks/${n}.svg`}
+            alt={NAMES[n]}
+            width={20}
+            height={20}
+            className={`size-5 object-contain ${dark && INVERT_ON_DARK.includes(n) ? "invert" : ""}`}
+          />
         </span>
       ))}
     </span>

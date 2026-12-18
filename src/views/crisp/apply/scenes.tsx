@@ -1,12 +1,13 @@
 "use client";
 
 import { ExternalLink, ListChecks, LockKeyhole, type LucideIcon, Smartphone } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 
 import { applyChanges, applyHero, applyReasons } from "@/data/content/crisp-apply";
 
 import { Segments } from "../ui";
 import { JourneyDevice } from "./journey-device";
+import { REASON_SCENES } from "./reason-scenes";
 
 /**
  * Aplify Apply's drawn product.
@@ -46,60 +47,7 @@ export const ApplyCompare = () => {
   );
 };
 
-const { art } = applyReasons;
 type Kind = (typeof applyReasons.cards)[number]["kind"];
-
-const Field = ({ children }: { children: string }) => (
-  <span className="block rounded-crisp-panel border border-crisp-rule bg-crisp-surface px-5 py-4 text-crisp-button text-crisp-muted">
-    {children}
-  </span>
-);
-
-/* One large drawing per reason: generic form furniture, never a named
-   product's screen (V2_HANDOVER §6.4). */
-const ART: Record<Kind, ReactNode> = {
-  account: (
-    <div className="flex w-full flex-col gap-3">
-      <Field>{art.email}</Field>
-      <Field>{art.password}</Field>
-      <span className="text-crisp-ui text-crisp-muted">{art.rule}</span>
-    </div>
-  ),
-  redirect: (
-    <div className="flex w-full flex-col gap-3">
-      <span className="block truncate rounded-full bg-crisp-surface px-5 py-4 text-crisp-button text-crisp-muted line-through decoration-crisp-rule">
-        {art.from}
-      </span>
-      <span aria-hidden className="pl-5 text-crisp-button text-crisp-muted">↓</span>
-      <span className="block truncate rounded-full border border-crisp-rule bg-crisp-surface px-5 py-4 text-crisp-button text-crisp-ink">
-        {art.to}
-      </span>
-    </div>
-  ),
-  form: (
-    <div className="flex w-full flex-col gap-4">
-      <div className="grid grid-cols-5 gap-2.5">
-        {Array.from({ length: 20 }, (_, i) => (
-          <span
-            key={i}
-            className={`h-6 rounded-crisp-small ${i < 5 ? "bg-crisp-wash-strong" : i === 5 ? "bg-crisp-ink" : "border border-crisp-rule bg-crisp-surface"}`}
-          />
-        ))}
-      </div>
-      <span className="text-crisp-ui text-crisp-muted">{art.counter}</span>
-    </div>
-  ),
-  phone: (
-    <div className="flex w-full items-end justify-center gap-6">
-      <div className="flex h-56 w-32 flex-col gap-2 rounded-crisp-card border border-crisp-rule bg-crisp-surface p-3">
-        {Array.from({ length: 12 }, (_, i) => (
-          <span key={i} className="h-1.5 rounded-full bg-crisp-wash-strong" />
-        ))}
-      </div>
-      <span className="pb-2 text-crisp-ui text-crisp-muted">{art.desk}</span>
-    </div>
-  ),
-};
 
 const ICONS: Record<Kind, LucideIcon> = {
   account: LockKeyhole,
@@ -112,19 +60,26 @@ export const ReasonTabs = () => {
   const [kind, setKind] = useState<Kind>("account");
   const reason = applyReasons.cards.find((c) => c.kind === kind) ?? applyReasons.cards[0];
   const options = applyReasons.cards.map((c) => ({ id: c.kind, label: c.label, icon: ICONS[c.kind] }));
+  const Scene = REASON_SCENES[kind];
   return (
     <div className="flex w-full flex-col items-center gap-10">
       <Segments label={applyReasons.tabsLabel} options={options} value={kind} onChange={setKind} />
+      {/* One card the full width of the page: the words left, the reason
+          played out right, edge to edge. */}
       <div
         aria-live="polite"
-        className="grid w-full max-w-5xl items-center gap-10 rounded-crisp-stage bg-crisp-surface p-6 md:p-12 lg:grid-cols-2 lg:gap-16"
+        className="grid w-full overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface lg:grid-cols-12"
       >
-        <div aria-hidden className="flex min-h-64 items-center rounded-crisp-card bg-crisp-wash p-8">
-          {ART[kind]}
-        </div>
-        <div>
+        <div className="flex flex-col justify-center p-6 md:p-12 lg:col-span-5">
           <p className="text-crisp-section leading-crisp-title tracking-crisp-title text-crisp-ink">{reason.title}</p>
-          <p className="mt-5 text-crisp-body leading-crisp-body text-crisp-muted">{reason.body}</p>
+          <p className="mt-5 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted">{reason.body}</p>
+        </div>
+        <div
+          role="img"
+          aria-label={applyReasons.art.label}
+          className="border-t border-crisp-rule lg:col-span-7 lg:border-t-0 lg:border-l"
+        >
+          <Scene key={kind} />
         </div>
       </div>
     </div>

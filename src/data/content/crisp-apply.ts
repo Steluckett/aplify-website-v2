@@ -118,15 +118,90 @@ export const applyReasons = unwidow({
       body: "A form built for a desk, opened on a phone. People leave, and you have paid for every one of those clicks.",
     },
   ],
-  /** Words inside the four small drawings. */
+  /** Words inside the four scenes. Generic form furniture, never a named product's screen. */
   art: {
+    label: "What sends people away, played out",
+    /* The account */
+    create: "Create an account to apply",
     email: "Email address",
+    typedEmail: "sam.taylor@example.com",
     password: "Create a password",
-    rule: "8 or more characters, one symbol",
+    again: "Confirm your password",
+    rules: ["8 or more characters", "One capital letter", "One number", "One symbol"],
+    error: "Needs one symbol",
+    robot: "I am not a robot",
+    terms: "I accept the terms of use",
+    register: "Create account",
+    stepsLabel: "Before the first question",
+    steps: ["Email", "Password", "Password again", "Robot check", "Terms", "Confirm email"],
+    confirm: "Check your email to confirm your account",
+    then: "Then the application can start.",
+    /* The redirect */
+    site: "Your careers site",
+    job: "Night warehouse operative",
+    place: "Holbeck, Leeds",
+    apply: "Apply now",
     from: "careers.example.co.uk",
     to: "apply.example.net/login",
-    counter: "Field 6 of 20",
-    desk: "Built for a desk",
+    nav: ["Jobs", "About us", "Our homes"],
+    other: "Applicant portal",
+    signin: "Sign in or register to continue",
+    username: "Username",
+    pass: "Password",
+    forgot: "Forgotten your password?",
+    signinCta: "Sign in",
+    newHere: "New here? Register for an account",
+    lost: "Is this still the right place?",
+    /* The form */
+    field: "Field",
+    of: "of",
+    total: 20,
+    onCv: "Already on the CV",
+    /* What they type, field after field. Invented. The first few are typed
+       out; the rest go by quicker. `secs` is how long each one takes them,
+       for the scene's own clock: an illustration, not a measured figure. */
+    fields: [
+      { label: "Address line 1", value: "14 Garden Road", secs: 20 },
+      { label: "Previous employer", value: "Northfield Logistics", secs: 25 },
+      { label: "Job title held", value: "Warehouse operative", secs: 20 },
+      { label: "Date from", value: "03/2021", secs: 30 },
+      { label: "Date to", value: "06/2024", secs: 25 },
+      { label: "Reason for leaving", value: "Contract ended", secs: 35 },
+      { label: "Referee one", value: "Dana Whitaker, line manager", secs: 60 },
+      { label: "Referee two", value: "Chris Bell, supervisor", secs: 70 },
+      { label: "Education history", value: "GCSEs, 2012", secs: 45 },
+    ],
+    soFar: "so far",
+    closed: "Tab closed",
+    /* The phone */
+    sideways: "Scroll sideways to carry on",
+    formTitle: "Application form",
+    section: "Section 1 of 7: Personal details",
+    required: "* Required",
+    save: "Save and continue",
+    wide: [
+      "Title",
+      "Forename",
+      "Surname",
+      "Known as",
+      "Address line 1",
+      "Address line 2",
+      "Town",
+      "County",
+      "Postcode",
+      "Country",
+      "Home phone",
+      "Mobile",
+      "Email",
+      "Date of birth",
+      "NI number",
+      "Nationality",
+      "Next of kin",
+      "Relationship",
+      "Their phone",
+      "Their address",
+    ],
+    gone: "They left",
   },
 } as const);
 
@@ -154,6 +229,12 @@ export const applyChanges = unwidow({
   scene: {
     window: "Your careers site · apply",
     context: "Delivery driver · Bristol",
+    /* Asked first, and answered yes, before the one that rules them out. */
+    asked: ["Do you have the right to work in the UK?", "Can you work weekends?"],
+    yes: "Yes",
+    no: "No",
+    label:
+      "Three yes or no questions asked before the form. Two are answered yes. The third asks for a full driving licence and is answered no, and a page says kindly that this job is not the right fit",
     question: "Do you hold a full driving licence?",
     answer: "No",
     title: "This one isn't the right fit",
@@ -265,33 +346,72 @@ export const applyAts = unwidow({
     ],
     sourceLabel: "Source",
     source: "Facebook · Nights campaign",
+    label:
+      "One application in the Aplify dashboard: the person, their answers, their CV, how far away they live and the advert that brought them. The team moves it from new to interview, the candidate is emailed, and they join the talent pool",
+    /* The stages a recruiter moves it through. */
+    stages: ["New", "Reviewed", "Interview"],
+    /* What arrived with the application. */
+    parts: [
+      { label: "Answers", value: "3 of 3 yes" },
+      { label: "CV", value: "Sam-Taylor-CV.pdf" },
+      { label: "Distance", value: "11 min by car" },
+    ],
+    /* What happens to it, in order. */
+    events: [
+      { name: "Applied on your careers site", detail: "Mon 09:14" },
+      { name: "Thanks for applying email", detail: "Opened" },
+      { name: "Moved to interview", detail: "By your team" },
+      { name: "Interview email", detail: "Delivered" },
+      { name: "Invited to your talent pool", detail: "Joined" },
+    ],
   },
 } as const);
 
 export const applyChoice = unwidow({
   eyebrow: "Your choice",
-  heading: "With it, your jobs get pages Google can read.",
-  copy: "Aplify Apply is optional. The job search works on your site either way.",
-  columns: [
-    {
-      label: "With Aplify Apply",
-      tone: "outcome",
-      points: [
-        "Every job gets its own page on your site",
-        "Google for Jobs and AI search can read those pages",
-        "People apply on the page they are already on",
-      ],
-    },
-    {
-      label: "Without it",
-      tone: "muted",
-      points: [
-        "The job search still works on your site",
-        "Find out more goes to the job's page on your ATS",
-        "People apply there, on the ATS form",
-      ],
-    },
-  ],
+  heading: "Found wherever people look. Finished on your own site.",
+  copy: "Aplify Apply is optional. The job search works on your site either way. This is what changes when you turn it on.",
+  marks: ["google", "bing", "openai", "gemini", "perplexity"],
+  marksLine: "Read by search engines and AI assistants",
+  with: {
+    label: "With Aplify Apply",
+    points: [
+      {
+        icon: "page",
+        lead: "A page for every job.",
+        text: "On your own site, in your branding, built on the server so it loads fast.",
+      },
+      {
+        icon: "found",
+        lead: "Found wherever people look.",
+        text: "Google for Jobs, the ordinary search results and assistants such as ChatGPT, Gemini and Perplexity can all read it.",
+      },
+      {
+        icon: "apply",
+        lead: "They apply where they are.",
+        text: "No redirect and no account. The application is on the page they are already on.",
+      },
+      {
+        icon: "source",
+        lead: "You know what worked.",
+        text: "Every application carries the advert or channel that brought it.",
+      },
+      {
+        icon: "touch",
+        lead: "Nobody left wondering.",
+        text: "Status emails in your branding, and an invitation to your talent pool.",
+      },
+    ],
+  },
+  without: {
+    label: "Without it",
+    points: [
+      "The job search still works on your site.",
+      "Find out more goes to the job's page on your ATS.",
+      "Search engines and AI assistants find that page, not yours.",
+      "People apply there, on the ATS form.",
+    ],
+  },
 } as const);
 
 export const applyClose = unwidow({

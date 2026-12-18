@@ -170,9 +170,14 @@ export const platformCandidates = unwidow({
     /* The steps that each send one. The first is the email drawn above. */
     steps: ["Application received", "Interview booked", "Offer made"],
     sent: "Emailed",
+    stepsLabel: "Each status change sends one",
+    label:
+      "An email to a candidate in the employer's branding, thanking them for applying, and the three status changes that each send one: application received, interview booked and offer made",
   },
   sources: {
     title: "Where each applicant came from",
+    label:
+      "Where applicants came from, as bars by channel: job boards most, then Google for Jobs, social, a named campaign and AI tools",
     copy: "Sources grouped into channels people recognise.",
     bars: [
       { label: "Job boards", share: 78 },

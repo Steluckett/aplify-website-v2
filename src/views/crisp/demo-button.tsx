@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useContactModal } from "@/hooks/use-contact-modal";
@@ -38,8 +39,10 @@ export const GhostLink = ({
 }) => (
   <a
     href={href}
-    className="inline-flex h-11 items-center justify-center rounded-full border border-crisp-rule px-[1.125rem] text-crisp-button font-medium text-crisp-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+    className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-crisp-rule px-[1.125rem] text-crisp-button font-medium text-crisp-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
   >
     {children}
+    {/* It scrolls down the page, so it says so: a small orange arrow, the hero's supporting mark. */}
+    <ArrowDown aria-hidden strokeWidth={2} className="size-4 text-crisp-highlight" />
   </a>
 );

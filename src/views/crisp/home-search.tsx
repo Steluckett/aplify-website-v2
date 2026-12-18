@@ -192,8 +192,9 @@ const Results = ({ view, near, still }: { view: View; near: boolean; still: bool
           <path d="M150 -10 C 190 100, 260 170, 330 340" className="fill-none stroke-crisp-surface" strokeWidth={10} />
           <path d="M-10 70 C 140 80, 300 35, 450 70" className="fill-none stroke-crisp-surface" strokeWidth={8} />
           <path d="M40 340 C 80 250, 60 120, 20 -10" className="fill-none stroke-crisp-surface" strokeWidth={6} />
-          <circle cx={YOU.x} cy={YOU.y} r={16} className="fill-crisp-outcome-wash" />
-          <circle cx={YOU.x} cy={YOU.y} r={6} className="fill-crisp-outcome" />
+          {/* Where the person is: the scene's one orange mark. */}
+          <circle cx={YOU.x} cy={YOU.y} r={16} className="fill-crisp-highlight/20" />
+          <circle cx={YOU.x} cy={YOU.y} r={6} className="fill-crisp-highlight" />
           {SPOTS.map((s, i) => (
             <g key={scene.jobs[i].title}>
               <circle cx={s.x} cy={s.y} r={15} className={i === 0 ? "fill-crisp-action" : "fill-crisp-ink"} />

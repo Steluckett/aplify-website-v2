@@ -1,25 +1,19 @@
 import type { MetadataRoute } from "next";
 
+import { isIndexingAllowed } from "@/lib/indexing";
 import { siteConfig } from "@/lib/site";
 
 /**
  * Generates `/robots.txt`.
  *
- * Crawling is OFF unless this is a Vercel production deployment. Preview
- * deployments already carry an `X-Robots-Tag: noindex` header from Vercel,
- * but that only covers the platform's own URLs — this makes the intent
- * explicit and survives the site being hosted anywhere else.
- *
- * While the rebuild is in progress the production flag is not enough on its
- * own: set `ALLOW_INDEXING=true` in the Vercel project when the site is
- * genuinely ready to be found. Until then every environment is disallowed.
+ * Crawling is always allowed; whether pages may be INDEXED is decided by
+ * `isIndexingAllowed()` and carried by the `noindex` meta tag and header.
+ * Blocking crawlers here while the site is hidden would stop them reading
+ * that `noindex`, so the sitemap is simply left out until indexing is on.
  */
 export default function robots(): MetadataRoute.Robots {
-  const isProduction = process.env.VERCEL_ENV === "production";
-  const indexingAllowed = isProduction && process.env.ALLOW_INDEXING === "true";
-
-  if (!indexingAllowed) {
-    return { rules: { userAgent: "*", disallow: "/" } };
+  if (!isIndexingAllowed()) {
+    return { rules: { userAgent: "*", allow: "/" } };
   }
 
   return {

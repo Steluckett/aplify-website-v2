@@ -83,7 +83,7 @@ export const TypedWord = ({
         {prefix ? `${prefix} ` : null}
         <span className="text-crisp-accent">{word}</span>
         <span
-          className={`${caretBox} bg-crisp-ink ${caret && !reduced ? "opacity-100" : "opacity-0"}`}
+          className={`${caretBox} bg-crisp-highlight ${caret && !reduced ? "opacity-100" : "opacity-0"}`}
         />
         .
       </span>

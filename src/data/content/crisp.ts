@@ -321,7 +321,11 @@ export const crispChapters = unwidow({
   platform: {
     id: "platform",
     eyebrow: "Platform",
-    heading: "Every application in one place. Every candidate kept informed.",
+    /* Two short sentences, a line each. The column holds about 29
+       characters a line: "Every application in one place." was 31, so each
+       sentence wrapped and the headline ran to four ragged lines (Stephen,
+       18 Dec 2026). */
+    heading: "Applications in one place. Candidates kept informed.",
     problem:
       "After they apply, most candidates hear nothing. And recruiters are left piecing together who applied, and from where.",
     points: [

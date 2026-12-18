@@ -63,7 +63,11 @@ export const searchProblem = unwidow({
     },
     {
       lead: "Filters that earn their place.",
-      text: "Job family, role, region and hours. A filter only appears when it would narrow the list.",
+      text: "Job family, role, region, hours, brand and site, as few or as many as you like. A filter only appears when it would narrow the list.",
+    },
+    {
+      lead: "Your whole careers site.",
+      text: "Every job and every filter on your main jobs page. A landing page is the same search, narrowed to one thing.",
     },
   ],
   compare: {
@@ -147,6 +151,8 @@ export const searchClosed = unwidow({
   ],
   page: {
     address: "yourcareers.co.uk/jobs/night-support-worker",
+    open: "Open for applications",
+    apply: "Apply",
     status: "This job has closed",
     title: "Night support worker",
     place: "Holbeck, Leeds",
@@ -172,7 +178,7 @@ export const searchTravel = unwidow({
 export const searchCampaign = unwidow({
   eyebrow: "Campaign landing pages",
   heading: "The advert says night shifts in Leeds. So does the page.",
-  copy: "Send an advert for night shifts to a search box with every job you have, and people leave. A landing page is locked to one job family, one place or one brand, and always shows what's open now.",
+  copy: "Send an advert for night shifts to a search box with every job you have, and people leave. So a landing page takes the search that runs your whole careers site and locks it to one job family, one place or one brand. It always shows what's open now.",
   /* Three screens, each with the one thing to know about it underneath.
      The note belongs to its screen: nothing is listed apart from the
      picture it explains. */
@@ -197,13 +203,15 @@ export const searchCampaign = unwidow({
       source: "Source: Facebook advert",
       note: { lead: "Applied on the page.", text: "And it carries the advert it came from." },
     },
+    label:
+      "An advert for night shifts in Leeds, the landing page it opens with the same words and the night jobs open now, and an application that carries the advert it came from",
   },
 } as const);
 
 export const searchPages = unwidow({
   eyebrow: "Every page sells its own jobs",
   heading: "Nursing page, nursing jobs. Care home page, that home's vacancies.",
-  copy: "Each page on your site lists its own live vacancies, without anyone updating it.",
+  copy: "Each page on your site lists its own live vacancies, in your colours, fonts and buttons, without anyone updating it.",
   tabsLabel: "Kinds of page",
   tabs: [
     {
@@ -229,6 +237,8 @@ export const searchPages = unwidow({
     },
   ],
   searchCta: "Search",
+  label:
+    "Three pages of one careers site in turn: a nursing page listing nursing jobs, a care home's page listing that home's vacancies, and the homepage with the search",
 } as const);
 
 export const searchEvents = unwidow({
@@ -245,21 +255,15 @@ export const searchEvents = unwidow({
     bookedLabel: "places booked",
     of: "of",
     cta: "Book a place",
+    fields: [
+      { label: "Name", value: "Priya Shah" },
+      { label: "Mobile", value: "07700 900123" },
+    ],
+    done: "You're booked",
+    doneNote: "Saturday, 10am. Directions are on their way.",
+    label:
+      "An open day's page: the day, the venue and the places left. Someone books with a name and a mobile number, and the places booked go up by one",
   },
-} as const);
-
-export const searchBrand = unwidow({
-  eyebrow: "Your brand, your site",
-  heading: "Your ATS stores jobs. Candidates experience your brand.",
-  copy: "Your colours, fonts and buttons, on the site you already have. WordPress today, and other websites too.",
-  looksLabel: "Search look",
-  looks: [
-    { id: "one", label: "Look one" },
-    { id: "two", label: "Look two" },
-  ],
-  what: "Support worker",
-  where: "Leeds",
-  cta: "Search jobs",
 } as const);
 
 export const searchClose = unwidow({

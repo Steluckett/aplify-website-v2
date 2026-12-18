@@ -1,9 +1,8 @@
-import { ArrowRight, CornerDownLeft, Mail } from "lucide-react";
+import { ArrowRight, CornerDownLeft } from "lucide-react";
 
 import { Reveal } from "@/components/ui/reveal";
 import {
   platformAts,
-  platformCandidates,
   platformClose,
   platformDash,
   platformEmails,
@@ -18,8 +17,11 @@ import {
 import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
-import { Brief, Intro, Spec, Stage, StageHero, Statement, Steps } from "../stage";
-import { Chrome } from "../ui";
+import { HomePlatformScene } from "../home-platform";
+import { Brief, Intro, Spec, StageHero, Statement, Steps } from "../stage";
+import { EmailsScene } from "./emails-scene";
+import { GlanceScene } from "./glance-scene";
+import { ReportScene } from "./report-scene";
 
 /**
  * Platform (`/platform`), redesigned 15 Dec 2026 to the Job search standard.
@@ -36,44 +38,6 @@ import { Chrome } from "../ui";
  *   start     a real sequence, drawn as numbered steps on a line
  *   close     the two-tone statement
  */
-
-/** The hero: the applications list, as a recruiter sees it. */
-const Dashboard = () => {
-  const { table } = platformHero;
-  const head = "px-5 py-3 text-left text-crisp-small font-medium text-crisp-muted";
-  const cell = "px-5 py-4 text-crisp-ui";
-  return (
-    <div className="w-full overflow-hidden rounded-t-crisp-card border border-b-0 border-crisp-rule bg-crisp-surface">
-      <Chrome address={table.address} />
-      <table aria-label={table.label} className="w-full border-collapse">
-        <thead>
-          <tr className="border-b border-crisp-rule">
-            <th scope="col" className={head}>{table.columns.person}</th>
-            <th scope="col" className={`${head} hidden sm:table-cell`}>{table.columns.job}</th>
-            <th scope="col" className={`${head} hidden lg:table-cell`}>{table.columns.source}</th>
-            <th scope="col" className={`${head} hidden lg:table-cell`}>{table.columns.distance}</th>
-            <th scope="col" className={`${head} text-right`}>{table.columns.status}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r) => (
-            <tr key={r.person} className="not-last:border-b not-last:border-crisp-rule">
-              <th scope="row" className={`${cell} text-left font-medium text-crisp-ink`}>{r.person}</th>
-              <td className={`${cell} hidden text-crisp-ink sm:table-cell`}>{r.job}</td>
-              <td className={`${cell} hidden text-crisp-muted lg:table-cell`}>{r.source}</td>
-              <td className={`${cell} hidden text-crisp-muted tabular-nums lg:table-cell`}>{r.distance}</td>
-              <td className={`${cell} text-right`}>
-                <span className="rounded-full bg-crisp-outcome-wash px-3 py-1.5 text-crisp-small font-medium text-crisp-outcome">
-                  {r.status}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
 
 /** What a recruitment team said, set large and left alone. */
 const Quote = () => (
@@ -123,138 +87,47 @@ const Ats = () => {
   );
 };
 
-const CARD = "w-full rounded-crisp-card border border-crisp-rule bg-crisp-surface";
-
-/** The dashboard, deeper: the four headline figures and one person's timeline. */
-const Dash = () => {
-  const { glance } = platformDash;
-  return (
-    <section aria-labelledby={`${platformDash.id}-title`} className="pb-20 md:pb-28">
-      <Container>
-        <Grid className="items-center gap-y-12">
-          <Brief {...platformDash} className="col-span-12 lg:col-span-5" />
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <Stage tone="blue" tall>
-              <div role="img" aria-label={glance.label} className="flex w-full max-w-md flex-col gap-4">
-                <dl className="grid grid-cols-2 gap-4">
-                  {glance.tiles.map((t, i) => (
-                    <div key={t.label} className={`${CARD} p-5`}>
-                      <dd
-                        className={`text-crisp-statement leading-crisp-display tracking-crisp-display tabular-nums ${i === 3 ? "text-crisp-outcome" : "text-crisp-ink"}`}
-                      >
-                        {t.value}
-                      </dd>
-                      <dt className="mt-1 text-crisp-small text-crisp-muted">{t.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-                <div className={`${CARD} p-5 md:p-6`}>
-                  <p className="flex items-center justify-between gap-4">
-                    <span className="text-crisp-button font-medium text-crisp-ink">{glance.person}</span>
-                    <span className="rounded-full bg-crisp-wash px-2.5 py-1 text-crisp-small text-crisp-muted">
-                      {glance.applied}
-                    </span>
-                  </p>
-                  <ol className="mt-3">
-                    {glance.timeline.map((e) => (
-                      <li
-                        key={e.what}
-                        className="flex items-center justify-between gap-4 border-crisp-rule py-2.5 text-crisp-ui not-first:border-t"
-                      >
-                        <span className="text-crisp-ink">{e.what}</span>
-                        <span className="shrink-0 text-crisp-small text-crisp-muted">{e.when}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </div>
-            </Stage>
-          </div>
-        </Grid>
-      </Container>
-    </section>
-  );
-};
-
-/** One candidate email in the client's voice, and the steps that each send one. Also on Home. */
-export const EmailCard = () => {
-  const { email } = platformCandidates;
-  return (
-    <div className={`${CARD} max-w-md p-6`}>
-      <p className="flex items-center gap-2.5 text-crisp-small text-crisp-muted">
-        <Mail aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
-        {email.from}
-      </p>
-      <p className="mt-4 text-crisp-button font-medium text-crisp-ink">{email.subject}</p>
-      <p className="mt-2 text-crisp-ui leading-crisp-body text-crisp-muted">{email.body}</p>
-      <ol className="mt-5 flex flex-col border-t border-crisp-rule pt-2">
-        {email.steps.map((s, i) => (
-          <li
-            key={s}
-            className="flex items-center justify-between gap-4 py-2.5 text-crisp-ui not-last:border-b not-last:border-crisp-rule"
-          >
-            <span className={i === 0 ? "font-medium text-crisp-ink" : "text-crisp-muted"}>{s}</span>
-            <span className={`text-crisp-small ${i === 0 ? "text-crisp-outcome" : "text-crisp-muted"}`}>
-              {email.sent}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-};
+/** The dashboard, deeper: the four headline figures and one person's history. */
+const Dash = () => (
+  <section aria-labelledby={`${platformDash.id}-title`} className="pb-20 md:pb-28">
+    <Container>
+      <Grid className="items-center gap-y-12">
+        <Brief {...platformDash} className="col-span-12 lg:col-span-5" />
+        <Reveal variant="rise" className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <GlanceScene />
+        </Reveal>
+      </Grid>
+    </Container>
+  </section>
+);
 
 /** Candidate emails: one email in the client's voice, and the steps that each send one. */
-const Emails = () => {
-  return (
-    <section aria-labelledby={`${platformEmails.id}-title`} className="pb-20 md:pb-28">
-      <Container>
-        <Grid className="items-center gap-y-12">
-          <Brief {...platformEmails} className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8" />
-          <div className="col-span-12 lg:order-1 lg:col-span-6">
-            <Stage tone="violet" tall>
-              <EmailCard />
-            </Stage>
-          </div>
-        </Grid>
-      </Container>
-    </section>
-  );
-};
+const Emails = () => (
+  <section aria-labelledby={`${platformEmails.id}-title`} className="pb-20 md:pb-28">
+    <Container>
+      <Grid className="items-center gap-y-12">
+        <Brief {...platformEmails} className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8" />
+        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
+          <EmailsScene />
+        </Reveal>
+      </Grid>
+    </Container>
+  </section>
+);
 
 /** Reporting: where each applicant came from, in channels people recognise. */
-const Report = () => {
-  const { sources } = platformCandidates;
-  return (
-    <section aria-labelledby={`${platformReport.id}-title`} className="pb-20 md:pb-28">
-      <Container>
-        <Grid className="items-center gap-y-12">
-          <Brief {...platformReport} className="col-span-12 lg:col-span-5" />
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <Stage tone="blue" tall>
-              <div className={`${CARD} max-w-md p-6`}>
-                <p className="text-crisp-small font-medium text-crisp-muted">{sources.title}</p>
-                <ul className="mt-5 flex flex-col gap-4">
-                  {sources.bars.map((b, i) => (
-                    <li key={b.label}>
-                      <span className="text-crisp-ui text-crisp-ink">{b.label}</span>
-                      <span aria-hidden className="mt-1.5 block h-2 rounded-full bg-crisp-wash">
-                        <span
-                          className={`block h-full rounded-full ${i === 0 ? "bg-crisp-accent" : "bg-crisp-wash-strong"}`}
-                          style={{ width: `${b.share}%` }}
-                        />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Stage>
-          </div>
-        </Grid>
-      </Container>
-    </section>
-  );
-};
+const Report = () => (
+  <section aria-labelledby={`${platformReport.id}-title`} className="pb-20 md:pb-28">
+    <Container>
+      <Grid className="items-center gap-y-12">
+        <Brief {...platformReport} className="col-span-12 lg:col-span-5" />
+        <Reveal variant="rise" className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <ReportScene />
+        </Reveal>
+      </Grid>
+    </Container>
+  </section>
+);
 
 const Security = () => (
   <section id="security" aria-label={platformSecurity.eyebrow} className="bg-crisp-band py-20 md:py-28">
@@ -282,8 +155,11 @@ const Start = () => (
 
 export const CrispPlatformView = () => (
   <CrispShell current={platformMeta.path}>
-    <StageHero id="platform-hero" layout="center" {...platformHero}>
-      <Dashboard />
+    {/* The dashboard itself, as on Home: one self-playing take, edge to edge. */}
+    <StageHero id="platform-hero" layout="center" bare {...platformHero}>
+      <Reveal variant="rise">
+        <HomePlatformScene />
+      </Reveal>
     </StageHero>
     <Quote />
     <Dash />

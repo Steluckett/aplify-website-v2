@@ -46,7 +46,7 @@ const useCanHover = () => {
   return can;
 };
 
-/** One stage of the journey: its small scene across the top, over its name and a line. */
+/** One stage of the journey: its name and a line, over its small scene in an inset screen. */
 const Card = ({
   stage,
   index,
@@ -58,7 +58,7 @@ const Card = ({
   index: number;
   wide: boolean;
   canHover: boolean;
-  /** The card's small scene, told whether the card is live. It fills the top of the card. */
+  /** The card's small scene, told whether the card is live. It fills the screen under the words. */
   children: (live: boolean) => ReactNode;
 }) => {
   const [over, setOver] = useState(false);
@@ -76,6 +76,25 @@ const Card = ({
   }, [canHover]);
 
   const live = canHover ? over : seen;
+  const picture = (
+    <span
+      className={`pointer-events-none absolute inset-0 block ${tint} ${live ? "opacity-100 grayscale-0" : "opacity-25 grayscale"}`}
+    >
+      {children(live)}
+    </span>
+  );
+  /* The words first, at the top, and the scene under them set in a screen
+     with one rounded corner, inset from the left and running off the right
+     edge and the foot of the card (Stephen, 18 Dec 2026: it brings the words
+     up and gives the card room). */
+  const scene = (
+    <span
+      aria-hidden
+      className="relative mt-auto ml-6 block h-64 overflow-hidden rounded-tl-crisp-stage border-t border-l border-crisp-rule bg-crisp-surface md:h-72 lg:ml-8"
+    >
+      {picture}
+    </span>
+  );
   return (
     <li ref={ref} className={wide ? "lg:col-span-3" : "lg:col-span-2"}>
       <a
@@ -86,19 +105,7 @@ const Card = ({
         onBlur={() => setOver(false)}
         className={`group flex h-full flex-col overflow-hidden rounded-crisp-card border bg-crisp-surface ${tint} ${ring} ${live ? "border-crisp-accent" : "border-crisp-rule"}`}
       >
-        <span
-          aria-hidden
-          className="relative block h-64 overflow-hidden bg-crisp-band/45 md:h-72"
-        >
-          <span
-            className={`pointer-events-none absolute inset-0 block ${tint} ${live ? "opacity-100 grayscale-0" : "opacity-25 grayscale"}`}
-          >
-            {children(live)}
-          </span>
-          <i className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-crisp-surface to-transparent" />
-        </span>
-
-        <span className="flex flex-1 flex-col p-6 lg:p-8">
+        <span className="flex flex-col p-6 lg:p-8">
           <span className="flex items-center justify-between gap-4">
             <span className="text-crisp-small font-medium text-crisp-accent uppercase">
               {stage.label}
@@ -113,11 +120,9 @@ const Card = ({
           <span className="mt-3 max-w-crisp-measure-copy text-crisp-ui leading-crisp-body text-crisp-muted">
             {stage.text}
           </span>
-          <ArrowDown
-            strokeWidth={ICON_STROKE}
-            className={`mt-6 size-4 ${tint} ${live ? "text-crisp-accent" : "text-crisp-muted"}`}
-          />
         </span>
+
+        {scene}
       </a>
     </li>
   );

@@ -27,7 +27,7 @@ export const CrispProof = () => (
   <section id="proof" aria-labelledby="crisp-proof" className={`py-crisp-section ${SECTION_RULE}`}>
     <Container>
       <Reveal variant="rise">
-        <div className="overflow-hidden rounded-crisp-card bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
+        <div className="overflow-hidden rounded-crisp-card bg-crisp-accent px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
           <p className="text-crisp-small font-medium uppercase">{crispProof.eyebrow}</p>
           <h2
             id="crisp-proof"

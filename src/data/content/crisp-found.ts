@@ -57,6 +57,26 @@ export const foundClean = unwidow({
   eyebrow: "Cleaned up once",
   heading: "One clean job, before it goes anywhere.",
   copy: "What your ATS sends was written for a database. Aplify Intelligence turns it into something a person would read.",
+  /* The scene's own summary (Stephen, 18 Dec 2026): a real one runs to
+     about 40 words, opens on the job title and says what the job asks for,
+     so somebody knows what they are applying for. It does NOT repeat the
+     pay or the place: the title and the pills beside it already say those.
+     Everything in it is in the three readable lines of the description on
+     the left. Written in parts, in order. */
+  summary: [
+    "Join us as a night warehouse operative.",
+    "You'll pick and pack orders and load vehicles for next-day delivery.",
+    "You'll need a counterbalance forklift licence,",
+    "and some warehouse experience helps.",
+    "Full training is given.",
+  ],
+  /* Three lines of the ATS's description left readable, so the duties and
+     the requirements in the summary can be traced to them. */
+  raw: [
+    "DUTIES: PICK/PACK ORDERS, LOAD VEHICLES (NEXT DAY)",
+    "ESSENTIAL: FLT LICENCE (COUNTERBALANCE)",
+    "DESIRABLE: 6 MTHS WHSE EXP. FULL TRAINING GIVEN",
+  ],
 } as const);
 
 export const foundGuard = unwidow({
@@ -78,6 +98,17 @@ export const foundImport = unwidow({
       { value: "3", label: "removed" },
     ],
     foot: "The three removed jobs came down everywhere they were showing.",
+    /* A few of last night's changes, as the import lists them. Invented. */
+    changes: [
+      { title: "Night warehouse operative", place: "Holbeck", state: "Added" },
+      { title: "Support worker", place: "Headingley", state: "Changed" },
+      { title: "Weekend driver", place: "Morley", state: "Removed" },
+      { title: "Kitchen assistant", place: "Bramley", state: "Removed" },
+    ],
+    places: ["Your site", "Google", "Job boards"],
+    gone: "Taken down",
+    label:
+      "Last night's import from the ATS feed: twelve jobs added, five changed and three removed, and the removed jobs taken down from the site, Google and the job boards",
   },
 } as const);
 
@@ -325,11 +356,22 @@ export const foundBoards = unwidow({
   feed: {
     source: "Your clean jobs",
     count: "One list, kept current",
-    /* Placeholder board names until the real list is agreed. */
-    boards: ["Job board one", "Job board two", "A partner site"],
+    /* Example UK job boards (Stephen, 18 Dec 2026), shown as their own
+       logos. `logo` is the path of the artwork under `public/`.
+       Indeed and Reed are their own artwork, from Wikimedia Commons (18 Dec
+       2026); Totaljobs and CV-Library are files Stephen supplied the same
+       day, cropped and resized. Still to confirm: that Aplify sends a feed
+       to each of these. */
+    boards: [
+      { name: "Indeed", logo: "/assets/boards/indeed.svg" },
+      { name: "Totaljobs", logo: "/assets/boards/totaljobs.png" },
+      { name: "Reed", logo: "/assets/boards/reed.svg" },
+      { name: "CV-Library", logo: "/assets/boards/cv-library.jpg" },
+    ],
+    feedLabel: "Its own feed",
     state: "Feed up to date",
     back: "Every apply link returns to your own form",
-    label: "One clean list of jobs, sent as a separate feed to each job board",
+    label: "One clean list of jobs, sent as a separate feed to each of four job boards, with every apply link returning to your own form",
   },
 } as const);
 

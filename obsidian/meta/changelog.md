@@ -1,12 +1,242 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Changelog
 
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
+
+## 2026-12-18 (Whole site set to noindex)
+
+- New `src/lib/indexing.ts` (`isIndexingAllowed()`): indexing is off
+  unless it is a Vercel production deployment with `ALLOW_INDEXING=true`.
+- While off, every page has `<meta name="robots" content="noindex,
+  nofollow">` (`generateMetadata`) and every response an `X-Robots-Tag`
+  header (`next.config.ts`). `robots.txt` no longer blocks crawling in
+  that state, so crawlers can read the noindex; it leaves the sitemap out.
+- To go live in search: set `ALLOW_INDEXING=true` on the Vercel project's
+  Production environment and redeploy.
+
+## 2026-12-18 (Job search: "Your brand, your site" removed)
+
+- The section, `search/brand-scene.tsx`, `searchBrand` and the short-lived
+  `--crisp-look*` tokens are gone (Stephen: redrawn across three sample
+  brands it was too much). Branding is said in the hero standfirst and in
+  the "Every page sells its own jobs" copy instead.
+- Job search copy now says the search runs the whole careers site (every
+  job, every filter) and a landing page is that search narrowed.
+- Talent pool candidate scene: ends by scrolling down to the stories.
+
+## 2026-12-18 (Talent pool: reworked from the deck, part 2)
+
+- `talent/person-scene.tsx`: one person opened, after the product's
+  pop-up (header, summary strip, Overview / Notes / Jobs). Tabs play and
+  can be picked, on the new `usePickTake` in `use-take.ts`.
+- `talent/checks-scene.tsx` redrawn: career history to scale with a gap
+  and a bank-work lane, then CV against profile. The score moved to the
+  pop-up's Overview, with the deck's seven weighted parts.
+- `talent/record-scene.tsx`: Records is now one person's timeline, not a
+  spec table.
+- `talent/candidate-home.tsx` redrawn from the dashboard's build notes:
+  one nudge, six tiles, jobs, stories. Then corrected against the real
+  local dashboard the same day: greeting, tile counters with a picked-out
+  word and a progress edge, jobs as cards with distance.
+
+## 2026-12-18 (Talent pool: reworked from the October 2026 deck, part 1)
+
+- Three new sections: `talent/compare-scene.tsx` (a typical pool against
+  this one), `talent/usage-scene.tsx` (For managers: usage per recruiter),
+  `talent/alone-scene.tsx` (the pool on its own, beside a site that stays).
+- Copy: the pool is for people turned down AND people who simply want to
+  work for the organisation (hero standfirst, problem points, Joining).
+- Job alerts go "as jobs go live", not weekly (deck wording; Stephen is
+  confirming, logged on the tracker). The candidate dashboard, stories and
+  recommend-a-friend are live (Stephen, 18 Dec), so they may be shown.
+  The score breakdown may be shown. Brandon Trust stays 85% to 30%.
+- Joining keeps its original pace; steps are clickable and hold.
+- Still to do, needing the live dashboard open: the candidate side proper,
+  the recruiter pop-up, deeper profile checks, One record as a scene.
+
+## 2026-12-18 (Talent pool: joining; Home hero; overlays; white)
+
+- Joining, later the same day: each step is a button that plays its step
+  and holds until another is picked or the pointer leaves; slower pace;
+  step 4 ends on the dashboard jobs its choices produce; heading and copy
+  now say people also join by choice (wording proposed, not signed off).
+  `brand-mark.tsx` is the stand-in client logo for scenes.
+- Talent pool, Joining (`talent/join-scene.tsx`): the four numbered steps
+  on a line are now one wide card, steps listed left and the one in play
+  acted out right (invitation, one-time link, CV fills the profile, what
+  and where).
+- Home hero: the typed word and cursor are replaced by `roll-word.tsx`
+  (each phrase rolls up into place); "See how it works" has a small orange
+  down arrow.
+- Ask Aplify and Book a demo: no gradients (flat ground, solid azure bar
+  and slider, one flat faint halo); one orange mark each.
+- The page ground is pure white (`#ffffff`), not the theme's `#fcfcfc`.
+
+## 2026-12-18 (Get found: job board logos, the clean-up scene)
+
+- Job boards (`found/boards-scene.tsx`): a large tile each for Indeed,
+  Totaljobs, Reed and CV-Library, with their own logos in
+  `public/assets/boards/` (Indeed and Reed from Wikimedia Commons;
+  Totaljobs and CV-Library supplied by Stephen, cropped). To confirm: that
+  Aplify feeds each of the four.
+- Cleaned up once (`found/clean-scene.tsx`): replaces the old before and
+  after panel. One wide card in two halves, black (the record the ATS
+  sent) and white (the job as a person reads it), built a line at a time.
+  `CleanUp` in `found/scenes.tsx` is no longer used.
+
+## 2026-12-18 (Aplify Apply: reasons, dashboard, your choice)
+
+Stephen's review of `/aplify-apply`.
+
+- Hero: the "Nobody remembers which ATS you use" line is out for now (it
+  floated). The race stays.
+- Why people give up: the tabs stay; the card under them is now the full
+  width of the page, words left and the reason played out right
+  (`apply/reason-scenes.tsx`: account, redirect, form, phone, each a
+  scene on the shared clock, restarted when its tab is picked).
+  Later the same day: the account scene gained a confirm-password field,
+  a rules checklist, robot and terms ticks and a count of the six steps
+  before the first question; the redirect scene real headers and a real
+  sign-in form; the phone scene a large black-bezelled phone; the form
+  scene types its first four fields out, with a clock of illustrative
+  time "so far" (invented, per field, in the content file).
+- Into your dashboard (`lands-scene.tsx`): one application with what came
+  with it (answers, CV, distance, source), a stage bar the team moves it
+  along, and each event recorded, ending on the talent pool.
+- Your choice: off the grey band. A black "With Aplify Apply" card with
+  five points (icon, lead, line) and the marks of the places a job's page
+  is read, beside a quiet outlined "Without it" card. Copy rewritten so it
+  is about being found everywhere and finished on your own site, not only
+  what Google can read.
+
+## 2026-12-18 (Palette trial: Azure Mono)
+
+Stephen was not happy with the navy, sky and violet palette and asked to
+try the 21st.dev theme "Azure Mono" as a lead: its blue, with its orange
+as a rare highlight. He also said the website is now where the Aplify
+brand gets settled, so the site no longer has to follow the dashboard.
+
+In `crisp.css` only, by repointing roles (the sky and violet raws are kept,
+unused, so it can be undone):
+
+- Ink `#0e142b`, ground `#fcfcfc`, band `#f3f5fa`, rule `#e2e5ec`.
+- Azure `#2e67ff` is now action (buttons), accent and outcome. Hover
+  `#1f52e0`. On the navy, `#8fb0ff`. The gradient runs azure to `#16329f`.
+- New role `--crisp-highlight` (`text-crisp-highlight`): orange `#f55f25`,
+  the theme's `#ff6c35` a shade deeper so large type reaches 3:1. It is
+  a mark only, never type (Stephen, same day: highlighted text is the
+  blue). Two places: the hero's caret, and the result point of the problem
+  chart (the line runs azure to orange). The typed word is azure.
+
+- Dark scenes sit on black (`--crisp-night`, `bg-crisp-night`), not the navy:
+  Stephen tried it on Home's Get found scene and chose it for all of them.
+  Text and small dark marks (chips, a job's header card) stay navy.
+
+- A page never leads with a dark graphic (Stephen, same day). The Talent
+  pool hero uses `HomePoolScene light`: the class `crisp-scene-light`
+  swaps the roles the scene reads, so a scene drawn for black is shown
+  navy-on-white without touching its own classes.
+- The pool scene's pop-up profile card was still navy; it is now
+  `bg-crisp-night-raised` (`#0f0f0f`).
+
+- Orange, as a supporting mark, in two more places on Home: the "you are
+  here" dot on the job search scene's map, and the pointing finger beside
+  "Try me" on the hero phone. Shown to Stephen as a proposal.
+- Hero phone demo (`v2/live-apply.tsx`) brought up to the other graphics:
+  travel icons on the mode switch and on each job's time chip, pay under
+  the place, icons on the answers, the name field, the CV drop and the
+  main buttons, question pips, a black bezel. Bug fixed: `foot` (padding)
+  was on fixed-height buttons, which pushed "Try again" and "Continue"
+  labels low; it now sits on a wrapper.
+
+- Orange rolled out (Stephen approved the treatment): at most one small
+  mark per graphic, on the one thing to notice. Home: the Intelligence
+  sparkle (Get found, Talent pool), the new application's dot (Platform).
+  Talent pool: the search sparkle, a new story's dot, the email's unread
+  dot, the career gap. Job search: the ATS search's cross, the map's
+  location dot, the event's pin. Apply: the follow-up arrow. Get found:
+  the job boards' return arrow. Platform: the AI tools bar. Graphics with
+  no natural mark were left without one.
+
+- "What Aplify does" cards (`overview.tsx`): the words now sit at the top
+  of each card and the scene under them, in a screen with one rounded
+  corner, inset from the left and running off the right edge and the foot.
+  Tried on Job search, then rolled out to all five. The down arrow is gone.
+
+- No gradients on big backgrounds (Stephen): the proof panels and the
+  statement bands are solid azure (`bg-crisp-accent`), not `--crisp-sweep-deep`.
+
+Tokens are shared, so every page changed, not Home alone. Only Home was
+looked at. A trial, not signed off.
+
+## 2026-12-17 (Inner pages: every old-style graphic becomes a scene)
+
+While Stephen was away: the four other product pages brought in line with
+Home and Talent pool. Every drawing that was a small frame on a tinted
+`Stage` is now a self-playing scene in an edge-to-edge card. For review.
+
+Shared: `scene-frame.tsx` (`SceneFrame`, the card with its camera;
+`Switch`; `Caret`) and `use-take.ts` (`useTake`, `typing`, `TINT`,
+`loose`). One file per scene.
+
+- **Job search**: hero is Home's `HomeSearchScene`. New in `search/`:
+  `compare-scene` (one search on the ATS, then with Aplify),
+  `views-scene` (dark: list, grid, map in turn), `campaign-scene` (wide:
+  advert, landing page, application), `pages-scene` (three pages of one
+  site), `closed-scene` (a job closes and offers what is open),
+  `event-scene` (dark: an open day booked), `brand-scene` (one search,
+  two looks). `search/scenes.tsx` deleted.
+- **Aplify Apply**: `questions-scene` (two yeses, then a kind no),
+  `builder-scene` (a form built field by field, the follow-up arriving),
+  `lands-scene` (dark: one application's record). The hero race, the
+  reasons tabs and the proof are unchanged. `handoff-record.tsx` deleted.
+- **Get found**: `check-scene` (six facts put right one at a time),
+  `seen-scene` (a search typed, three listings), `organic-scene` (dark:
+  the job page and its sitemap), `boards-scene`, `import-scene` (dark:
+  counts run up, removed jobs taken down). The AI chat and the clean-up
+  panel are unchanged.
+- **Platform**: hero is Home's `HomePlatformScene`. New: `glance-scene`
+  (dark), `emails-scene`, `report-scene`.
+
+New invented sample content is in the page content files (two screening
+questions, import rows, an event booking, a second week of jobs).
+Not done: reduced-motion and tablet checks; pacing judged in a background
+tab; `Stage` and `SceneCard` in `stage.tsx` are now mostly unused.
+
+## 2026-12-17 (Talent pool: Home's graphic style, a full-width screen)
+
+A quick pass on `/talent-pool` to bring its drawings in line with Home.
+
+- **Hero**: Home's dark talent pool scene (`HomePoolScene`) at full width
+  in its rounded navy box, in place of the old search stage. The old
+  `talent/search-scene.tsx` is deleted.
+- **Four scenes on Home's pattern**, one file each in `talent/`, all on a
+  shared clock, `use-take.ts` (`useTake`: frames with their own `ms`, on a
+  loop, only on screen, from the top each time; reduced motion gets the
+  last frame):
+  - `problem-scene.tsx`: one job played twice. Four apply, one is hired,
+    three are turned down; without a pool they are never contacted again
+    and next month's job opens with nobody; with one they are invited, two
+    join, and next month's job opens with two people who fit. Replaces the
+    two columns of steps.
+  - `candidate-home.tsx` (`CandidateScene`): a CV is added and read, their
+    details fill in, alerts go on, then jobs and stories arrive. Still a
+    PLACEHOLDER: drawn from the build notes, not the candidate dashboard.
+  - `email-scene.tsx`: Monday's email with three jobs, then the next
+    Monday's with two different ones.
+  - `checks-scene.tsx` (dark): the score counts up as the reasons arrive,
+    the career history draws, the gap and the CV check are noted.
+- **Full-width screen** (`talent/pool-screen.tsx`): the recruiter's talent
+  pool, laid out after the product's Talent Pool screen with filters open,
+  under "Finding people again". It comes up out of a blur once
+  (`talent/focus-pull.tsx`, an `Inview` spring) and fades off the foot of
+  its card. Invented names and figures.
+- `SceneCard` in `stage.tsx` is now unused (the scenes own their cards).
 
 ## 2026-12-17 (Palette off the cobalt; the leak)
 

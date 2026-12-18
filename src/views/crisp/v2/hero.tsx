@@ -3,7 +3,7 @@ import { crispHero } from "@/data/content/crisp";
 
 import { DemoButton, GhostLink } from "../demo-button";
 import { Container } from "../primitives";
-import { TypedWord } from "../typed-word";
+import { RollWord } from "../roll-word";
 import { LiveApply } from "./live-apply";
 
 /**
@@ -44,7 +44,7 @@ export const CrispHeroV2 = () => (
             <span className="inline-block text-balance">{crispHero.lead}</span>{" "}
             <span className="inline-block">
               {crispHero.stem}{" "}
-              <TypedWord prefix={crispHero.prefix} words={crispHero.words} />
+              <RollWord prefix={crispHero.prefix} words={crispHero.words} />
             </span>
           </span>
         </h1>

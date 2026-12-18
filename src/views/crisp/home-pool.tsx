@@ -210,7 +210,14 @@ const POSTER = FRAMES.findIndex((f) => f.found && !f.close && f.card === undefin
  * `paused` holds the scene on its poster frame until it is let go. Home's
  * overview uses it: the five scenes sit still in its cards and play on hover.
  */
-export const HomePoolScene = ({ paused = false }: { paused?: boolean }) => {
+export const HomePoolScene = ({
+  paused = false,
+  light = false,
+}: {
+  paused?: boolean;
+  /** Shown light, with a hairline: for a hero, which never leads with a dark graphic. */
+  light?: boolean;
+}) => {
   const reduced = Boolean(useReducedMotion());
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -264,7 +271,7 @@ export const HomePoolScene = ({ paused = false }: { paused?: boolean }) => {
       ref={ref}
       role="img"
       aria-label={scene.label}
-      className="w-full overflow-hidden rounded-crisp-stage bg-crisp-ink text-crisp-ground"
+      className={`w-full overflow-hidden rounded-crisp-stage bg-crisp-night text-crisp-ground ${light ? "crisp-scene-light border border-crisp-rule" : ""}`}
     >
       <animated.div
         aria-hidden
@@ -302,7 +309,7 @@ export const HomePoolScene = ({ paused = false }: { paused?: boolean }) => {
         >
           <Sparkles
             strokeWidth={ICON_STROKE}
-            className="size-4 shrink-0 text-crisp-accent-light"
+            className="size-4 shrink-0 text-crisp-highlight"
           />
           <span
             className={`min-w-0 flex-1 truncate ${frame.q ? "" : "text-crisp-ground/50"}`}
@@ -335,7 +342,7 @@ export const HomePoolScene = ({ paused = false }: { paused?: boolean }) => {
 
         {/* The profile: the score, and why. */}
         <animated.div
-          className="absolute inset-x-4 top-15 bottom-4 flex flex-col justify-between rounded-crisp-card border border-crisp-ground/15 bg-crisp-ink p-5 md:inset-x-10 md:top-21 md:bottom-10"
+          className="absolute inset-x-4 top-15 bottom-4 flex flex-col justify-between rounded-crisp-card border border-crisp-ground/15 bg-crisp-night-raised p-5 md:inset-x-10 md:top-21 md:bottom-10"
           style={{ opacity: card.v, y: card.v.to((v) => `${(1 - v) * 30}%`) }}
         >
           <div>

@@ -84,7 +84,8 @@ const Lines = ({ lines, accent, className }: { lines: readonly string[]; accent?
 );
 
 /**
- * The focus treatment: the brand gradient as a soft, breathing halo behind
+ * The focus treatment: a soft, breathing halo of the one blue (flat, not a
+ * gradient: Stephen, 18 Dec 2026) behind
  * the field, the same light the Ask Aplify box wears. The pulse is a looped,
  * paused spring.
  */
@@ -102,7 +103,7 @@ const GlowField = ({ children }: { children: ReactNode }) => {
     <div className="relative" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
       <animated.div
         aria-hidden
-        className="pointer-events-none absolute -inset-2 rounded-full bg-[image:var(--crisp-sweep)] blur-xl"
+        className="pointer-events-none absolute -inset-2 rounded-full bg-crisp-accent blur-xl"
         style={{ opacity: springTo([fade.opacity, pulse.p], (o, p) => o * p) }}
       />
       <div className="relative">{children}</div>
@@ -139,7 +140,7 @@ const BandSlider = ({
         onChange={(event) => onChange(Number(event.target.value))}
         className={`${SLIDER} mt-8`}
         style={{
-          backgroundImage: "var(--crisp-sweep)",
+          backgroundImage: "linear-gradient(var(--crisp-accent), var(--crisp-accent))",
           backgroundSize: `${pct}% 100%`,
           backgroundRepeat: "no-repeat",
           backgroundColor: "var(--crisp-wash-strong)",
@@ -588,7 +589,7 @@ export const CrispBookDemo = () => {
         aria-label={content.ariaLabel}
         data-lenis-prevent
         style={overlayStyle}
-        className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-crisp-ground bg-[image:var(--crisp-glow)]"
+        className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-crisp-ground"
       >
         <Container className="relative flex min-h-dvh items-center py-24">
           {/* The bar floats over the top so it does not push the step down:
@@ -597,11 +598,13 @@ export const CrispBookDemo = () => {
             <div className="flex items-center gap-4">
               <div className="h-1.5 w-36 overflow-hidden rounded-full bg-crisp-wash-strong sm:w-44">
                 <animated.div
-                  className="h-full origin-left rounded-full bg-[image:var(--crisp-sweep)]"
+                  className="h-full origin-left rounded-full bg-crisp-accent"
                   style={{ transform: bar.p.to((p) => `scaleX(${p})`) }}
                 />
               </div>
-              <p className="text-crisp-small text-crisp-muted" aria-live="polite">
+              <p className="flex items-center gap-2 text-crisp-small text-crisp-muted" aria-live="polite">
+                {/* Where you are: the screen's one orange mark. */}
+                {step === "intro" ? null : <i aria-hidden className="block size-1.5 rounded-full bg-crisp-highlight" />}
                 {step === "intro"
                   ? ""
                   : step === "done"

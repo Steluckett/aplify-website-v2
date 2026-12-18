@@ -139,6 +139,33 @@ export const Stage = ({
 );
 
 /**
+ * A card that IS its drawing (Home's scenes, 17 Dec 2026): no grey stage
+ * round a smaller frame. The drawing fills the card to its padding and is
+ * as tall as a tall stage, so it stands above the copy beside it. A light
+ * card has one grey hairline; a dark one, on the navy, has none.
+ */
+export const SceneCard = ({
+  children,
+  dark = false,
+  flush = false,
+  className = "",
+}: {
+  children: ReactNode;
+  dark?: boolean;
+  /** No padding: the drawing has bars of its own that run to the card's edge. */
+  flush?: boolean;
+  className?: string;
+}) => (
+  <Reveal variant="rise">
+    <div
+      className={`flex flex-col justify-center overflow-hidden rounded-crisp-stage lg:min-h-crisp-stage-tall ${flush ? "" : "p-6 md:p-10"} ${dark ? "bg-crisp-night text-crisp-ground" : "border border-crisp-rule bg-crisp-surface"} ${className}`}
+    >
+      {children}
+    </div>
+  </Reveal>
+);
+
+/**
  * A page's hero. Two layouts:
  *
  * `center` (the secondary-page style, set on Get found, 15 Dec 2026): the
@@ -279,7 +306,7 @@ export const Statement = ({
   <section aria-labelledby={id} className={tight ? "pb-20 md:pb-28" : "py-20 md:py-28"}>
     <Container>
       <Reveal variant="rise">
-        <div className="flex flex-col items-center rounded-crisp-stage bg-[image:var(--crisp-sweep-deep)] px-6 py-16 text-center text-crisp-action-ink md:px-14 md:py-24">
+        <div className="flex flex-col items-center rounded-crisp-stage bg-crisp-accent px-6 py-16 text-center text-crisp-action-ink md:px-14 md:py-24">
           <p className="text-crisp-small font-medium tracking-crisp-label uppercase">{eyebrow}</p>
           <h2
             id={id}

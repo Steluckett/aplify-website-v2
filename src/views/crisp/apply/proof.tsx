@@ -23,7 +23,7 @@ export const ApplyProof = () => (
   >
     <Container>
       <Reveal variant="rise">
-        <div className="overflow-hidden rounded-crisp-stage bg-[image:var(--crisp-sweep-deep)] px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
+        <div className="overflow-hidden rounded-crisp-stage bg-crisp-accent px-6 py-14 text-crisp-action-ink md:px-14 md:py-20">
           <p className="text-crisp-small font-medium uppercase">{applyProof.eyebrow}</p>
           <h2
             id="apply-proof"

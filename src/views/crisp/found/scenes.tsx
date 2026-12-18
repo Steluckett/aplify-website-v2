@@ -82,7 +82,7 @@ export const AskScene = () => {
   const show = (from: number) => (step >= from ? "opacity-100" : "opacity-0");
   return (
     <div ref={ref} role="img" aria-label={ask.label}>
-      <div className="overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface">
+      <div className="overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface">
         <p className="flex items-center gap-3 border-b border-crisp-rule px-5 py-4 text-crisp-button font-medium text-crisp-ink">
           <Marks names={marks} />
           {ask.chatTitle}

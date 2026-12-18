@@ -1,4 +1,4 @@
-import { CornerDownRight } from "lucide-react";
+import { FileText, MailCheck, Megaphone, MousePointerClick, Search } from "lucide-react";
 
 import { Reveal } from "@/components/ui/reveal";
 import {
@@ -12,16 +12,17 @@ import {
   applyReasons,
 } from "@/data/content/crisp-apply";
 
-import { crispCompare } from "@/data/content/crisp";
-
-import { Bullet, CardLabel, Container, Grid, ICON_STROKE } from "../primitives";
+import { Marks } from "../marks";
+import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CrispRace } from "../race";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
-import { Brief, Intro, Stage, StageHero } from "../stage";
-import { HandoffRecord } from "./handoff-record";
+import { Brief, Intro, StageHero } from "../stage";
+import { BuilderScene } from "./builder-scene";
+import { LandsScene } from "./lands-scene";
 import { ApplyProof } from "./proof";
-import { NotSuitable, ReasonTabs } from "./scenes";
+import { QuestionsScene } from "./questions-scene";
+import { ReasonTabs } from "./scenes";
 
 /**
  * Aplify Apply (`/aplify-apply`), redesigned 15 Dec 2026 to the Job search
@@ -56,122 +57,96 @@ const Changes = () => (
     <Container>
       <Grid className="items-center gap-y-12">
         <Brief {...applyChanges} className="col-span-12 lg:col-span-5" />
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-          <Stage tone="violet" tall>
-            <NotSuitable />
-          </Stage>
-        </div>
+        <Reveal variant="rise" className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <QuestionsScene />
+        </Reveal>
       </Grid>
     </Container>
   </section>
 );
 
-/**
- * The form: a form being built, not being filled in. Six fields, one of
- * which only appears after a yes, which is the point: it asks what this job
- * needs and nothing else.
- */
-const Form = () => {
-  const { builder } = applyForm;
-  return (
-    <section aria-labelledby={`${applyForm.id}-title`}>
-      <Container>
-        <Grid className="items-center gap-y-12">
-          <Brief {...applyForm} className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8" />
-          <div className="col-span-12 lg:order-1 lg:col-span-6">
-            <Stage tone="blue" tall>
-              <div
-                role="img"
-                aria-label={builder.label}
-                className="w-full max-w-md overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface"
-              >
-                <p className="flex items-center justify-between gap-4 border-b border-crisp-rule px-6 py-4 text-crisp-small">
-                  <span className="font-medium text-crisp-ink">{builder.title}</span>
-                  <span className="text-crisp-muted">{builder.job}</span>
-                </p>
-                <ul className="flex flex-col gap-2 p-4 md:p-5">
-                  {builder.fields.map((f) => {
-                    const cond = "when" in f;
-                    return (
-                      <li
-                        key={f.name}
-                        className={`flex items-center justify-between gap-4 rounded-crisp-small border px-4 py-3 ${cond ? "ml-4 border-crisp-accent bg-crisp-accent-wash md:ml-6" : "border-crisp-rule"}`}
-                      >
-                        <span className="flex min-w-0 items-start gap-2.5">
-                          {cond ? (
-                            <CornerDownRight aria-hidden strokeWidth={ICON_STROKE} className="mt-0.5 size-4 shrink-0 text-crisp-accent" />
-                          ) : null}
-                          <span>
-                            <span className="block text-crisp-ui font-medium text-crisp-ink">{f.name.replace(/\u00a0/g, " ")}</span>
-                            {cond ? <span className="mt-0.5 block text-crisp-small text-crisp-accent">{f.when}</span> : null}
-                          </span>
-                        </span>
-                        <span className="shrink-0 rounded-full bg-crisp-wash px-2.5 py-1 text-crisp-small text-crisp-muted">
-                          {f.kind}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="border-t border-crisp-rule px-6 py-4 text-crisp-small text-crisp-muted">{builder.foot}</p>
-              </div>
-            </Stage>
-          </div>
-        </Grid>
-      </Container>
-    </section>
-  );
-};
+/** The form: a form being built, not being filled in. */
+const Form = () => (
+  <section aria-labelledby={`${applyForm.id}-title`}>
+    <Container>
+      <Grid className="items-center gap-y-12">
+        <Brief {...applyForm} className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8" />
+        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
+          <BuilderScene />
+        </Reveal>
+      </Grid>
+    </Container>
+  </section>
+);
 
 const Lands = () => (
   <section id="ats" aria-labelledby={`${applyAts.id}-title`} className={section}>
     <Container>
       <Grid className="items-center gap-y-12">
         <Brief {...applyAts} className="col-span-12 lg:col-span-5" />
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-          <Stage tone="blue" tall>
-            <div className="w-full max-w-xl">
-              <HandoffRecord />
-            </div>
-          </Stage>
-        </div>
+        <Reveal variant="rise" className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <LandsScene />
+        </Reveal>
       </Grid>
     </Container>
   </section>
 );
 
+const CHOICE_ICONS = { page: FileText, found: Search, apply: MousePointerClick, source: Megaphone, touch: MailCheck } as const;
+
+/**
+ * Your choice: what turning Aplify Apply on brings, and what stays as it is
+ * without it. Not two matching columns of bullets: the "with" side is the
+ * black card and carries the weight (each point its own icon, lead and
+ * line, and the marks of the places a job's page is read), the "without"
+ * side is a quiet outlined card of four plain facts.
+ */
 const Choice = () => (
-  <section aria-label={applyChoice.eyebrow} className={`bg-crisp-band ${section}`}>
+  <section aria-label={applyChoice.eyebrow} className={section}>
     <Container>
-      <Intro {...applyChoice} center />
-      <Reveal variant="rise" className="mx-auto mt-12 max-w-5xl">
-        <div className="grid overflow-hidden rounded-crisp-stage bg-crisp-surface md:grid-cols-2">
-          {applyChoice.columns.map((col, i) => {
-            const good = col.tone === "outcome";
-            return (
-              <div
-                key={col.label}
-                className={`p-8 md:p-12 ${i === 0 ? "bg-crisp-outcome-wash" : ""}`}
-              >
-                <CardLabel tone={good ? "outcome" : "muted"}>{col.label}</CardLabel>
-                <ul className="mt-8 flex flex-col gap-5">
-                  {col.points.map((p) => (
-                    <li
-                      key={p}
-                      className={`grid grid-cols-[auto_minmax(0,1fr)] gap-4 text-crisp-body leading-crisp-body ${good ? "text-crisp-ink" : "text-crisp-muted"}`}
-                    >
-                      {good ? (
-                        <Bullet tone="outcome" />
-                      ) : (
-                        <span aria-hidden className="mt-[0.5em] size-crisp-marker shrink-0 bg-crisp-wash-strong" />
-                      )}
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+      <Intro eyebrow={applyChoice.eyebrow} heading={applyChoice.heading} copy={applyChoice.copy} center />
+      <Reveal variant="rise" className="mt-14">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="rounded-crisp-stage bg-crisp-night p-6 text-crisp-ground md:p-12 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+              <p className="text-crisp-title leading-crisp-title tracking-crisp-title">{applyChoice.with.label}</p>
+              <p className="flex items-center gap-3 text-crisp-small text-crisp-ground/60">
+                <Marks names={applyChoice.marks} dark />
+                {applyChoice.marksLine}
+              </p>
+            </div>
+            <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {applyChoice.with.points.map((p) => {
+                const Icon = CHOICE_ICONS[p.icon];
+                return (
+                  <li key={p.lead} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                    <span className="grid size-10 place-items-center rounded-full bg-crisp-ground/10 text-crisp-accent-light">
+                      <Icon aria-hidden strokeWidth={ICON_STROKE} className="size-5" />
+                    </span>
+                    <span>
+                      <span className="block text-crisp-button font-medium">{p.lead}</span>
+                      <span className="mt-1 block text-crisp-ui leading-crisp-body text-crisp-ground/60">{p.text}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="rounded-crisp-stage border border-crisp-rule bg-crisp-surface p-6 md:p-12 lg:col-span-4">
+            <p className="text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-muted">
+              {applyChoice.without.label}
+            </p>
+            <ul className="mt-10">
+              {applyChoice.without.points.map((p) => (
+                <li
+                  key={p}
+                  className="border-t border-crisp-rule py-4 text-crisp-ui leading-crisp-body text-crisp-muted last:border-b"
+                >
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Reveal>
     </Container>
@@ -180,16 +155,10 @@ const Choice = () => (
 
 export const CrispApplyView = () => (
   <CrispShell current={applyMeta.path}>
-    {/* The race, moved here from Home (17 Dec 2026), with the line that
-        used to close it there. */}
+    {/* The race, moved here from Home (17 Dec 2026). The line that used to
+        close it is out for now (Stephen, 18 Dec 2026: it floated). */}
     <StageHero id="apply-hero" layout="center" bare {...applyHero}>
       <CrispRace />
-      <Reveal variant="up">
-        <p className="mt-16 text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-muted md:mt-24">
-          <span className="inline-block text-balance">{crispCompare.statementMuted}</span>{" "}
-          <b className="inline-block font-normal text-balance text-crisp-ink">{crispCompare.statement}</b>
-        </p>
-      </Reveal>
     </StageHero>
     <Why />
     <Changes />

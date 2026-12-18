@@ -104,9 +104,13 @@ const Row = ({
     className={`flex items-center gap-3 border-b border-crisp-rule px-4 py-3 ${tint} ${fresh ? "bg-crisp-accent-wash" : ""} ${hidden ? "opacity-0" : "opacity-100"}`}
   >
     <span
-      className={`grid size-9 shrink-0 place-items-center rounded-full text-crisp-label font-medium ${fresh ? "bg-crisp-accent text-crisp-action-ink" : "bg-crisp-wash text-crisp-muted"}`}
+      className={`relative grid size-9 shrink-0 place-items-center rounded-full text-crisp-label font-medium ${fresh ? "bg-crisp-accent text-crisp-action-ink" : "bg-crisp-wash text-crisp-muted"}`}
     >
       {person.initials}
+      {/* New, not yet opened: the scene's one orange mark. */}
+      {fresh ? (
+        <i className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-crisp-surface bg-crisp-highlight" />
+      ) : null}
     </span>
     <span className="min-w-0 flex-1">
       <span className="block truncate text-crisp-ui font-medium text-crisp-ink">{loose(person.name)}</span>

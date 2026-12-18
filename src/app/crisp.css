@@ -52,17 +52,35 @@
 
 :root {
   /* Colour */
-  --raw-crisp-ink: #041324; /* Playbook navy. 17.9:1 on the ground */
+  --raw-crisp-ink: #0e142b; /* Azure Mono's navy (18 Dec 2026). 17.6:1 on the ground. Was #041324 */
   --raw-crisp-grey: #5e6a7a; /* 5.6:1 on the ground, 5.1:1 on the band */
-  --raw-crisp-ground: #fcfeff;
-  --raw-crisp-band: #f0f2f7; /* the dashboard's own cool lilac-grey ground */
+  --raw-crisp-ground: #ffffff; /* pure white (Stephen, 18 Dec 2026): the theme's #fcfcfc read as off-white */
+  --raw-crisp-band: #f3f5fa; /* a cool grey with a little of the azure in it */
   --raw-crisp-white: #ffffff;
-  --raw-crisp-line: #dbe2e9;
+  --raw-crisp-line: #e2e5ec;
   /* 17 Dec 2026: the cobalt (#3268d8) is gone. It was a shade off
      SonicJobs' own (#2556d8), and it is not in the product: the Aplify
      dashboard runs on navy, a sky that leans to cyan, and violet. So the
      site now does too. Navy acts (buttons), sky points (links, highlights,
      what is active), violet is the outcome. */
+  /* 18 Dec 2026, A TRIAL (Stephen): the palette takes its lead from the
+     21st.dev theme "Azure Mono". One bright azure does the work the sky and
+     the violet did (buttons, links, what is active, the outcome), on the
+     theme's navy and near-white. Its orange is the highlight, and is used
+     sparingly, as a mark and never as type: at most one small mark in a
+     graphic, on the one thing to notice (a location dot, an unread dot,
+     the icon of the feature in play).
+     The website is now where the Aplify brand gets settled, so this no
+     longer follows the dashboard. The sky and violet below are kept, unused,
+     so the trial can be undone by repointing the roles. */
+  --raw-crisp-azure: #2e67ff; /* white on it 4.7:1; as text 4.6:1 on the ground */
+  --raw-crisp-azure-deep: #1f52e0; /* an azure button's hover */
+  --raw-crisp-azure-night: #16329f; /* the far end of the gradient: white on it 9.6:1 */
+  --raw-crisp-azure-light: #8fb0ff; /* the azure on the navy (dark scenes): 8.6:1 */
+  --raw-crisp-azure-wash: rgb(46 103 255 / 0.08);
+  --raw-crisp-orange: #f55f25; /* the theme's #ff6c35, a shade deeper for 3:1 on the ground. Marks only, never type */
+  --raw-crisp-black: #000000; /* behind every dark scene, in place of the navy (18 Dec 2026) */
+  --raw-crisp-black-raised: #0f0f0f; /* a card lifted off the black: a pop-up inside a dark scene */
   --raw-crisp-ink-soft: #1a2c44; /* navy, lifted: a navy button's hover */
   --raw-crisp-sky: #0879b8; /* the dashboard's deep sky: white on it 4.9:1, as text 4.9:1 on the ground */
   --raw-crisp-sky-wash: rgb(8 121 184 / 0.08);
@@ -71,9 +89,9 @@
   /* The two brand colours lightened to read on the navy (dark scenes): 10.9:1 and 7.2:1 on --raw-crisp-ink. */
   --raw-crisp-sky-light: #7dcdf5;
   --raw-crisp-violet-light: #a79df5;
-  --raw-crisp-ink-wash: rgb(4 19 36 / 0.04);
-  --raw-crisp-ink-wash-strong: rgb(4 19 36 / 0.08);
-  --raw-crisp-ground-veil: rgb(252 254 255 / 0.92); /* the sticky header */
+  --raw-crisp-ink-wash: rgb(14 20 43 / 0.04);
+  --raw-crisp-ink-wash-strong: rgb(14 20 43 / 0.08);
+  --raw-crisp-ground-veil: rgb(255 255 255 / 0.92); /* the sticky header */
 
   /* Type. Sizes are geometry, not a themeable role, so they bind straight
      off Tier 1, as the global scale does. */
@@ -190,42 +208,64 @@
   --crisp-band: var(--raw-crisp-band);
   --crisp-surface: var(--raw-crisp-white);
   --crisp-rule: var(--raw-crisp-line);
-  --crisp-action: var(--raw-crisp-ink);
-  --crisp-action-hover: var(--raw-crisp-ink-soft);
+  --crisp-action: var(--raw-crisp-azure);
+  --crisp-action-hover: var(--raw-crisp-azure-deep);
   --crisp-action-ink: var(--raw-crisp-white);
-  --crisp-accent: var(--raw-crisp-sky);
-  --crisp-accent-wash: var(--raw-crisp-sky-wash);
-  --crisp-outcome: var(--raw-crisp-violet);
-  --crisp-outcome-wash: var(--raw-crisp-violet-wash);
-  --crisp-accent-light: var(--raw-crisp-sky-light);
-  --crisp-outcome-light: var(--raw-crisp-violet-light);
+  --crisp-accent: var(--raw-crisp-azure);
+  --crisp-accent-wash: var(--raw-crisp-azure-wash);
+  --crisp-outcome: var(--raw-crisp-azure);
+  --crisp-outcome-wash: var(--raw-crisp-azure-wash);
+  --crisp-accent-light: var(--raw-crisp-azure-light);
+  --crisp-outcome-light: var(--raw-crisp-azure-light);
+  /* The highlight: orange, and rare. Marks only, never type (Stephen, 18 Dec 2026). */
+  --crisp-highlight: var(--raw-crisp-orange);
+  /* The ground of every dark scene: black, not the navy (Stephen, 18 Dec 2026). Text and small dark marks stay navy. */
+  --crisp-night: var(--raw-crisp-black);
+  --crisp-night-raised: var(--raw-crisp-black-raised);
   --crisp-wash: var(--raw-crisp-ink-wash);
   --crisp-wash-strong: var(--raw-crisp-ink-wash-strong);
   --crisp-veil: var(--raw-crisp-ground-veil);
   /* The gradient: blue into violet, the two brand colours meeting, with a
      short sky lead-in from the Playbook sweep. A fill, never type. */
-  --crisp-sweep: linear-gradient(115deg, var(--raw-color-sky), var(--raw-crisp-violet));
+  --crisp-sweep: linear-gradient(115deg, var(--raw-crisp-azure), var(--raw-crisp-azure-night));
   /* The same on stops that carry white type, and the dashboard's own
      button gradient: deep sky (4.9:1) into deep violet (6.69:1). */
+  /* 18 Dec 2026 (Stephen): no gradients on the big backgrounds. The proof
+     panels and the statement bands are solid azure (`bg-crisp-accent`), so
+     this one is no longer used on them. */
   --crisp-sweep-deep: linear-gradient(
     115deg,
-    var(--raw-crisp-sky),
-    var(--raw-color-violet-deep)
+    var(--raw-crisp-azure),
+    var(--raw-crisp-azure-night)
   );
   /* The faint light behind a full-screen overlay (Ask Aplify): the two
      brand washes, blue from the top left and violet from the top right,
      falling away to the ground. Barely there on purpose. */
   --crisp-glow:
-    radial-gradient(50% 55% at 20% 0%, var(--raw-crisp-sky-wash), transparent),
-    radial-gradient(50% 55% at 85% 5%, var(--raw-crisp-violet-wash), transparent);
+    radial-gradient(50% 55% at 20% 0%, var(--raw-crisp-azure-wash), transparent),
+    radial-gradient(50% 55% at 85% 5%, var(--raw-crisp-azure-wash), transparent);
   /* The chart line's two ends, for SVG stops. */
-  --crisp-line-start: var(--raw-crisp-sky);
-  --crisp-line-end: var(--raw-crisp-violet);
+  --crisp-line-start: var(--raw-crisp-azure);
+  --crisp-line-end: var(--raw-crisp-orange);
 
   background: var(--crisp-ground);
   color: var(--crisp-ink);
   font-family: var(--raw-font-sans);
   letter-spacing: var(--raw-crisp-tracking-body);
+}
+
+/* A dark scene shown light (18 Dec 2026): a page never leads with a dark
+   graphic, so a scene drawn for black is re-skinned where it sits in a hero.
+   The scene's own classes are untouched; the roles they read are swapped
+   for this subtree. What was light-on-black becomes navy-on-white, and the
+   lightened azure becomes the full azure with white type on it. */
+.crisp .crisp-scene-light {
+  --crisp-night: var(--raw-crisp-white);
+  --crisp-night-raised: var(--raw-crisp-white);
+  --crisp-ground: var(--raw-crisp-ink);
+  --crisp-ink: var(--raw-crisp-white);
+  --crisp-accent-light: var(--raw-crisp-azure);
+  --crisp-outcome-light: var(--raw-crisp-azure);
 }
 
 @theme inline {
@@ -244,6 +284,9 @@
   --color-crisp-accent-wash: var(--crisp-accent-wash);
   --color-crisp-outcome: var(--crisp-outcome);
   --color-crisp-outcome-wash: var(--crisp-outcome-wash);
+  --color-crisp-highlight: var(--crisp-highlight);
+  --color-crisp-night: var(--crisp-night);
+  --color-crisp-night-raised: var(--crisp-night-raised);
   --color-crisp-wash: var(--crisp-wash);
   --color-crisp-wash-strong: var(--crisp-wash-strong);
   --color-crisp-veil: var(--crisp-veil);

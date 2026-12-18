@@ -12,6 +12,7 @@
 
 import { Metadata, Viewport } from "next";
 
+import { isIndexingAllowed } from "@/lib/indexing";
 import { siteConfig } from "@/lib/site";
 
 interface MetadataProps {
@@ -70,10 +71,8 @@ export function generateMetadata({
     // No `icons` block: `app/icon.svg` and `app/apple-icon.tsx` are the source,
     // and an explicit entry here would override them rather than supplement.
     manifest: "/manifest.webmanifest",
-    robots: {
-      index: true,
-      follow: true,
-    },
+    // Off until the site is switched on for search: see `lib/indexing.ts`.
+    robots: isIndexingAllowed() ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

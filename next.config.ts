@@ -23,6 +23,20 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
+  // While the site is hidden from search, every response (pages, images, the
+  // share card, the API) says so. Same check as `src/lib/indexing.ts`.
+  async headers() {
+    const indexingAllowed =
+      process.env.VERCEL_ENV === "production" && process.env.ALLOW_INDEXING === "true";
+    if (indexingAllowed) return [];
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+
   // React Compiler (automatic memoisation) is an opt-in performance win.
   // It requires the `babel-plugin-react-compiler` dev dependency and routes
   // the build through Babel — enable once installed:

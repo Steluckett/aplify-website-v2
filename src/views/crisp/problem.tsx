@@ -68,11 +68,11 @@ const Chart = () => {
           ))}
           <path d={path} fill="none" stroke="url(#crisp-line)" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           <circle cx={x(0)} cy={y(chart.before.value)} r={5} fill="var(--crisp-muted)" />
-          <circle cx={x(1)} cy={y(chart.after.value)} r={5} fill="var(--crisp-outcome)" />
+          <circle cx={x(1)} cy={y(chart.after.value)} r={5} fill="var(--crisp-highlight)" />
           <text x={x(0)} y={y(chart.before.value) - 14} fontSize={13} fill="var(--crisp-muted)">
             {chart.before.value}% · {chart.before.label}
           </text>
-          <text x={x(1)} y={y(chart.after.value) - 14} fontSize={13} textAnchor="end" fill="var(--crisp-outcome)">
+          <text x={x(1)} y={y(chart.after.value) - 14} fontSize={13} textAnchor="end" fill="var(--crisp-ink)">
             {chart.after.value}% · {chart.after.label}
           </text>
         </svg>

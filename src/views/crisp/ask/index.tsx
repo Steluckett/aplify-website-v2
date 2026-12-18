@@ -62,7 +62,7 @@ export const AskButton = () => {
       onClick={open}
       className={`inline-flex h-9 items-center gap-2 rounded-full border border-crisp-rule px-3 text-crisp-small font-medium text-crisp-ink hover:border-crisp-ink sm:px-4 ${tint} ${ring}`}
     >
-      <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-accent" />
+      <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-highlight" />
       <span className="hidden sm:inline">{crispAsk.button}</span>
       <span className="sr-only sm:hidden">{crispAsk.button}</span>
     </button>
@@ -104,7 +104,7 @@ export const AskPanel = () => {
   const active = focused || text.length > 0 || state.kind !== "idle";
   const box = useSpring({
     width: active ? BOX.open : BOX.rest,
-    halo: active ? 0.55 : 0.2,
+    halo: active ? 0.3 : 0.1,
     config: { tension: 210, friction: 24 },
   });
 
@@ -154,7 +154,7 @@ export const AskPanel = () => {
         aria-label={crispAsk.title}
         style={{ opacity: style.opacity }}
         data-lenis-prevent
-        className="fixed inset-0 z-50 flex flex-col bg-crisp-ground bg-[image:var(--crisp-glow)]"
+        className="fixed inset-0 z-50 flex flex-col bg-crisp-ground"
       >
         {/* Three rows: the bar, the question box (pinned), and the part that
             scrolls. A long answer scrolls under the box, which stays put. */}
@@ -199,12 +199,12 @@ export const AskPanel = () => {
               <animated.span
                 aria-hidden
                 style={{ opacity: box.halo }}
-                className="absolute -inset-3 rounded-full bg-[image:var(--crisp-sweep)] blur-2xl"
+                className="absolute -inset-3 rounded-full bg-crisp-accent blur-2xl"
               />
               <span
                 className={`relative flex items-center gap-3 rounded-full border bg-crisp-surface py-2.5 pr-2.5 pl-6 ${tint} ${active ? "border-crisp-accent" : "border-crisp-rule"}`}
               >
-                <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-5 shrink-0 text-crisp-accent" />
+                <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-5 shrink-0 text-crisp-highlight" />
                 <input
                   ref={input}
                   value={text}

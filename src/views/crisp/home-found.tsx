@@ -181,7 +181,7 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
       ref={ref}
       role="img"
       aria-label={scene.label}
-      className="relative w-full overflow-hidden rounded-crisp-stage bg-crisp-ink text-crisp-ground"
+      className="relative w-full overflow-hidden rounded-crisp-stage bg-crisp-night text-crisp-ground"
     >
       {/* The work: one job, top to bottom. */}
       <animated.div
@@ -195,7 +195,7 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
       >
         <p className="flex shrink-0 items-center justify-between gap-3 text-crisp-small">
           <span className="flex items-center gap-2 font-medium">
-            <Sparkles strokeWidth={ICON_STROKE} className="size-4 text-crisp-accent-light" />
+            <Sparkles strokeWidth={ICON_STROKE} className="size-4 text-crisp-highlight" />
             {loose(scene.by)}
           </span>
           <span
@@ -304,9 +304,15 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
             {scene.result.marks.map((m) => (
               <span
                 key={m}
-                className="grid size-9 place-items-center rounded-full border border-crisp-ink bg-crisp-surface"
+                className="grid size-9 place-items-center rounded-full border border-crisp-ground/25 bg-crisp-night"
               >
-                <Image src={`/assets/marks/${m}.svg`} alt="" width={18} height={18} className="size-4.5 object-contain" />
+                <Image
+                  src={`/assets/marks/${m}.svg`}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className={`size-4.5 object-contain ${m === "openai" ? "invert" : ""}`}
+                />
               </span>
             ))}
           </span>
