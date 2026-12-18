@@ -53,13 +53,16 @@ const PRIMARY = `inline-flex h-12 items-center justify-center rounded-full bg-cr
 const SECONDARY = `inline-flex h-12 items-center justify-center rounded-full border border-crisp-rule bg-crisp-surface px-6 text-crisp-button font-medium text-crisp-ink hover:border-crisp-ink ${tint} ${ring}`;
 
 /* No focus ring: the halo behind the field is the focus treatment. */
-const FIELD = `h-16 w-full rounded-full border border-crisp-rule bg-crisp-surface px-7 text-crisp-body text-crisp-ink placeholder:text-crisp-muted focus:border-crisp-accent focus:outline-none ${tint}`;
+const FIELD = `h-14 w-full sm:h-16 rounded-full border border-crisp-rule bg-crisp-surface px-7 text-crisp-body text-crisp-ink placeholder:text-crisp-muted focus:border-crisp-accent focus:outline-none ${tint}`;
 
 const SLIDER =
   "block h-3 w-full cursor-grab appearance-none rounded-full focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crisp-action active:cursor-grabbing [&::-moz-range-thumb]:size-8 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-crisp-surface [&::-moz-range-thumb]:bg-crisp-action [&::-webkit-slider-thumb]:size-8 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-crisp-surface [&::-webkit-slider-thumb]:bg-crisp-action";
 
 const QUESTION = "text-crisp-feature leading-crisp-display font-normal tracking-crisp-display text-crisp-ink";
 const COPY = "max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted";
+/** A step's hint runs the width of the step (Stephen, 18 Dec 2026: the
+ *  narrow measure turned lines over early and cost screen height). */
+const HINT = "text-crisp-body leading-crisp-body text-crisp-muted";
 
 /** One element of a step's cascade: enters from below after `delay` ms. */
 const FlowIn = ({ delay, className, children }: { delay: number; className?: string; children: ReactNode }) => (
@@ -500,7 +503,7 @@ export const CrispBookDemo = () => {
             </div>
           ) : s === "volume" ? (
             <div className="mt-10">
-              <p className={COPY}>{content.volume.hint}</p>
+              <p className={HINT}>{content.volume.hint}</p>
               <div className="mt-8">
                 <BandSlider
                   value={hiresBand}
@@ -512,7 +515,7 @@ export const CrispBookDemo = () => {
             </div>
           ) : s === "team" ? (
             <div className="mt-10">
-              <p className={COPY}>{content.team.hint}</p>
+              <p className={HINT}>{content.team.hint}</p>
               <div className="mt-8">
                 <BandSlider
                   value={teamBand}
@@ -523,8 +526,8 @@ export const CrispBookDemo = () => {
               </div>
             </div>
           ) : (
-            <div className="mt-10">
-              <p className={COPY}>{content.agenda.hint}</p>
+            <div className="mt-6">
+              <p className={HINT}>{content.agenda.hint}</p>
               <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
                 {content.agenda.topics.map((topic) => {
                   const on = topics.includes(topic);
@@ -540,7 +543,7 @@ export const CrispBookDemo = () => {
                             : [...current, topic],
                         )
                       }
-                      className={`rounded-full border px-4 py-2.5 text-crisp-ui font-medium sm:px-5 sm:py-3 ${tint} ${ring} ${
+                      className={`rounded-full border px-4 py-2 text-crisp-ui font-medium sm:px-5 sm:py-3 ${tint} ${ring} ${
                         on
                           ? "border-crisp-ink bg-crisp-ink text-crisp-ground"
                           : "border-crisp-rule bg-crisp-surface text-crisp-ink hover:border-crisp-accent hover:text-crisp-accent"
@@ -551,41 +554,45 @@ export const CrispBookDemo = () => {
                   );
                 })}
               </div>
-              <label
-                className="mt-8 block text-crisp-small text-crisp-muted"
-                htmlFor="bd-ats"
-              >
-                {content.agenda.atsLabel}
-              </label>
-              {/* Free text on purpose: a dropdown of ATS vendors would name
-                  a dozen, and the site names none. */}
-              <div className="mt-2">
-              <GlowField>
-                <input
-                  id="bd-ats"
-                  type="text"
-                  value={ats}
-                  onChange={(event) => setAts(event.target.value)}
-                  placeholder={content.agenda.atsPlaceholder}
-                  className={FIELD}
-                />
-              </GlowField>
-              </div>
-              <label className="mt-6 block text-crisp-small text-crisp-muted" htmlFor="bd-note">
-                {content.agenda.noteLabel}
-              </label>
-              <div className="mt-2">
-                <GlowField>
-                  <input
-                    id="bd-note"
-                    type="text"
-                    maxLength={500}
-                    value={note}
-                    onChange={(event) => setNote(event.target.value)}
-                    placeholder={content.agenda.notePlaceholder}
-                    className={FIELD}
-                  />
-                </GlowField>
+              {/* The two optional lines share a row from `sm` up. */}
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-crisp-small text-crisp-muted" htmlFor="bd-ats">
+                    {content.agenda.atsLabel}
+                  </label>
+                  {/* Free text on purpose: a dropdown of ATS vendors would name
+                      a dozen, and the site names none. */}
+                  <div className="mt-2">
+                    <GlowField>
+                      <input
+                        id="bd-ats"
+                        type="text"
+                        value={ats}
+                        onChange={(event) => setAts(event.target.value)}
+                        placeholder={content.agenda.atsPlaceholder}
+                        className={FIELD}
+                      />
+                    </GlowField>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-crisp-small text-crisp-muted" htmlFor="bd-note">
+                    {content.agenda.noteLabel}
+                  </label>
+                  <div className="mt-2">
+                    <GlowField>
+                      <input
+                        id="bd-note"
+                        type="text"
+                        maxLength={500}
+                        value={note}
+                        onChange={(event) => setNote(event.target.value)}
+                        placeholder={content.agenda.notePlaceholder}
+                        className={FIELD}
+                      />
+                    </GlowField>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -641,7 +648,7 @@ export const CrispBookDemo = () => {
         style={overlayStyle}
         className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-crisp-ground"
       >
-        <Container className="relative flex min-h-dvh items-center py-24">
+        <Container className="relative flex min-h-dvh items-center pt-20 pb-10 md:py-24">
           {/* The bar floats over the top so it does not push the step down:
               progress and its label on the left, the way out on the right. */}
           <div className="absolute inset-x-0 top-0 z-10 flex h-crisp-header items-center justify-between gap-6">
@@ -673,7 +680,7 @@ export const CrispBookDemo = () => {
           </div>
 
           {stepT((stepStyle, s) => (
-            <animated.div style={stepStyle} className="mx-auto w-full max-w-2xl">
+            <animated.div style={stepStyle} className="mx-auto w-full max-w-3xl">
               {renderStep(s)}
             </animated.div>
           ))}

@@ -22,7 +22,10 @@ export const crispDemoForm = {
        ask for by name. "AI search" is the site's own phrase for being
        found through AI assistants; the trade's "GEO" is not widely known.
        The job boards are left out until it is confirmed which ones Aplify
-       feeds. The route only accepts topics from this list. */
+       feeds. Not here on Stephen's call the same day: campaign landing
+       pages (Aplify doesn't offer them) and Aplify Intelligence (part of
+       the product, not a product). The route only accepts topics from
+       this list. */
     topics: [
       "Aplify Apply",
       "The job search",
@@ -30,9 +33,7 @@ export const crispDemoForm = {
       "Showing up in AI search",
       "Talent pool",
       "The dashboard",
-      "Campaign landing pages",
       "Open days and events",
-      "Aplify Intelligence",
       "Your ATS, or going without one",
     ],
     /** One free line, so an enquiry can say what the buttons can't. */

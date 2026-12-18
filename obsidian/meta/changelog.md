@@ -10,12 +10,15 @@ This is a human-curated log — not a mirror of `git log`.
 
 ## 2026-12-18 (Book a demo: every product can be asked about)
 
-- The last step's topics now cover everything the site sells: added
-  "Showing up in AI search", "Talent pool", "Campaign landing pages" and
-  "Open days and events" (ten in all). The job boards wait on confirming
-  which ones Aplify feeds.
+- The last step's topics cover what the site sells (eight): added "Showing
+  up in AI search", "Talent pool" and "Open days and events". Not offered,
+  on Stephen's call: campaign landing pages (Aplify doesn't offer them) and
+  Aplify Intelligence (part of the product, not a product). The job boards
+  wait on confirming which ones Aplify feeds.
 - New optional line, "Anything else we should know?", sent in the email as
   "Anything else". `api/demo` accepts `note` (optional, 500 characters).
+- Wider and shorter: the step is `max-w-3xl`, hints run its full width, the
+  two optional fields share a row from `sm`, and phones get less padding.
 
 ## 2026-12-18 (Privacy notice, cookies and website terms)
 
