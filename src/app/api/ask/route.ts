@@ -47,10 +47,14 @@ type Answer = z.infer<typeof answerSchema>;
 const answerJsonSchema: Record<string, unknown> = { ...z.toJSONSchema(answerSchema) };
 delete answerJsonSchema.$schema;
 
-/** A small per-address limit. It lives in this server's memory, so it is a
- *  brake on one visitor hammering the box, not a hard quota across servers. */
+/** Not a limit on questions (Stephen, 18 Dec 2026: visitors are never to be
+ *  told they have asked too many). It is a brake on a script hammering the
+ *  route from one address: set far above anything a person typing can reach,
+ *  about one question every ten seconds for ten minutes. The spend cap on the
+ *  OpenAI project is the real ceiling. It lives in this server's memory, so
+ *  it is per server, not a quota across them. */
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_IN_WINDOW = 8;
+const MAX_IN_WINDOW = 60;
 const seen = new Map<string, number[]>();
 
 const allow = (who: string) => {
@@ -118,12 +122,9 @@ export const POST = handle(async (req) => {
   try {
     const completion = await client.chat.completions.create({
       model: OPENAI_MODEL,
-      // The answer is read off the knowledge, not worked out, so the model
-      // is told to think little. Timed 18 Dec 2026 on gpt-6.1-terra: about
-      // 4s at "low" against 6 to 9s at the default, and it still declined to
-      // name an ATS or promise what the knowledge doesn't say. A lighter
-      // model was faster again but named an ATS when asked about one.
-      reasoning_effort: "low",
+      // Left at the model's default thinking (Stephen, 18 Dec 2026). "low"
+      // roughly halved the wait (about 4s against 8) and was tried the same
+      // day; the fuller thinking was preferred for a page speaking as Aplify.
       // The rules and the knowledge never change between questions, so they
       // lead the request; the question is the only thing after them.
       messages: [

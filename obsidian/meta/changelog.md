@@ -12,9 +12,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 - `OPENAI_API_KEY` is set on Vercel production (its own key in the
   "Aplify website" OpenAI project); Ask Aplify answers on www.aplify.io.
-- `api/ask`: `reasoning_effort: "low"`. About 4s an answer, was 6 to 9s.
-  A lighter model (gpt-6-luna) was about 2s but named an ATS when asked
-  about one, so the model stays gpt-6.1-terra.
+- `api/ask`: `reasoning_effort: "low"` was tried (about 4s an answer
+  against 8) and reverted the same day on Stephen's call: default thinking.
+- `api/ask`: the per-address brake went from 8 to 60 questions in ten
+  minutes. Stephen: visitors are not to be limited. 8 was hit by testing.
 - Knowledge file no longer says the talent pool email is weekly (the page
   says jobs go out as they go live; still Stephen's to confirm).
 
