@@ -1,35 +1,35 @@
 import { ImageResponse } from "next/og";
 
-import { hero } from "@/data/content/site";
-import { ACCENT, SHARE, brandFonts, markDataUri } from "@/lib/brand";
+import { crispHero } from "@/data/content/crisp";
+import { SHARE, brandFonts, markDataUri } from "@/lib/brand";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "The recruitment experience candidates actually finish.";
+export const alt = crispHero.sentence;
 
 /**
- * Share card — the image Slack, LinkedIn, WhatsApp and a Google result show
+ * Share card: the image Slack, LinkedIn, WhatsApp and a Google result show
  * when the link is pasted. Never seen on the site itself.
  *
- * Built from the site's own parts: the mark, the headline exactly as the hero
- * sets it, the standfirst, and the accent ramp as a rule along the foot.
- * Nothing here is invented copy — every string comes from the same content
- * module the page renders, which is the point of importing `site.ts` rather
- * than restating anything. The card previously drew from `content/hero.ts`,
- * the dead build's copy, and so read "MORE CANDIDATES. LESS FRICTION." against
- * a live hero of "More candidates, less friction". Two sources meant two
- * headlines; one source cannot drift.
- *
- * The ground is the page's own, not the black of the dark-luxury build. A card
- * is a promise about what the reader is about to land on, and landing
- * somewhere that looks like a different company is the one thing it must not
- * do. Contrast measured on this ground: heading 16.55:1, body 7.09:1.
+ * Built from the Home hero's own parts (`crispHero`): the headline as the
+ * hero stacks it, with the first of its cycling phrases set in azure as the
+ * hero sets it, then the standfirst. One source, so the card cannot drift
+ * from the page. White ground and flat azure, as the site: no gradient.
  */
 export default async function OpenGraphImage() {
-  const [mark, fonts] = await Promise.all([
-    markDataUri(false, "dark"),
-    brandFonts(),
-  ]);
+  const [mark, fonts] = await Promise.all([markDataUri(false, "dark"), brandFonts()]);
+
+  /* `crispHero` is unwidowed for the page; Satori draws those no-break
+     spaces wide, and the card sets its own lines, so plain spaces here. */
+  const plain = (text: string) => text.replace(/\u00a0/g, " ");
+
+  const line = {
+    fontFamily: "Inter Display",
+    fontSize: 80,
+    lineHeight: 1.08,
+    letterSpacing: "-0.035em",
+    color: SHARE.heading,
+  } as const;
 
   return new ImageResponse(
     (
@@ -47,42 +47,28 @@ export default async function OpenGraphImage() {
         <img src={mark} width={132} height={44} alt="" />
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          {hero.lines.map((line) => (
-            <div
-              key={line}
-              style={{
-                fontFamily: "Inter Display",
-                fontSize: 84,
-                lineHeight: 1.06,
-                /* The page's display tracking. */
-                letterSpacing: "-0.035em",
-                color: SHARE.heading,
-              }}
-            >
-              {line}
-            </div>
-          ))}
+          <div style={line}>{plain(crispHero.lead)}</div>
+          <div style={line}>{plain(`${crispHero.stem} ${crispHero.prefix}`)}</div>
+          <div style={{ ...line, color: SHARE.accent }}>{plain(`${crispHero.words[0]}.`)}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontFamily: "Inter Text",
               fontSize: 24,
               lineHeight: 1.5,
-              maxWidth: 900,
+              maxWidth: 940,
               color: SHARE.body,
             }}
           >
-            {hero.standfirst}
+            <div>{plain(crispHero.standfirst)}</div>
+            {/* Its own line, so "No" never ends the line above alone. */}
+            <div style={{ color: SHARE.heading }}>{plain(crispHero.standfirstStrong)}</div>
           </div>
-          <div
-            style={{
-              height: 4,
-              width: "100%",
-              background: `linear-gradient(90deg, ${ACCENT.start} 0%, ${ACCENT.end} 100%)`,
-            }}
-          />
+          <div style={{ height: 4, width: "100%", background: SHARE.accent }} />
         </div>
       </div>
     ),

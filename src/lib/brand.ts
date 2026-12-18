@@ -13,24 +13,15 @@ import { join } from "node:path";
 const root = process.cwd();
 
 /**
- * The site's accent ramp — sky to violet, the same pair `globals.css` binds to
- * `--accent-start` / `--accent-end`. The card used to carry a cyan ramp left
- * over from the dark-luxury build; these are the live values.
- */
-export const ACCENT = {
-  start: "#0ea5e9",
-  end: "#5b4ee0",
-} as const;
-
-/**
- * Share-card palette, read off `globals.css` rather than picked: the page's
- * ground, its heading ink and its running-copy ink. Measured on this ground —
- * heading 16.55:1, body 7.09:1, both AAA.
+ * Share-card palette: the CRISP site's own raw values from `crisp.css`
+ * (`--raw-crisp-ground`, `-ink`, `-grey`, `-azure`). Flat colour only, as on
+ * the site: no ramp. Azure as type is 4.6:1 on white, fine at headline size.
  */
 export const SHARE = {
-  ground: "#eff1f6", // --raw-color-ground
-  heading: "#0c1220", // --raw-color-heading
-  body: "#4a515c", // --raw-color-body
+  ground: "#ffffff",
+  heading: "#0e142b",
+  body: "#5e6a7a",
+  accent: "#2e67ff",
 } as const;
 
 /**

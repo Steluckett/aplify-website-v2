@@ -8,6 +8,14 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Share card and description follow the CRISP hero)
+
+- `app/opengraph-image.tsx` now paints from `crispHero` (was the Aurora
+  `hero` in `content/site.ts`): "You got them this far. Don't lose them at
+  the job search.", the phrase in azure, white ground, a flat azure rule.
+- `lib/brand.ts`: `SHARE` is the CRISP raw values; the `ACCENT` ramp is gone.
+- `siteConfig.description` is the Home standfirst.
+
 ## 2026-12-18 (Logo: the dot is azure)
 
 - `public/aplify-dark.svg` and `aplify-light.svg`: the dot on the "i" is
