@@ -108,8 +108,9 @@ export const POST = handle(async (req) => {
   });
 
   if (!res.ok) {
-    // SendGrid's reason, for the server log only. Never the key.
-    console.error("[api/demo] SendGrid refused:", res.status, (await res.text()).slice(0, 300));
+    // SendGrid's reason and the from-address it was given, for the server
+    // log only. Never the key.
+    console.error("[api/demo] SendGrid refused:", res.status, `from=${DEMO_FROM_EMAIL}`, (await res.text()).slice(0, 300));
     throw new ApiError(502, "upstream_error", FAILED);
   }
 
