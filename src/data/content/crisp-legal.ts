@@ -16,6 +16,14 @@
  * If any of that changes (analytics added, enquiries stored, a new
  * supplier), these pages change with it.
  *
+ * PLANNED (Stephen, 18 Dec 2026): Google Tag Manager, deploying Meta and
+ * other pixels. Before those tags fire for anyone: the cookies page lists
+ * each cookie, the privacy notice names the new suppliers and purposes, the
+ * consent banner goes back (`<LazyCookie />` in `app/layout.tsx`, restyled
+ * to the CRISP site) and Tag Manager only fires non-essential tags after a
+ * yes. The pages and the banner ship in the same release as the tags, not
+ * after it.
+ *
  * NOT YET CONFIRMED BY STEPHEN, and written so the page is still true
  * without them:
  * - the company's registered name, number and address, and its ICO

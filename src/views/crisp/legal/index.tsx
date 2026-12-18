@@ -11,8 +11,8 @@ import { CrispShell } from "../shell";
  * drawn from `crisp-legal.ts`.
  *
  * Deliberately plain, but set with the rest of the site: the title, the date
- * and a contents list hold the left of the grid and stay put while the text
- * scrolls; the page's one-sentence summary leads the right in the site's
+ * and a contents list sit in a bordered card on the left of the grid (Stephen,
+ * 18 Dec 2026) that stays put while the text scrolls; the page's one-sentence summary leads the right in the site's
  * title type; sections follow under hairlines, with lists as ruled rows the
  * way the spec sheets are. No scenes and no motion: this is a page to read.
  */
@@ -48,7 +48,7 @@ export const CrispLegalView = ({ doc }: { doc: LegalDoc }) => (
     <article className="bg-crisp-ground pt-16 pb-crisp-section md:pt-24">
       <Container>
         <Grid className="gap-y-12">
-          <header className="col-span-12 self-start md:sticky md:top-24 md:col-span-4">
+          <header className="col-span-12 self-start rounded-crisp-card border border-crisp-rule p-6 md:sticky md:top-24 md:col-span-4 md:p-8">
             <p className="text-crisp-small font-medium tracking-crisp-caps text-crisp-accent uppercase">
               {legalCommon.eyebrow}
             </p>
@@ -59,7 +59,7 @@ export const CrispLegalView = ({ doc }: { doc: LegalDoc }) => (
               {legalCommon.updatedLabel} <time dateTime={legalCommon.updated.iso}>{legalCommon.updated.text}</time>
             </p>
 
-            <nav aria-label={legalCommon.contentsLabel} className="mt-12 hidden md:block">
+            <nav aria-label={legalCommon.contentsLabel} className="mt-8 hidden border-t border-crisp-rule pt-8 md:block">
               <p className="text-crisp-small font-medium text-crisp-ink">{legalCommon.contentsLabel}</p>
               <ol className="mt-4 flex flex-col gap-2.5">
                 {doc.sections.map((s) => (
