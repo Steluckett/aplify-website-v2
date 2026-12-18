@@ -7,7 +7,6 @@ import {
 } from "@/utils/seo/generate-page-metadata";
 import { getSiteStructuredData } from "@/utils/seo/structured-data";
 
-import { LazyCookie } from "@/components/common/Cookie";
 import { ReducedMotion } from "@/components/common/reduced-motion";
 import { ScrollLayout } from "@/layouts/scroll-layout";
 
@@ -49,7 +48,10 @@ export default function RootLayout({
         />
         <ScrollLayout>
           <ReducedMotion />
-          <LazyCookie />
+          {/* No cookie banner: the site sets no cookies and runs no analytics,
+              so there is nothing to consent to (see `/cookies`). The starter's
+              banner is still in `components/common/Cookie` for the day that
+              changes; mount `<LazyCookie />` here again then. */}
           {children}
         </ScrollLayout>
       </body>

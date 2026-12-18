@@ -7,8 +7,7 @@ import { Container, Grid } from "./primitives";
 
 /**
  * The footer on the 12-column grid: the mark and one line on four columns,
- * link columns on two each. An entry is a link once its page exists (Aplify
- * Apply so far) and plain text until then.
+ * link columns on two each. Every entry is a link: all the pages exist.
  */
 export const CrispFooter = () => (
   <footer className="border-t border-crisp-rule py-16">
@@ -28,16 +27,12 @@ export const CrispFooter = () => (
             <ul className="mt-4 flex flex-col gap-3">
               {col.links.map((l) => (
                 <li key={l.label} className="text-crisp-small text-crisp-muted">
-                  {"href" in l ? (
-                    <Link
-                      href={l.href}
-                      className="transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink"
-                    >
-                      {l.label}
-                    </Link>
-                  ) : (
-                    l.label
-                  )}
+                  <Link
+                    href={l.href}
+                    className="transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink"
+                  >
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -8,6 +8,22 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Privacy notice, cookies and website terms)
+
+- New `/privacy`, `/cookies`, `/terms`: one view (`views/crisp/legal`) drawn
+  from `data/content/crisp-legal.ts`. Title, date and a contents list stay
+  put on the left; the summary and ruled sections read on the right.
+- Copy written from an audit of the code: no cookies, no analytics, the
+  demo form emailed and not stored, Ask Aplify sent to OpenAI and not
+  stored, Vercel hosting. Company number, address, ICO number, a fixed
+  retention period, the privacy contact and governing law are NOT yet
+  confirmed by Stephen (see the note at the top of the content file).
+  Not reviewed by a lawyer.
+- The starter's cookie banner is no longer mounted (`app/layout.tsx`): it
+  claimed cookies and analytics the site does not have and linked to a
+  page that did not exist. The component stays for when that changes.
+- Footer: the three entries are links. Sitemap lists the three pages.
+
 ## 2026-12-18 (Phone menu)
 
 - New `views/crisp/nav-menu.tsx`: below `md` the header gains a round menu

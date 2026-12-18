@@ -664,13 +664,12 @@ export const crispFooter = unwidow({
     },
     {
       title: "Company",
-      /* An entry gets an href when its page exists; the rest are plain text. */
       links: [
         { label: "Book a demo", href: "/demo" },
         { label: "Security and GDPR", href: "/platform#security" },
-        { label: "Privacy notice" },
-        { label: "Cookies" },
-        { label: "Terms" },
+        { label: "Privacy notice", href: "/privacy" },
+        { label: "Cookies", href: "/cookies" },
+        { label: "Terms", href: "/terms" },
       ],
     },
   ],
