@@ -8,6 +8,18 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Phone menu)
+
+- New `views/crisp/nav-menu.tsx`: below `md` the header gains a round menu
+  button (two hairlines that cross into a close mark) and a full-height
+  sheet of the five pages, set large with a line on each, then Book a demo
+  and Ask Aplify. All motion is springs: the ground drops from under the
+  header (clip-path), rows trail in. A dialog while open (scroll locked,
+  Esc, Tab kept inside); closes on a link and at `md`.
+- `crispNav.links` gain a `note` each; `crispNav.menu` holds the labels.
+- Header on phones: logo, Book a demo, menu. Ask Aplify moves into the menu
+  below `sm`; the bar's Book a demo fades out while the menu is open.
+
 ## 2026-12-18 (Book a demo sends through SendGrid)
 
 - New `app/api/demo/route.ts`: checks the form's answers (zod; only the

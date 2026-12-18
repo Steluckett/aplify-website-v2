@@ -5,13 +5,15 @@ import { crispNav } from "@/data/content/crisp";
 
 import { AskButton } from "./ask";
 import { DemoButton } from "./demo-button";
+import { NavMenu } from "./nav-menu";
 import { Container } from "./primitives";
 
 /**
  * The sticky header: 64px, the ground at 92% with a blur. Measured off
  * SonicJobs, but with no hairline under it (Stephen, 15 Dec 2026). The links point at sections of this page for
  * now; they move to the four product pages once those are built. `current`
- * is the page's own path: its link is marked and set in ink.
+ * is the page's own path: its link is marked and set in ink. Below `md` the
+ * links give way to the menu button (`nav-menu.tsx`).
  */
 export const CrispNav = ({ current }: { current?: string }) => (
   <header className="sticky top-0 z-40 bg-crisp-veil backdrop-blur-md">
@@ -42,8 +44,17 @@ export const CrispNav = ({ current }: { current?: string }) => (
         </ul>
       </nav>
       <div className="ml-auto flex items-center gap-2">
-        <AskButton />
-        <DemoButton size="sm">{crispNav.cta}</DemoButton>
+        {/* On a phone Ask Aplify lives in the menu, so the bar keeps to the
+            logo, the demo and the menu button. */}
+        <div className="hidden sm:flex">
+          <AskButton />
+        </div>
+        {/* The open menu carries its own Book a demo, so the bar's steps
+            back while it is open: one call to action on screen, not two. */}
+        <div className="transition-opacity duration-[var(--duration-fast)] ease-entrance [header:has(button[aria-expanded=true])_&]:pointer-events-none [header:has(button[aria-expanded=true])_&]:opacity-0">
+          <DemoButton size="sm">{crispNav.cta}</DemoButton>
+        </div>
+        <NavMenu current={current} />
       </div>
     </Container>
   </header>

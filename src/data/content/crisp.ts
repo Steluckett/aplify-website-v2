@@ -38,14 +38,17 @@ const quote = (name: string) => {
 };
 
 export const crispNav = unwidow({
-  /* The five product pages, in the sitemap's order. The demo is the button. */
+  /* The five product pages, in the sitemap's order. The demo is the button.
+     `note` is the line under each in the phone menu: what the page is. */
   links: [
-    { label: "Aplify Apply", href: "/aplify-apply" },
-    { label: "Job search", href: "/job-search" },
-    { label: "Get found", href: "/get-found" },
-    { label: "Platform", href: "/platform" },
-    { label: "Talent pool", href: "/talent-pool" },
+    { label: "Aplify Apply", href: "/aplify-apply", note: "The application people finish" },
+    { label: "Job search", href: "/job-search", note: "A search people can use" },
+    { label: "Get found", href: "/get-found", note: "Google, AI search and the job boards" },
+    { label: "Platform", href: "/platform", note: "Jobs, applications and reports in one place" },
+    { label: "Talent pool", href: "/talent-pool", note: "The people who want to work for you" },
   ],
+  /** The phone menu's button and sheet, for screen readers. */
+  menu: { open: "Open menu", close: "Close menu", label: "Menu" },
   cta: "Book a demo",
 } as const);
 
