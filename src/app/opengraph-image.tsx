@@ -7,12 +7,16 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = crispHero.sentence;
 
+/** The card names the apply form (Stephen, 18 Dec 2026): the last of the
+ *  hero's cycling phrases, not the first. */
+const SHARE_PHRASE = crispHero.words[2];
+
 /**
  * Share card: the image Slack, LinkedIn, WhatsApp and a Google result show
  * when the link is pasted. Never seen on the site itself.
  *
  * Built from the Home hero's own parts (`crispHero`): the headline as the
- * hero stacks it, with the first of its cycling phrases set in azure as the
+ * hero stacks it, with one of its cycling phrases ("the apply form") set in azure as the
  * hero sets it, then the standfirst. One source, so the card cannot drift
  * from the page. White ground and flat azure, as the site: no gradient.
  */
@@ -49,7 +53,7 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={line}>{plain(crispHero.lead)}</div>
           <div style={line}>{plain(`${crispHero.stem} ${crispHero.prefix}`)}</div>
-          <div style={{ ...line, color: SHARE.accent }}>{plain(`${crispHero.words[0]}.`)}</div>
+          <div style={{ ...line, color: SHARE.accent }}>{plain(`${SHARE_PHRASE}.`)}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

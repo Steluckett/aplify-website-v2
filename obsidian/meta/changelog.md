@@ -12,7 +12,7 @@ This is a human-curated log — not a mirror of `git log`.
 
 - `app/opengraph-image.tsx` now paints from `crispHero` (was the Aurora
   `hero` in `content/site.ts`): "You got them this far. Don't lose them at
-  the job search.", the phrase in azure, white ground, a flat azure rule.
+  the apply form.", the phrase in azure, white ground, a flat azure rule.
 - `lib/brand.ts`: `SHARE` is the CRISP raw values; the `ACCENT` ramp is gone.
 - `siteConfig.description` is the Home standfirst.
 
