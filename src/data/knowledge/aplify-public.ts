@@ -257,8 +257,8 @@ Someone who is not right for today's job may be right for next month's.
 Every application and its thank-you email invite the person to stay in
 touch, and consent is recorded. They sign in with a one-time email link, no
 password. A CV fills the profile and they check it. They choose the kinds
-of work they want and where. A weekly email of new jobs near them never
-repeats a job. Recruiters search in plain words by skills and experience,
+of work they want and where. Emails of new jobs near them that fit never
+repeat a job. Recruiters search in plain words by skills and experience,
 filter by right to work, availability and driving licence, and can open a
 job to see people in the pool who fit it. Consent, do-not-contact and
 deletion are recorded and acted on.

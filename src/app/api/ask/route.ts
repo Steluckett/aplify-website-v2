@@ -118,6 +118,12 @@ export const POST = handle(async (req) => {
   try {
     const completion = await client.chat.completions.create({
       model: OPENAI_MODEL,
+      // The answer is read off the knowledge, not worked out, so the model
+      // is told to think little. Timed 18 Dec 2026 on gpt-6.1-terra: about
+      // 4s at "low" against 6 to 9s at the default, and it still declined to
+      // name an ATS or promise what the knowledge doesn't say. A lighter
+      // model was faster again but named an ATS when asked about one.
+      reasoning_effort: "low",
       // The rules and the knowledge never change between questions, so they
       // lead the request; the question is the only thing after them.
       messages: [

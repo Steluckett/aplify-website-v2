@@ -8,6 +8,16 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Ask Aplify: live, and faster)
+
+- `OPENAI_API_KEY` is set on Vercel production (its own key in the
+  "Aplify website" OpenAI project); Ask Aplify answers on www.aplify.io.
+- `api/ask`: `reasoning_effort: "low"`. About 4s an answer, was 6 to 9s.
+  A lighter model (gpt-6-luna) was about 2s but named an ATS when asked
+  about one, so the model stays gpt-6.1-terra.
+- Knowledge file no longer says the talent pool email is weekly (the page
+  says jobs go out as they go live; still Stephen's to confirm).
+
 ## 2026-12-18 (Share card and description follow the CRISP hero)
 
 - `app/opengraph-image.tsx` now paints from `crispHero` (was the Aurora
