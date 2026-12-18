@@ -8,6 +8,11 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Logo: the dot is azure)
+
+- `public/aplify-dark.svg` and `aplify-light.svg`: the dot on the "i" is
+  now azure `#2e67ff`, not the old cyan `#02dafd`. Lettering unchanged.
+
 ## 2026-12-18 (Favicon: the white mark on black)
 
 - `app/favicon.ico` (16/32/48), `app/icon.png` (512) and
