@@ -17,13 +17,26 @@ export const crispDemoForm = {
   failed: "We couldn't send that just now. Try again in a moment.",
   agenda: {
     ...bookDemo.agenda,
+    /* Everything the site sells, so anyone can ask about any or all of it
+       (Stephen, 18 Dec 2026): the five pages, plus the parts of them people
+       ask for by name. "AI search" is the site's own phrase for being
+       found through AI assistants; the trade's "GEO" is not widely known.
+       The job boards are left out until it is confirmed which ones Aplify
+       feeds. The route only accepts topics from this list. */
     topics: [
       "Aplify Apply",
       "The job search",
       "Getting found on Google",
+      "Showing up in AI search",
+      "Talent pool",
       "The dashboard",
+      "Campaign landing pages",
+      "Open days and events",
       "Aplify Intelligence",
       "Your ATS, or going without one",
     ],
+    /** One free line, so an enquiry can say what the buttons can't. */
+    noteLabel: "Anything else we should know? (optional)",
+    notePlaceholder: "A deadline, a problem to fix, a question",
   },
 } as const;

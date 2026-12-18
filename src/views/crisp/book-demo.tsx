@@ -204,6 +204,7 @@ export interface Enquiry {
   teamBand: number;
   topics: string[];
   ats: string;
+  note: string;
 }
 
 export const CrispBookDemo = () => {
@@ -217,6 +218,7 @@ export const CrispBookDemo = () => {
   const [teamBand, setTeamBand] = useState(1);
   const [topics, setTopics] = useState<string[]>([]);
   const [ats, setAts] = useState("");
+  const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   /** The field people never see; a script that fills everything fills it. */
@@ -235,7 +237,7 @@ export const CrispBookDemo = () => {
 
   const submit = async () => {
     if (sending) return;
-    const enquiry: Enquiry = { name, email, organisation, hiresBand, teamBand, topics, ats };
+    const enquiry: Enquiry = { name, email, organisation, hiresBand, teamBand, topics, ats, note };
     setError(null);
     setSending(true);
     try {
@@ -523,7 +525,7 @@ export const CrispBookDemo = () => {
           ) : (
             <div className="mt-10">
               <p className={COPY}>{content.agenda.hint}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
                 {content.agenda.topics.map((topic) => {
                   const on = topics.includes(topic);
                   return (
@@ -538,7 +540,7 @@ export const CrispBookDemo = () => {
                             : [...current, topic],
                         )
                       }
-                      className={`rounded-full border px-5 py-3 text-crisp-ui font-medium ${tint} ${ring} ${
+                      className={`rounded-full border px-4 py-2.5 text-crisp-ui font-medium sm:px-5 sm:py-3 ${tint} ${ring} ${
                         on
                           ? "border-crisp-ink bg-crisp-ink text-crisp-ground"
                           : "border-crisp-rule bg-crisp-surface text-crisp-ink hover:border-crisp-accent hover:text-crisp-accent"
@@ -568,6 +570,22 @@ export const CrispBookDemo = () => {
                   className={FIELD}
                 />
               </GlowField>
+              </div>
+              <label className="mt-6 block text-crisp-small text-crisp-muted" htmlFor="bd-note">
+                {content.agenda.noteLabel}
+              </label>
+              <div className="mt-2">
+                <GlowField>
+                  <input
+                    id="bd-note"
+                    type="text"
+                    maxLength={500}
+                    value={note}
+                    onChange={(event) => setNote(event.target.value)}
+                    placeholder={content.agenda.notePlaceholder}
+                    className={FIELD}
+                  />
+                </GlowField>
               </div>
             </div>
           )}

@@ -139,7 +139,7 @@ export const privacy: LegalDoc = {
       points: [
         {
           lead: "When you book a demo.",
-          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, and the applicant tracking system you use if you choose to tell us. The form sends these to our team by email so we can reply and arrange the demo. They are not stored on the website.",
+          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, the applicant tracking system you use if you choose to tell us, and anything else you add. The form sends these to our team by email so we can reply and arrange the demo. They are not stored on the website.",
         },
         {
           lead: "When you use Ask Aplify.",

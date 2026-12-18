@@ -8,6 +8,15 @@ updated: 2026-12-18
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-18 (Book a demo: every product can be asked about)
+
+- The last step's topics now cover everything the site sells: added
+  "Showing up in AI search", "Talent pool", "Campaign landing pages" and
+  "Open days and events" (ten in all). The job boards wait on confirming
+  which ones Aplify feeds.
+- New optional line, "Anything else we should know?", sent in the email as
+  "Anything else". `api/demo` accepts `note` (optional, 500 characters).
+
 ## 2026-12-18 (Privacy notice, cookies and website terms)
 
 - New `/privacy`, `/cookies`, `/terms`: one view (`views/crisp/legal`) drawn

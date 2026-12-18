@@ -28,6 +28,8 @@ const demoSchema = z.object({
   // Only the topics the form offers, so nothing else can be put in the email.
   topics: z.array(z.enum(crispDemoForm.agenda.topics)).max(crispDemoForm.agenda.topics.length),
   ats: z.string().trim().max(150),
+  /** The form's one free line. Optional, so an older page still posts. */
+  note: z.string().trim().max(500).optional(),
   /** A field people never see. A script that fills every field fills it. */
   website: z.string().max(200).optional(),
 });
@@ -74,6 +76,7 @@ export const POST = handle(async (req) => {
     ["Recruitment team", crispDemoForm.team.bands[input.teamBand]],
     ["Wants to see", input.topics.length ? input.topics.join(", ") : "Everything (none picked)"],
     ["ATS", input.ats || "Not given"],
+    ["Anything else", input.note || "Nothing added"],
   ];
 
   const { SENDGRID_API_KEY, DEMO_TO_EMAIL, DEMO_FROM_EMAIL } = getServerEnv();
