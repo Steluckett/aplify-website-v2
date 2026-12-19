@@ -118,14 +118,11 @@ export const searchViews = unwidow({
       { id: "grid", label: "Grid" },
       { id: "map", label: "Map" },
     ],
-    jobs: [
-      { title: "Support worker", place: "Headingley", min: "7 min" },
-      { title: "Night warehouse operative", place: "Holbeck", min: "11 min" },
-      { title: "Customer service adviser", place: "City centre", min: "13 min" },
-    ],
+    /* The jobs themselves are Home's (`crispSearchScene`), so this scene and
+       the hero's show the same results. */
     area: "Search this area",
     you: "You",
-    label: "Three jobs shown as a list, a grid or a map",
+    label: "The same jobs shown three ways: eight in a list, four in a grid, and four on a map",
   },
 } as const);
 

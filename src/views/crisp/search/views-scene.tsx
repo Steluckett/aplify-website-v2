@@ -2,6 +2,7 @@
 
 import { animated } from "@react-spring/web";
 
+import { crispSearchScene as home } from "@/data/content/crisp";
 import { searchViews } from "@/data/content/crisp-search";
 
 import { SceneFrame, Switch } from "../scene-frame";
@@ -9,8 +10,9 @@ import { useArrive } from "../use-arrive";
 import { loose, useTake } from "../use-take";
 
 /**
- * List, grid or map, as a dark scene: the same three jobs, shown each way
- * in turn. The switch at the top is the one a candidate has; the results
+ * List, grid or map, as a dark scene: the same jobs, shown each way in
+ * turn, in the numbers Home's search scene shows them (eight in the list,
+ * four in the grid, four on the map). The switch at the top is the one a candidate has; the results
  * under it arrive again each time, nearest first, and the camera pushes in
  * on the map.
  */
@@ -28,17 +30,32 @@ const FRAMES: readonly Frame[] = [
 ];
 const STILL = 0;
 
-/* Where the three jobs sit on the map, in its own units. */
+/* The jobs are Home's (Stephen, 19 Dec 2026: this scene showed three where
+   the Home one shows four in the grid and eight in the list, so the two read
+   as different products). Same jobs, same counts; this one stays dark. */
+const JOBS = home.jobs;
+const LIST = [...home.jobs, ...home.more];
+
+/* Where the four jobs sit on the map, in its own units. */
 const SPOTS = [
   { x: 250, y: 70 },
-  { x: 300, y: 215 },
-  { x: 340, y: 150 },
+  { x: 150, y: 225 },
+  { x: 320, y: 215 },
+  { x: 370, y: 140 },
 ] as const;
 
-const TIME = "shrink-0 rounded-full bg-crisp-accent-light px-3 py-1.5 text-crisp-small font-medium text-crisp-ink tabular-nums";
+/** The stand-in summary on each grid card: a few lines, a different length on each. */
+const SUMMARY = [
+  ["w-full", "w-11/12", "w-3/5"],
+  ["w-full", "w-4/5", "w-2/3"],
+  ["w-11/12", "w-full", "w-1/2"],
+  ["w-full", "w-full", "w-2/5"],
+] as const;
+
+const TIME = "shrink-0 rounded-full bg-crisp-accent-light px-2.5 py-1 text-crisp-small font-medium text-crisp-ink tabular-nums";
 
 const Results = ({ view, still }: { view: View; still: boolean }) => {
-  const trail = useArrive(scene.jobs.length, still);
+  const trail = useArrive(view === 0 ? LIST.length : JOBS.length, still);
   if (view === 2) {
     return (
       <div className="relative mt-5 min-h-0 flex-1 overflow-hidden rounded-crisp-card bg-crisp-ground/5">
@@ -50,7 +67,7 @@ const Results = ({ view, still }: { view: View; still: boolean }) => {
           <circle cx={120} cy={150} r={16} className="fill-crisp-highlight/30" />
           <circle cx={120} cy={150} r={6} className="fill-crisp-highlight" />
           {trail.map((style, i) => (
-            <animated.g key={scene.jobs[i].title} style={{ opacity: style.opacity }}>
+            <animated.g key={JOBS[i].title} style={{ opacity: style.opacity }}>
               <circle cx={SPOTS[i].x} cy={SPOTS[i].y} r={15} className={i ? "fill-crisp-ground" : "fill-crisp-accent-light"} />
               <text x={SPOTS[i].x} y={SPOTS[i].y + 5} textAnchor="middle" className="fill-crisp-ink text-crisp-small font-medium">
                 {i + 1}
@@ -60,34 +77,61 @@ const Results = ({ view, still }: { view: View; still: boolean }) => {
         </svg>
         <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-crisp-small bg-crisp-ground px-4 py-3 text-crisp-ink">
           <span className="truncate text-crisp-ui font-medium">
-            1 · {loose(scene.jobs[0].title)}, {scene.jobs[0].place}
+            1 · {loose(JOBS[0].title)}, {JOBS[0].place}
           </span>
-          <span className={TIME}>{loose(scene.jobs[0].min)}</span>
+          <span className={TIME}>{loose(JOBS[0].min)}</span>
         </span>
       </div>
     );
   }
+
+  if (view === 1)
+    return (
+      <ul className="mt-5 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-3">
+        {trail.map((style, i) => {
+          const j = JOBS[i];
+          return (
+            <animated.li
+              key={j.title}
+              style={style}
+              className="flex min-w-0 flex-col rounded-crisp-card border border-crisp-ground/15 bg-crisp-ground/5 p-4"
+            >
+              <span>
+                {/* The travel time first: it is what people look for. */}
+                <span className={`inline-flex ${TIME}`}>{loose(j.min)}</span>
+                <span className="mt-2.5 block text-crisp-ui font-medium">{loose(j.title)}</span>
+                <span className="mt-1 block text-crisp-small text-crisp-ground/60">{j.place}</span>
+                <span className="mt-1 block text-crisp-small font-medium tabular-nums">{loose(j.pay)}</span>
+                {/* The short summary each card carries, as lines of stand-in
+                    text. Not on a phone: the cards there have no room for it. */}
+                <span className="mt-4 hidden flex-col gap-1.5 sm:flex">
+                  {SUMMARY[i % SUMMARY.length].map((w, n) => (
+                    <i key={n} className={`block h-1.5 rounded-full bg-crisp-ground/15 ${w}`} />
+                  ))}
+                </span>
+              </span>
+            </animated.li>
+          );
+        })}
+      </ul>
+    );
+
+  /* The list is the compact view: twice as many jobs in the same space. */
   return (
-    <ul className={`mt-5 ${view === 1 ? "grid grid-cols-2 gap-3" : ""}`}>
+    <ul className="mt-5 flex min-h-0 flex-1 flex-col">
       {trail.map((style, i) => {
-        const j = scene.jobs[i];
-        return view === 1 ? (
+        const j = LIST[i];
+        return (
           <animated.li
             key={j.title}
             style={style}
-            className="flex min-h-36 flex-col justify-between gap-6 rounded-crisp-card border border-crisp-ground/15 bg-crisp-ground/5 p-4 last:col-span-2 last:min-h-0"
+            className={`flex-1 items-center justify-between gap-4 border-crisp-ground/15 not-first:border-t ${i > 5 ? "hidden sm:flex" : "flex"}`}
           >
-            <span className="text-crisp-button font-medium">{loose(j.title)}</span>
-            <span className="flex items-center justify-between gap-2 text-crisp-small text-crisp-ground/60">
-              {j.place}
-              <span className={TIME}>{loose(j.min)}</span>
-            </span>
-          </animated.li>
-        ) : (
-          <animated.li key={j.title} style={style} className="flex items-center justify-between gap-4 border-b border-crisp-ground/15 py-5">
             <span className="min-w-0">
-              <span className="block truncate text-crisp-button font-medium">{loose(j.title)}</span>
-              <span className="mt-0.5 block text-crisp-small text-crisp-ground/60">{j.place}</span>
+              <span className="block truncate text-crisp-ui font-medium">{loose(j.title)}</span>
+              <span className="block truncate text-crisp-small text-crisp-ground/60">
+                {j.place} · <span className="text-crisp-ground tabular-nums">{loose(j.pay)}</span>
+              </span>
             </span>
             <span className={TIME}>{loose(j.min)}</span>
           </animated.li>

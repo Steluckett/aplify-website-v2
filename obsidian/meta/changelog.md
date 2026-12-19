@@ -8,6 +8,13 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Job search: list, grid and map shows Home's results)
+
+- `search/views-scene.tsx` showed three jobs each way; Home's search scene
+  shows eight in the list and four in the grid and on the map. It now uses
+  Home's jobs (`crispSearchScene`) in the same numbers, with pay and the
+  summary lines on the grid cards. Still the dark scene.
+
 ## 2026-12-19 (Aplify Intelligence page: second pass)
 
 - Hero scene now runs on a camera, as Home's do: it pushes in and follows
