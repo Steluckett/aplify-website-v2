@@ -9,18 +9,22 @@ import { ICON_STROKE } from "../primitives";
 import { loose, TINT, useTake } from "../use-take";
 
 /**
- * The hero's scene: one job, put right a line at a time, on a camera that
- * goes in close (Stephen, 19 Dec 2026: it read as a grid of text; go right
- * in on a line, pan across it, and give the pieces some substance).
+ * The hero's scene: one job, put right a line at a time.
  *
- * Every field is a row of two pieces across the full width: what the feed
- * held, as a black slip of mono text, and what it became, as a white card.
+ * Every field is a row of two pieces: what the feed held, as a black slip
+ * of mono text, and what it became, as a white card, with a round mark
+ * between them (Stephen, 19 Dec 2026: the first cut read as a grid of text).
  *
  *   1. wide: the whole job as it arrived, nine black slips down the left
- *   2. the camera goes in on the first slip, close enough that only a
- *      couple of rows are in view, then pans across to the right as that
- *      row's card arrives. Down a row, and again.
+ *   2. the camera eases in a little and follows down, a row at a time: the
+ *      row holds its strength while the others step back, and its card
+ *      arrives
  *   3. it pulls back: nine slips, nine cards
+ *
+ * A cut that went in to 2.6x and panned across every row was tried the
+ * same day and was dizzying. This keeps that cut's pieces and the first
+ * cut's calm: a gentle push, and movement in one direction only. The
+ * drawing is inset at the sides so the push never crops a row.
  *
  * The count is not in the drawing. It rides in the corner of the stage as
  * a small notice, so it is there however close the camera is.
@@ -32,43 +36,39 @@ import { loose, TINT, useTake } from "../use-take";
 const FIELDS = intelHero.fields;
 const ROWS = FIELDS.length;
 
-type Frame = { row: number; side: "wide" | "raw" | "clean" | "done"; ms: number };
+type Frame = { row: number; side: "wide" | "row" | "done"; ms: number };
 const FRAMES: readonly Frame[] = [
   { row: -1, side: "wide", ms: 1600 },
-  ...FIELDS.flatMap((_, i): Frame[] => [
-    { row: i, side: "raw", ms: i === 0 ? 1200 : 700 },
-    { row: i, side: "clean", ms: 950 },
-  ]),
+  ...FIELDS.map((_, i): Frame => ({ row: i, side: "row", ms: i === 0 ? 1400 : 1000 })),
   { row: ROWS, side: "done", ms: 4800 },
 ];
 const STILL = FRAMES.length - 1;
 
-/** How close the camera goes. At this, under four rows and under half the width are in view. */
-const CLOSE = 2.6;
+/** How far the camera eases in. Gentle: the whole width of a row stays in view. */
+const CLOSE = 1.2;
 /* The drawing is a grid of equal rows: a row of column labels, then the
    fields, then one empty row the count's notice sits over. So a row's
-   middle, as a share of the height, is exact. Across, the slip and the
-   card have their middles here, as shares of the width. */
+   middle, as a share of the height, is exact. */
 const GRID_ROWS = ROWS + 2;
 const rowAt = (row: number) => (row + 1.5) / GRID_ROWS;
-const SLIP_AT = 0.2;
-const CARD_AT = 0.8;
+const INSET = `${((1 - 1 / CLOSE) / 2) * 100}%`;
 /** The pan that puts a point at the middle of the stage, kept inside the drawing's edges. */
 const pan = (at: number) => Math.max((1 - CLOSE) * 100, Math.min(0, (0.5 - CLOSE * at) * 100));
 
 export const FieldsScene = () => {
   const { ref, index, reduced } = useTake(FRAMES, STILL);
   const frame = FRAMES[index];
-  const close = frame.side === "raw" || frame.side === "clean";
+  const close = frame.side === "row";
   /** How many fields have been put right. */
-  const fixed = frame.side === "done" ? ROWS : frame.side === "clean" ? frame.row + 1 : Math.max(0, frame.row);
+  const fixed = frame.side === "done" ? ROWS : close ? frame.row + 1 : 0;
 
   const camera = useSpring({
     scale: close ? CLOSE : 1,
-    x: close ? pan(frame.side === "raw" ? SLIP_AT : CARD_AT) : 0,
+    /* Across, it holds the middle; only the height moves, a row at a time. */
+    x: close ? pan(0.5) : 0,
     y: close ? pan(rowAt(frame.row)) : 0,
     immediate: reduced,
-    config: { tension: 110, friction: 24 },
+    config: { tension: 90, friction: 26 },
   });
   const bar = useSpring({ p: fixed / ROWS, immediate: reduced, config: { tension: 170, friction: 26 } });
   const cards = useSprings(
@@ -85,8 +85,10 @@ export const FieldsScene = () => {
     >
       <animated.div
         aria-hidden
-        className="grid h-140 origin-top-left px-3 py-2 md:h-176 md:px-8 md:py-4"
+        className="grid h-140 origin-top-left py-2 md:h-176 md:py-4"
         style={{
+          /* Inset by exactly what the push takes off each side, so no row is cropped. */
+          paddingInline: INSET,
           gridTemplateRows: `repeat(${GRID_ROWS}, minmax(0, 1fr))`,
           scale: camera.scale,
           x: camera.x.to((v) => `${v}%`),
@@ -106,7 +108,7 @@ export const FieldsScene = () => {
           return (
             <div
               key={f.field}
-              className={`grid grid-cols-12 items-stretch gap-x-2 py-1 md:gap-x-4 md:py-1.5 ${TINT} ${close && !now ? "opacity-35" : ""}`}
+              className={`grid grid-cols-12 items-stretch gap-x-2 py-1 md:gap-x-4 md:py-1.5 ${TINT} ${close && !now ? "opacity-50" : ""}`}
             >
               {/* What the feed held: a black slip, or a dashed gap where it held nothing. */}
               <div

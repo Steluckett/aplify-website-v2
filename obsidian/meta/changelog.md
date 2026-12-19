@@ -16,6 +16,10 @@ This is a human-curated log — not a mirror of `git log`.
   white card of what it became, with a round hand-over mark between. The
   camera goes in to 2.6x on a slip, pans across to the card as it arrives,
   then down a row. Rows out of focus dim.
+- Same day, calmed: the 2.6x pan across every row was dizzying (Stephen).
+  The pieces stay; the camera now eases in to 1.2x and only follows down,
+  a row at a time. The drawing is inset at the sides by what the push
+  takes off, so no row is cropped.
 - The count is a dark pill in the stage's corner, outside the camera, so
   it stays in view. The drawing is a grid of equal rows, so the column
   labels sit exactly over the pieces and the camera's aim is exact.
