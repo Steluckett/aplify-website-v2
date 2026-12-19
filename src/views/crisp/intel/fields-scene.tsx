@@ -21,8 +21,9 @@ import { loose, TINT, useTake } from "../use-take";
  *      became arrives as a white card. A light tick is left behind.
  *   3. the reader is done: a quiet sheet on the left, nine cards on the right
  *
- * So the left never competes: it is grey on grey until it is being read.
- * The cards are the only white, and the only ink, on the stage.
+ * So the left never competes: it is grey on a grey sheet until it is being
+ * read. The stage itself is white (Stephen, same day: he preferred it to a
+ * grey one); the cards are outlined on it and carry the only ink.
  *
  * The camera eases in a little and follows the reader down. (A cut that
  * went in to 2.6x and panned across every row was tried the same day and
@@ -94,7 +95,7 @@ export const FieldsScene = () => {
       ref={ref}
       role="img"
       aria-label={intelHero.label}
-      className="relative w-full overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-band"
+      className="relative w-full overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface"
     >
       <animated.div
         aria-hidden
@@ -118,7 +119,7 @@ export const FieldsScene = () => {
 
         {/* The feed, as one sheet behind its nine lines. */}
         <div
-          className="col-span-5 col-start-1 rounded-crisp-card border border-crisp-rule bg-crisp-wash"
+          className="col-span-5 col-start-1 rounded-crisp-card bg-crisp-band"
           style={{ gridRow: `2 / span ${ROWS}` }}
         />
 
