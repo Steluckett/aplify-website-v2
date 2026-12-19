@@ -6,6 +6,12 @@
  */
 import { publicEnv } from "@/env";
 
+/* A site that is switched on for search must know its own address, or its
+   canonicals, sitemap and structured data all point at localhost. */
+if (process.env.ALLOW_INDEXING === "true" && process.env.VERCEL_ENV === "production" && !publicEnv.NEXT_PUBLIC_SITE_URL) {
+  throw new Error("ALLOW_INDEXING is true but NEXT_PUBLIC_SITE_URL is not set.");
+}
+
 export const siteConfig = {
   name: "Aplify",
   /**
@@ -17,7 +23,7 @@ export const siteConfig = {
    * a high bounce rate.
    */
   description:
-    "Aplify sits between your jobs and the people looking for them: a job search that works like the apps on their phone, and an application they actually finish. No account. No redirect.",
+    "A job search that works like the apps on people's phones, and an application they finish. On your own careers site, with your ATS or without one.",
   /**
    * Public origin, no trailing slash. Drives canonical URLs, OG tags, the
    * sitemap, and JSON-LD. **Set `NEXT_PUBLIC_SITE_URL` per environment** — the
@@ -37,6 +43,6 @@ export const siteConfig = {
    */
   twitterHandle: undefined as string | undefined,
   author: "Aplify",
-  /** Browser theme-color (address bar / PWA). Matches `--background`. */
-  themeColor: "#000000",
+  /** Browser theme-color (address bar / PWA). The CRISP site's white ground. */
+  themeColor: "#ffffff",
 } as const;

@@ -82,8 +82,11 @@ export const foundClean = unwidow({
 export const foundGuard = unwidow({
   eyebrow: "Aplify Intelligence",
   heading: "Nobody ever applied for a bullet point.",
-  copy: "So it rewrites the advert to be found and read. It works on the advert's words, never its facts, and never on people.",
+  /* "and never on people" came out (19 Dec 2026): in the talent pool it
+     does read CVs, and says so. The whole story now has its own page. */
+  copy: "So it rewrites the advert to be found and read. It works on the advert's words, never its facts.",
   rules: ["Never adds a duty", "Never adds a benefit", "Never adds a requirement"],
+  link: { label: "See everything Aplify Intelligence puts right", href: "/aplify-intelligence" },
 } as const);
 
 export const foundImport = unwidow({

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { searchMeta } from "@/data/content/crisp-search";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispSearchView } from "@/views/crisp/search";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function JobSearch() {
-  return <CrispSearchView />;
+  return (
+    <>
+      <PageJsonLd title="Job search" description={searchMeta.description} path={searchMeta.path} />
+      <CrispSearchView />
+    </>
+  );
 }

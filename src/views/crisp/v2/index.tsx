@@ -1,4 +1,5 @@
 import { CrispChapters } from "../chapters";
+import { CrispIntelBand } from "../home-intel";
 import { CrispLogoMarquee } from "../logo-marquee";
 import { CrispOverview } from "../overview";
 import { CrispProblem } from "../problem";
@@ -25,6 +26,8 @@ export const CrispHomeV2View = () => (
         problem was about the application alone, and now leads Aplify Apply. */}
     <CrispProblem />
     <CrispOverview />
+    {/* What the five chapters stand on, said once before them. */}
+    <CrispIntelBand />
     <CrispChapters />
     <CrispProof />
     <CrispAts />

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { platformMeta } from "@/data/content/crisp-platform";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispPlatformView } from "@/views/crisp/platform";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Platform() {
-  return <CrispPlatformView />;
+  return (
+    <>
+      <PageJsonLd title="Platform" description={platformMeta.description} path={platformMeta.path} />
+      <CrispPlatformView />
+    </>
+  );
 }

@@ -10,10 +10,9 @@ const PAGES = ["/aplify-apply", "/job-search", "/get-found", "/platform", "/tale
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: siteConfig.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: siteConfig.url, changeFrequency: "monthly", priority: 1 },
     ...PAGES.map((path) => ({
       url: `${siteConfig.url}${path}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

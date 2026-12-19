@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { siteConfig } from "@/lib/site";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispHomeV2View } from "@/views/crisp/v2";
@@ -18,8 +20,14 @@ export const metadata: Metadata = buildMetadata({
   /* Hyphen separator, Stephen's call 2026-08-28: a site-name separator is not
    * exempt from the no-em-dash rule (ADR-0032). */
   title: `${siteConfig.name} - ${headline}`,
+  url: "/",
 });
 
 export default function Home() {
-  return <CrispHomeV2View />;
+  return (
+    <>
+      <PageJsonLd title={siteConfig.name} description={siteConfig.description} path="/" />
+      <CrispHomeV2View />
+    </>
+  );
 }

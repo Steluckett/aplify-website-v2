@@ -207,7 +207,9 @@ export const StageHero = ({
   const headline = (
     <>
       <Sentences>{lead}</Sentences>
-      {accent ? <span className="block text-crisp-accent">{accent}</span> : null}
+      {/* The space is for readers that ignore the line break: without it a
+          crawler reads "start" and "with" as one word. */}
+      {accent ? <> <span className="block text-crisp-accent">{accent}</span></> : null}
     </>
   );
   const h1 = "max-w-crisp-measure-head text-crisp-display leading-crisp-display font-normal tracking-crisp-display text-crisp-ink";

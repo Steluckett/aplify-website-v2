@@ -18,7 +18,9 @@ import { siteConfig } from "@/lib/site";
 interface MetadataProps {
   title?: string;
   description?: string;
-  /** Canonical path (e.g. `/about`) or absolute URL for this page. */
+  /** Canonical path (e.g. `/about`) or absolute URL for this page. Leave it
+   *  out and the page has no canonical: right for the layout's defaults,
+   *  which the 404 page inherits, and wrong for any real page. */
   url?: string;
   /** Open Graph / Twitter image — path under `public/` or absolute URL. */
   ogImage?: string;
@@ -30,43 +32,47 @@ interface MetadataProps {
 export function generateMetadata({
   title = siteConfig.name,
   description = siteConfig.description,
-  url = "/",
+  url,
   ogImage = siteConfig.ogImage,
   twitterHandle = siteConfig.twitterHandle,
   author = siteConfig.author,
   siteName = siteConfig.name,
 }: MetadataProps = {}): Metadata {
+  /* Every page's browser title ends in the brand, once. */
+  const fullTitle = title.includes(siteName) ? title : `${title} - ${siteName}`;
+  /* A page that sets its own `openGraph` replaces the root's, share image
+     and all, so the generated card is named here or inner pages have none. */
+  const shareImage = ogImage ?? "/opengraph-image";
+
   return {
     // Resolves every relative URL below to an absolute one.
     metadataBase: new URL(siteConfig.url),
-    title,
+    title: fullTitle,
     description,
     authors: [{ name: author }],
     creator: author,
     publisher: author,
-    alternates: {
-      canonical: url,
-    },
+    ...(url ? { alternates: { canonical: url } } : {}),
     openGraph: {
-      title,
+      title: fullTitle,
       description,
-      url,
+      ...(url ? { url } : {}),
       siteName,
       // Omitted on purpose when there is no override: `app/opengraph-image.tsx`
       // generates the card and Next emits the tags for it, at the right size.
       // An explicit `images` here would replace that, not add to it.
-      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
-      locale: "en_US",
+      images: [{ url: shareImage, width: 1200, height: 630 }],
+      locale: "en_GB",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       // Omitted rather than guessed: an `@handle` nobody owns here credits a
       // stranger on every share (see `siteConfig.twitterHandle`).
       ...(twitterHandle ? { site: twitterHandle, creator: twitterHandle } : {}),
-      ...(ogImage ? { images: [ogImage] } : {}),
+      images: [shareImage],
     },
     // No `icons` block: `app/icon.png` and `app/apple-icon.png` are the source,
     // and an explicit entry here would override them rather than supplement.

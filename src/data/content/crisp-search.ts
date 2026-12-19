@@ -51,7 +51,7 @@ export const searchProblem = unwidow({
   eyebrow: "The first question",
   heading: "How far is it? Most careers sites can't say.",
   problem:
-    "A careers site's own search is usually the ATS's: a keyword box that can't find the job, or finds it three times under three titles. Most people looking for care and frontline work are on a phone and need a job near home. Job boards answer that better, so you pay a board to send people back to your own vacancies.",
+    "A careers site's own search is usually the ATS's: a keyword box that can't find the job, or finds it three times under three titles. Most people looking for frontline work are on a phone and need a job near home. Job boards answer that better, so you pay a board to send people back to your own vacancies.",
   points: [
     {
       lead: "Search by job and place.",
@@ -74,17 +74,17 @@ export const searchProblem = unwidow({
     label: "The same search, on the ATS and with Aplify",
     before: {
       label: "The ATS search",
-      query: "support worker",
-      rows: ["Support Wkr (Nights) REF 0412", "SUPPORT WORKER - HDGLY", "Support Worker Headingley x3"],
+      query: "delivery driver",
+      rows: ["Delivery Drvr (Days) REF 0412", "DELIVERY DRIVER - HNSLT", "Delivery Driver Hunslet x3"],
       foot: "Three results, one job. No idea how far.",
     },
     after: {
       label: "With Aplify",
-      what: "Support worker",
+      what: "Delivery driver",
       where: "Kirkstall, Leeds",
       rows: [
-        { title: "Support worker", place: "Headingley", miles: "1.4 miles", min: "7 min" },
-        { title: "Night support worker", place: "Holbeck", miles: "3.1 miles", min: "11 min" },
+        { title: "Delivery driver", place: "Burley", miles: "1.4 miles", min: "7 min" },
+        { title: "Delivery driver", place: "Hunslet", miles: "4.2 miles", min: "17 min" },
       ],
       foot: "Nearest first",
     },
@@ -147,17 +147,17 @@ export const searchClosed = unwidow({
     },
   ],
   page: {
-    address: "yourcareers.co.uk/jobs/night-support-worker",
+    address: "yourcareers.co.uk/jobs/kitchen-assistant",
     open: "Open for applications",
     apply: "Apply",
     status: "This job has closed",
-    title: "Night support worker",
-    place: "Holbeck, Leeds",
+    title: "Kitchen assistant",
+    place: "Burley, Leeds",
     cta: "See current jobs",
     nextLabel: "Open now, nearby",
     next: [
+      { title: "Chef de partie", place: "City centre" },
       { title: "Support worker", place: "Headingley" },
-      { title: "Night care assistant", place: "Holbeck" },
     ],
     label: "A closed job's page, saying it has closed and offering the jobs open now",
   },
@@ -191,7 +191,7 @@ export const searchCampaign = unwidow({
       label: "The landing page",
       title: "Night shifts in Leeds",
       count: "12 jobs open now",
-      jobs: ["Night warehouse operative", "Night support worker", "Night care assistant"],
+      jobs: ["Night warehouse operative", "Night support worker", "Night security officer"],
       note: { lead: "Always current.", text: "Jobs appear and come down on their own." },
     },
     applied: {
@@ -207,23 +207,24 @@ export const searchCampaign = unwidow({
 
 export const searchPages = unwidow({
   eyebrow: "Every page sells its own jobs",
-  heading: "Nursing page, nursing jobs. Care home page, that home's vacancies.",
+  /* Not care-only (19 Dec 2026): the site must read as any employer's. */
+  heading: "Drivers' page, driving jobs. Store page, that store's vacancies.",
   copy: "Each page on your site lists its own live vacancies, in your colours, fonts and buttons, without anyone updating it.",
   tabsLabel: "Kinds of page",
   tabs: [
     {
       id: "service",
       label: "A service page",
-      address: "yourcareers.co.uk/nursing",
-      strip: "Nursing jobs",
-      jobs: ["Registered nurse, nights", "Clinical lead", "Nursing associate"],
+      address: "yourcareers.co.uk/drivers",
+      strip: "Driving jobs",
+      jobs: ["HGV driver, nights", "Van driver", "Transport planner"],
     },
     {
       id: "place",
       label: "A location page",
-      address: "yourcareers.co.uk/homes/headingley",
-      strip: "Jobs at this home",
-      jobs: ["Support worker", "Activities coordinator", "Kitchen assistant"],
+      address: "yourcareers.co.uk/stores/headingley",
+      strip: "Jobs at this store",
+      jobs: ["Shop assistant", "Team leader", "Stockroom assistant"],
     },
     {
       id: "home",
@@ -235,7 +236,7 @@ export const searchPages = unwidow({
   ],
   searchCta: "Search",
   label:
-    "Three pages of one careers site in turn: a nursing page listing nursing jobs, a care home's page listing that home's vacancies, and the homepage with the search",
+    "Three pages of one careers site in turn: a drivers' page listing driving jobs, a store's page listing that store's vacancies, and the homepage with the search",
 } as const);
 
 export const searchEvents = unwidow({

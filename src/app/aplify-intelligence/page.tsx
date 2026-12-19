@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { intelMeta } from "@/data/content/crisp-intel";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispIntelView } from "@/views/crisp/intel";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function AplifyIntelligence() {
-  return <CrispIntelView />;
+  return (
+    <>
+      <PageJsonLd title="Aplify Intelligence" description={intelMeta.description} path={intelMeta.path} />
+      <CrispIntelView />
+    </>
+  );
 }

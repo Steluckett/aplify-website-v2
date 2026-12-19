@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { applyMeta } from "@/data/content/crisp-apply";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispApplyView } from "@/views/crisp/apply";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function AplifyApply() {
-  return <CrispApplyView />;
+  return (
+    <>
+      <PageJsonLd title="Aplify Apply" description={applyMeta.description} path={applyMeta.path} />
+      <CrispApplyView />
+    </>
+  );
 }

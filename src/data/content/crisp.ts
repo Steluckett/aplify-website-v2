@@ -244,8 +244,10 @@ export const crispWhat = unwidow({
     {
       href: "#get-found",
       label: "Get found",
-      title: "Jobs in, cleaned up, sent out",
-      text: "From your ATS or created in Aplify, tidied once, then sent to Google for Jobs, AI search and the job boards.",
+      /* The cleaning has its own band under the overview now (19 Dec 2026),
+         so this card is only about where the jobs go. */
+      title: "Found wherever people look",
+      text: "Sent to Google for Jobs, AI search and the job boards, and taken down everywhere when a job closes.",
     },
     {
       href: "#job-search",
@@ -274,24 +276,49 @@ export const crispWhat = unwidow({
   ],
 } as const);
 
+/**
+ * The band between the overview and the chapters (Stephen, 19 Dec 2026).
+ * Aplify Intelligence is not a sixth stage of the journey: it is what the
+ * five stand on. So it is not a card in the overview; it gets one band of
+ * its own, said once, before the chapters that depend on it, and each
+ * chapter then names what a clean job makes possible there. `fields` are
+ * the rows the small scene reads, by name, from the Aplify Intelligence
+ * page's own job (`intelHero.fields`).
+ */
+export const crispIntelBand = unwidow({
+  id: "aplify-intelligence",
+  eyebrow: "Aplify Intelligence",
+  heading: "None of it works on the data your ATS sends.",
+  copy: "So every job is put right first. The title, the pay, the place, the summary: read and tidied as the job arrives, on every job. Everything below stands on it.",
+  link: { label: "See everything it puts right", href: "/aplify-intelligence" },
+  fields: ["Title", "Pay", "Place", "Summary"],
+  from: "From your ATS",
+  to: "On your site",
+  label: "Four fields of one job as the ATS sent them, each read by Aplify Intelligence and put right: the title, the pay, the place and the summary",
+} as const);
+
 export const crispChapters = unwidow({
   found: {
     id: "get-found",
     eyebrow: "Get found",
-    heading: "Your jobs, cleaned up once and sent everywhere.",
+    /* About where jobs go, and no longer the tidy-up (19 Dec 2026): Aplify
+       Intelligence has its own band above the chapters and its own page.
+       Each chapter now says, once, what a clean job makes possible there. */
+    heading: "Your jobs, found wherever people look.",
     problem:
-      "Most jobs leave the ATS with an internal title, the pay buried and a vague location. They are hard to find and harder to read, so fewer people ever see them.",
-    /* Not one part of it (Stephen, 17 Dec 2026): the tidy-up, the writing,
-       and being found everywhere, not on a named few engines. */
+      "Most job hunts start on Google, an AI assistant or a job board, not on your careers site. A job only shows up there if it is labelled the way each one asks.",
     points: [
-      { lead: "Cleaned up once.", text: "A clear title, the pay up front and a pin on the map." },
       {
-        lead: "Written to be read.",
-        text: "Aplify Intelligence writes a short summary for the job card and can improve the full description.",
+        lead: "In Google's jobs box.",
+        text: "Every job carries the title, pay, place and dates Google asks for, because each is now a real figure and a real place.",
       },
       {
-        lead: "Found wherever people look.",
-        text: "Structured for every search engine and AI assistant, and sent to your job boards. When a job closes, it comes down everywhere.",
+        lead: "Read by AI search.",
+        text: "A clear advert in plain words is one an assistant can find and quote.",
+      },
+      {
+        lead: "Out to your job boards.",
+        text: "One clean feed for wherever else you advertise. When a job closes, it comes down everywhere.",
       },
     ],
     marks: ["google", "bing", "openai", "gemini", "perplexity"],
@@ -304,7 +331,10 @@ export const crispChapters = unwidow({
     problem:
       "Most careers sites offer a keyword box and a long list. People want to know one thing first: can I get there?",
     points: [
-      { lead: "Nearest first.", text: "Every result shows the travel time by car, by bus or on foot." },
+      {
+        lead: "Nearest first.",
+        text: "Every result shows the travel time by car, by bus or on foot, because every job has a real place on the map.",
+      },
       { lead: "List, grid or map.", text: "People browse the way they prefer." },
       { lead: "On your own site.", text: "Your careers site and landing pages, in your brand." },
     ],
@@ -334,7 +364,10 @@ export const crispChapters = unwidow({
     problem:
       "After they apply, most candidates hear nothing. And recruiters are left piecing together who applied, and from where.",
     points: [
-      { lead: "One dashboard.", text: "Every application lands with the channel that brought it." },
+      {
+        lead: "One dashboard.",
+        text: "Every application lands with the channel that brought it, under a job family and region you can report on.",
+      },
       { lead: "Emails in your voice.", text: "Candidates hear from you at each step." },
       {
         lead: "With your ATS, or without one.",
@@ -356,7 +389,7 @@ export const crispChapters = unwidow({
         lead: "A dashboard of their own.",
         text: "Candidates sign in with an email link and see the latest jobs for them, stories from you and their profile.",
       },
-      { lead: "A weekly email.", text: "New jobs near them, and never the same job twice." },
+      { lead: "New jobs by email.", text: "Jobs that fit them, as they go live, and never the same job twice." },
       {
         lead: "Search by skills.",
         text: "Recruiters find people in plain words, each with a quality score and the reasons behind it.",
@@ -389,7 +422,7 @@ export const crispSearchScene = unwidow({
     /* Pay is invented, and above the National Living Wage. The warehouse
        rate matches the Get found scene's. */
     { title: "Support worker", place: "Headingley", pay: "£13.10 an hour", min: "7 min" },
-    { title: "Care assistant", place: "Bramley", pay: "£12.90 an hour", min: "9 min" },
+    { title: "Shop assistant", place: "Bramley", pay: "£12.90 an hour", min: "9 min" },
     { title: "Night warehouse operative", place: "Holbeck", pay: "£13.40 an hour", min: "11 min" },
     { title: "Customer service adviser", place: "City centre", pay: "£13.00 an hour", min: "13 min" },
   ],

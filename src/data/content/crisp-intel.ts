@@ -6,7 +6,9 @@ import { unwidow } from "@/utils/text/no-widow";
  * Stephen, 18 Dec: the site mentions the tidy-up in bits (Get found, Home)
  * but nowhere says how deep it goes, or that it exists to put right two
  * things nobody chose: recruiters typing the same thing differently, and
- * ATSs that have no proper place to hold it. "One of the key things about
+ * ATSs that have no proper place to hold it. Examples are mixed across
+ * sectors on purpose (19 Dec 2026): one care job in the hero, a driver in
+ * the title and description scenes, warehouse and office elsewhere. "One of the key things about
  * Aplify." He asked for the page to be written boldly from what is known,
  * and will say what cannot be claimed yet.
  *
@@ -31,7 +33,7 @@ import { unwidow } from "@/utils/text/no-widow";
 export const intelMeta = {
   title: "Aplify Intelligence - Every job tidied before anyone sees it",
   description:
-    "Aplify Intelligence fixes what an ATS feed gets wrong on every job: the title, the pay, the place, the region, the job family, the summary and the description. Words, never facts.",
+    "Aplify Intelligence puts right what an ATS feed gets wrong on every job: title, pay, place, region, job family, summary and description.",
   path: "/aplify-intelligence",
 } as const;
 
@@ -88,8 +90,8 @@ export const intelWhy = unwidow({
     entries: [
       { who: "AK", field: "Pay", text: "£12.60ph" },
       { who: "JS", field: "Pay", text: "12.60 per hour" },
-      { who: "RM", field: "Title", text: "Support Worker - Leeds - Nights" },
-      { who: "TB", field: "Title", text: "SUPPORT WKR (NIGHTS)" },
+      { who: "RM", field: "Title", text: "Warehouse Op - Leeds - Nights" },
+      { who: "TB", field: "Title", text: "WHSE OPERATIVE (NIGHTS)" },
       { who: "DP", field: "Region", text: "W.Yorks" },
       { who: "LH", field: "Region", text: "West Yorkshire" },
     ],
@@ -140,7 +142,7 @@ export const intelPlace = unwidow({
   eyebrow: "Place and region",
   heading: "A place name is not a place.",
   problem:
-    "A feed gives a site code, or an address with a name in it. Look that up and a home called Richmond House lands in Richmond, two counties away, and every travel time after it is wrong.",
+    "A feed gives a site code, or an address with a name in it. Look that up and a depot called Richmond House lands in Richmond, two counties away, and every travel time after it is wrong.",
   points: [
     { lead: "The postcode wins.", text: "When a name and a postcode disagree, the job goes where the postcode says." },
     { lead: "A pin on the map.", text: "Every job gets one, which is what makes nearest-first and travel time possible." },
@@ -166,31 +168,31 @@ export const intelTitle = unwidow({
     "With nowhere else to put them, the shift, the town, the contract and a reference all end up in the title. Nobody types that into a search box.",
   points: [
     { lead: "The role, and nothing else.", text: "Towns, shifts, pay and references come out of the title and go where they belong." },
-    { lead: "What matters stays.", text: "Registrations, bands and seniority are part of the job, so they are kept exactly as written." },
+    { lead: "What matters stays.", text: "Licences, registrations, grades and seniority are part of the job, so they are kept exactly as written." },
     { lead: "Sorted into your families.", text: "Each job is filed under your own job families and roles, so the filters match how you hire." },
   ],
   scene: {
     /* The title in pieces, and where each piece goes. `to` is a field on
        the right; "drop" is thrown away. Invented. */
     pieces: [
-      { text: "STAFF NURSE (RMN)", to: "title" },
+      { text: "HGV DRIVER (CLASS 1)", to: "title" },
       { text: "NIGHTS", to: "hours" },
-      { text: "HEADINGLEY", to: "place" },
+      { text: "HOLBECK", to: "place" },
       { text: "PERM", to: "type" },
       { text: "REF 4471", to: "drop" },
     ],
     fields: [
-      { key: "title", label: "Title", value: "Staff nurse (RMN)" },
+      { key: "title", label: "Title", value: "HGV driver (Class 1)" },
       { key: "hours", label: "Hours", value: "Nights" },
-      { key: "place", label: "Place", value: "Headingley" },
+      { key: "place", label: "Place", value: "Holbeck" },
       { key: "type", label: "Job type", value: "Permanent" },
     ],
     dropped: "Reference set aside",
-    kept: "Registration kept",
-    family: { label: "Job family", path: ["Nursing", "Staff nurse"] },
+    kept: "Licence class kept",
+    family: { label: "Job family", path: ["Driving", "HGV driver"] },
     from: "The title in the feed",
     label:
-      "A title holding a role, a shift, a town, a contract type and a reference, taken apart: the role and its registration stay as the title, the rest go to their own fields, and the job is filed under Nursing, Staff nurse",
+      "A title holding a role, a shift, a town, a contract type and a reference, taken apart: the role and its licence class stay as the title, the rest go to their own fields, and the job is filed under Driving, HGV driver",
   },
 } as const);
 
@@ -203,22 +205,22 @@ export const intelWords = unwidow({
   points: [
     { lead: "A summary for the card.", text: "About 40 words that open on the job and say what it asks for, written from the description itself." },
     { lead: "Headings people can scan.", text: "The same content, in clear sections. A list stays a list. Prose stays prose." },
-    { lead: "In your voice.", text: "Your own tone and your own words for things: the people you support, your homes, your teams." },
+    { lead: "In your voice.", text: "Your own tone and your own words for things: your customers, your sites, your teams." },
   ],
   scene: {
     from: "The description in the feed",
     to: "On the job page",
     /* The readable lines of the wall, so the rewrite can be traced. */
     raw: [
-      "STAFF NURSE RMN NIGHTS HEADINGLEY REF 4471 £19.80PH",
-      "DUTIES: MEDS ROUNDS, CARE PLANS, SUPPORT SERVICE USERS",
-      "ESSENTIAL: NMC PIN. DESIRABLE: 1 YR POST-REG",
+      "HGV DRIVER CLASS 1 NIGHTS HOLBECK REF 4471 £17.50PH",
+      "DUTIES: TRUNKING RUNS, VEHICLE CHECKS, HANDOVER TO OPERATIVES",
+      "ESSENTIAL: C+E LICENCE, DRIVER CPC. DESIRABLE: 1 YR EXP",
     ],
     summaryLabel: "Summary for the job card",
     summary:
-      "Join us as a staff nurse on nights. You'll lead medication rounds, keep care plans current and support the people who live here. You'll need a current NMC PIN, and a year's experience helps.",
+      "Join us as a Class 1 driver on nights. You'll run trunking routes between our depots, check your vehicle over and hand over to your colleagues at each end. You'll need a C+E licence and a current Driver CPC, and a year's experience helps.",
     headings: ["About the role", "What you'll do", "What you'll need", "What you get"],
-    voice: { label: "Your voice", from: "service users", to: "the people who live here" },
+    voice: { label: "Your voice", from: "operatives", to: "your colleagues" },
     gone: "Pay and reference taken out: the advert already shows them",
     label:
       "A job description that arrives as one block in capitals, rewritten into four headed sections with a 40-word summary, in the employer's own words, with the repeated pay and reference removed",
@@ -276,18 +278,18 @@ export const intelBase = unwidow({
   ],
   /* What each small scene shows. Invented, and set in Leeds. */
   minis: {
-    filter: { chips: ["Nursing", "Yorkshire and the Humber", "Nights"], from: "128 jobs", to: "12 jobs" },
+    filter: { chips: ["Driving", "Yorkshire and the Humber", "Nights"], from: "128 jobs", to: "12 jobs" },
     travel: {
       rows: [
         { title: "Support worker", min: "7 min" },
-        { title: "Staff nurse (RMN)", min: "11 min" },
-        { title: "Care assistant", min: "14 min" },
+        { title: "Night warehouse operative", min: "11 min" },
+        { title: "Customer service adviser", min: "13 min" },
       ],
       head: "Nearest first",
     },
     google: { labels: ["Title", "Pay", "Place", "Dates"], head: "What Google is told" },
-    ai: { ask: "Night nursing jobs near Headingley?", answer: "Staff nurse (RMN), nights, Headingley. £19.80 an hour." },
-    feed: { job: "Staff nurse (RMN)", places: ["Your site", "Google", "Job boards"] },
+    ai: { ask: "Night driving jobs near Holbeck?", answer: "HGV driver (Class 1), nights, Holbeck. £17.50 an hour." },
+    feed: { job: "HGV driver (Class 1)", places: ["Your site", "Google", "Job boards"] },
     people: {
       ask: "Carers with night experience",
       rows: [

@@ -38,7 +38,7 @@ export default function RootLayout({
     /* The font variable goes on <html>, not <body>: globals.css resolves
        --raw-font-sans at :root, and a custom property declared on <body>
        is not in scope there. */
-    <html lang="en" className={inter.variable}>
+    <html lang="en-GB" className={inter.variable}>
       <body className="ground">
         <script
           type="application/ld+json"

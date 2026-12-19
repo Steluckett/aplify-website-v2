@@ -32,7 +32,7 @@ import { unwidow } from "@/utils/text/no-widow";
 export const applyMeta = {
   title: "Aplify Apply - Reduce application drop-off",
   description:
-    "Aplify Apply replaces the long ATS form with a short application on your own careers site or landing pages, built for phones. Brandon Trust's application drop-off rate fell from 85% to 30%.",
+    "A short application on your own careers site, built for phones, in place of the long ATS form. Brandon Trust's drop-off rate fell from 85% to 30%.",
   path: "/aplify-apply",
 } as const;
 

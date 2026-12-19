@@ -32,7 +32,7 @@ import { unwidow } from "@/utils/text/no-widow";
 export const platformMeta = {
   title: "Platform - Recruiter dashboard, candidate emails and GDPR",
   description:
-    "Every application lands in one simple dashboard, and into your ATS too: Aplify is already integrated with major ATSs. Branded candidate emails, source reporting, and candidate data encrypted and never stored on your website.",
+    "Every application in one simple dashboard, and in your ATS too. Branded candidate emails, source reporting, and candidate data kept off your website.",
   path: "/platform",
 } as const;
 
@@ -48,9 +48,9 @@ export const platformHero = unwidow({
     rows: [
       { person: "Sam Taylor", job: "Night warehouse operative", source: "Facebook advert", distance: "Local", status: "New" },
       { person: "Priya Shah", job: "Support worker", source: "Google for Jobs", distance: "Nearby", status: "Interview" },
-      { person: "Daniel Okoye", job: "Customer service adviser", source: "Job board", distance: "Further out", status: "Offer" },
-      { person: "Megan Hughes", job: "Open day: support worker roles", source: "Careers site", distance: "Local", status: "Booked" },
-      { person: "Aisha Rahman", job: "Support worker", source: "Nights campaign", distance: "Nearby", status: "New" },
+      { person: "Daniel Okoye", job: "Kitchen assistant", source: "Job board", distance: "Further out", status: "Offer" },
+      { person: "Megan Hughes", job: "Open day: customer service roles", source: "Careers site", distance: "Local", status: "Booked" },
+      { person: "Aisha Rahman", job: "Delivery driver", source: "Drivers campaign", distance: "Nearby", status: "New" },
     ],
     label: "The applications list in the Aplify dashboard",
   },

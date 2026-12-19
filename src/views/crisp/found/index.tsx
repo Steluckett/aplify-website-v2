@@ -1,9 +1,10 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import Link from "next/link";
 
 import { Reveal } from "@/components/ui/reveal";
 import { foundClean, foundClose, foundGuard, foundHero, foundImport, foundMeta } from "@/data/content/crisp-found";
 
-import { Container, Grid } from "../primitives";
+import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
 import { Intro, StageHero, Statement } from "../stage";
@@ -37,6 +38,13 @@ const Guard = () => (
         </li>
       ))}
     </ul>
+    <Link
+      href={foundGuard.link.href}
+      className="mt-10 inline-flex h-11 items-center gap-2 rounded-full bg-crisp-surface px-5 text-crisp-button font-medium text-crisp-ink transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-crisp-band focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-surface"
+    >
+      {foundGuard.link.label}
+      <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+    </Link>
   </Statement>
 );
 

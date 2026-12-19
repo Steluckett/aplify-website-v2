@@ -8,6 +8,29 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Home: Aplify Intelligence as the foundation; markup; sectors)
+
+- Home: new band between the overview and the chapters
+  (`views/crisp/home-intel.tsx`, `crispIntelBand`): Aplify Intelligence is
+  what the five stages stand on, not a sixth stage. The overview's first
+  card and the Get found chapter are now about where jobs go; the search
+  and platform chapters each name what a clean job makes possible.
+- Hero phone: six jobs (three added, none of them care).
+- Get found: "never on people" removed (the talent pool reads CVs); the
+  blue statement links to `/aplify-intelligence`.
+- Search markup, from an audit of the served HTML: inner pages now carry
+  the share image; hero h1s no longer run two words together; `en-GB` in
+  `lang`, `og:locale` and the schema; the brand ends every title; no
+  canonical on the 404; long descriptions trimmed; theme colour white;
+  sitemap drops its always-now dates; the build fails if indexing is on
+  with no site URL. Structured data adds the product
+  (`SoftwareApplication`) and, per page, `WebPage` and `BreadcrumbList`
+  (`components/seo/page-json-ld.tsx`). New `public/llms.txt`.
+- Sectors (Lee: the site read as healthcare-only): examples rebalanced on
+  Aplify Intelligence (an HGV driver for the nurse), Job search (drivers'
+  and store pages, a delivery driver search, a kitchen job), Platform and
+  Home's search results. The Talent pool's story is still care throughout.
+
 ## 2026-12-19 (Aplify Intelligence hero: third cut)
 
 - `intel/fields-scene.tsx` rebuilt on Stephen's notes (a grid of text, a

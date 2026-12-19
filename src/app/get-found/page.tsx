@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { foundMeta } from "@/data/content/crisp-found";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispFoundView } from "@/views/crisp/found";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function GetFound() {
-  return <CrispFoundView />;
+  return (
+    <>
+      <PageJsonLd title="Get found" description={foundMeta.description} path={foundMeta.path} />
+      <CrispFoundView />
+    </>
+  );
 }

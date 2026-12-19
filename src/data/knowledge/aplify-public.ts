@@ -188,8 +188,8 @@ people choose car, public transport, walking or cycling and every job shows
 the minutes to get there. Filters for job family, role, region and
 employment type that only appear when they help. Results as a list, a grid
 or a map; the map view is an add-on. Any page can show just its own jobs: a
-nursing page shows nursing roles, a care home's page shows that home's
-vacancies. Each job has its own page, built on the server so it loads fast
+drivers' page shows driving roles, a store's or a care home's page shows its
+own vacancies. Each job has its own page, built on the server so it loads fast
 and can be read by search engines and AI tools. A closed job says so,
 offers current jobs and tells search engines it has gone. Campaign landing
 pages can be locked to one job family, place or brand and always show what

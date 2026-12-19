@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { demoMeta } from "@/data/content/crisp-demo";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispDemoView } from "@/views/crisp/demo";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Demo() {
-  return <CrispDemoView />;
+  return (
+    <>
+      <PageJsonLd title="Book a demo" description={demoMeta.description} path={demoMeta.path} />
+      <CrispDemoView />
+    </>
+  );
 }

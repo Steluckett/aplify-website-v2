@@ -1,0 +1,25 @@
+# Aplify
+
+> Aplify is recruitment software that sits between an employer's jobs and the people looking for them. It gives candidates a job search that works like the apps on their phone and a short application they finish, on the employer's own careers site and landing pages. It works with the employer's ATS, or without one.
+
+Aplify is for employers and recruitment teams in any sector. It is based in the UK.
+
+## What Aplify does
+
+- [Aplify Apply](https://www.aplify.io/aplify-apply): a short application on the employer's own site, built for phones. No account, no password, no redirect to an ATS.
+- [Job search](https://www.aplify.io/job-search): search by job and place, nearest first, with the travel time by car, bus or on foot. Results as a list, a grid or a map.
+- [Get found](https://www.aplify.io/get-found): every job is collected from the ATS, tidied once and sent to Google for Jobs, AI search and job boards, and taken down everywhere when it closes.
+- [Platform](https://www.aplify.io/platform): every application in one dashboard, candidates emailed at each step, and reporting on where applicants came from.
+- [Talent pool](https://www.aplify.io/talent-pool): people who want to work for the employer stay in touch, hear about jobs that fit, and can be found again by skills and experience.
+- [Aplify Intelligence](https://www.aplify.io/aplify-intelligence): what tidies every job before anyone sees it: the title, pay, place, region, job family, summary and description. It works on an advert's words, never its facts.
+
+## Key facts
+
+- Aplify works alongside an employer's existing ATS and careers site. An ATS is not required.
+- Candidates apply without creating an account.
+- Brandon Trust's application drop-off rate fell from 85% on its ATS form to 30% with Aplify Apply.
+
+## Contact
+
+- [Book a demo](https://www.aplify.io/demo)
+- [Privacy notice](https://www.aplify.io/privacy)

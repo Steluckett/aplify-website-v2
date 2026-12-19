@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { privacy } from "@/data/content/crisp-legal";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispLegalView } from "@/views/crisp/legal";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PrivacyPage() {
-  return <CrispLegalView doc={privacy} />;
+  return (
+    <>
+      <PageJsonLd title={privacy.meta.title} description={privacy.meta.description} path={privacy.path} />
+      <CrispLegalView doc={privacy} />
+    </>
+  );
 }

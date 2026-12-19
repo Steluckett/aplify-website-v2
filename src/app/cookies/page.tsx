@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+
 import { cookies } from "@/data/content/crisp-legal";
 import { generateMetadata as buildMetadata } from "@/utils/seo/generate-page-metadata";
 import { CrispLegalView } from "@/views/crisp/legal";
@@ -12,5 +14,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function CookiesPage() {
-  return <CrispLegalView doc={cookies} />;
+  return (
+    <>
+      <PageJsonLd title={cookies.meta.title} description={cookies.meta.description} path={cookies.path} />
+      <CrispLegalView doc={cookies} />
+    </>
+  );
 }
