@@ -7,6 +7,7 @@
  * `<script type="application/ld+json">` tag.
  */
 
+import { company } from "@/data/content/crisp-legal";
 import { siteConfig } from "@/lib/site";
 
 const ORG = `${siteConfig.url}/#organization`;
@@ -18,9 +19,9 @@ const PRODUCT = `${siteConfig.url}/#software`;
  * root. Emit once, in the root layout. The nodes are linked by `@id` so
  * crawlers treat them as related.
  *
- * Deliberately absent until Stephen supplies them: the organisation's
- * `legalName`, `address` and `sameAs` (social profiles). A guessed one is
- * worse than none.
+ * The legal name and registered office are Companies House's (19 Dec 2026).
+ * Deliberately absent until Stephen supplies them: `sameAs` (social
+ * profiles). A guessed one is worse than none.
  */
 export function getSiteStructuredData() {
   return {
@@ -33,6 +34,14 @@ export function getSiteStructuredData() {
         url: siteConfig.url,
         logo: `${siteConfig.url}/icon.png`,
         description: siteConfig.description,
+        legalName: company.legalName,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "113 Station Road, Delamere",
+          addressLocality: "Northwich",
+          postalCode: "CW8 2HZ",
+          addressCountry: "GB",
+        },
       },
       {
         "@type": "WebSite",

@@ -26,8 +26,9 @@
  *
  * NOT YET CONFIRMED BY STEPHEN, and written so the page is still true
  * without them:
- * - the company's registered name, number and address, and its ICO
- *   registration number (`company` below: add them and they appear)
+ * - its ICO registration number (`company` below: add it and it appears).
+ *   The registered name, number and address were added from Companies
+ *   House on 19 Dec 2026.
  * - a fixed retention period for demo enquiries (the notice gives the test
  *   we apply, not a number)
  * - `accounts@aplify.io` as the privacy contact (the one inbox known to be
@@ -87,7 +88,16 @@ export const company: {
 } = {
   name: "Aplify",
   email: "accounts@aplify.io",
+  /* From the Companies House register, read 19 Dec 2026 (company 17185716,
+     active, incorporated 28 April 2026; Stephen is a director). */
+  legalName: "Aplify Ltd",
+  number: "17185716",
+  address: "113 Station Road, Delamere, Northwich, CW8 2HZ",
 };
+
+/** The line a UK company's website must carry: its name, where it is
+ *  registered, its number and its registered office. For the footer. */
+export const companyLine = `${company.legalName} is registered in England and Wales, company number ${company.number}. Registered office: ${company.address}.`;
 
 const mail = { label: company.email, href: `mailto:${company.email}` };
 
@@ -96,7 +106,7 @@ const whoWeAre = (): LegalPara[] => {
   const lines: LegalPara[] = [];
   if (company.legalName) {
     lines.push(
-      `Aplify is a trading name of ${company.legalName}${company.number ? `, a company registered in England and Wales (company number ${company.number})` : ""}${company.address ? `, with its registered office at ${company.address}` : ""}.`,
+      `Aplify is ${company.legalName}${company.number ? `, a company registered in England and Wales (company number ${company.number})` : ""}${company.address ? `, with its registered office at ${company.address}` : ""}.`,
     );
   }
   if (company.ico) {

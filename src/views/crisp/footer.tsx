@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { crispFooter } from "@/data/content/crisp";
+import { companyLine } from "@/data/content/crisp-legal";
 
 import { Container, Grid } from "./primitives";
 
@@ -39,9 +40,13 @@ export const CrispFooter = () => (
           </nav>
         ))}
       </Grid>
-      <p className="mt-16 text-crisp-small text-crisp-muted">
-        © {new Date().getFullYear()} {crispFooter.legal}
-      </p>
+      <div className="mt-16 flex flex-col gap-2 border-t border-crisp-rule pt-8 text-crisp-small text-crisp-muted">
+        <p>
+          © {new Date().getFullYear()} {crispFooter.legal}
+        </p>
+        {/* The company details a UK company's website has to show. */}
+        <p className="max-w-crisp-measure-lead">{companyLine}</p>
+      </div>
     </Container>
   </footer>
 );

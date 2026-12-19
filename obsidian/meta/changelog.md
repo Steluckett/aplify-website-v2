@@ -8,6 +8,15 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Company details in the footer; Home band flipped)
+
+- `company` in `crisp-legal.ts` now holds Aplify Ltd, company 17185716 and
+  its registered office, read from Companies House. They show in the
+  footer of every page, in "Who we are" on the privacy notice and terms,
+  and in the Organization structured data.
+- Home's Aplify Intelligence band is scene left, copy right, so it
+  alternates with the chapter under it.
+
 ## 2026-12-19 (Home: Aplify Intelligence as the foundation; markup; sectors)
 
 - Home: new band between the overview and the chapters

@@ -14,8 +14,8 @@ import { loose, TINT, useTake } from "./use-take";
 
 /**
  * Home's Aplify Intelligence band: what the five chapters under it stand
- * on, said once. Copy on the left with the way through to the page; on the
- * right, the page's own hero scene at a quarter of the length: four lines
+ * on, said once. The page's own hero scene on the left; copy on the right with the way
+ * through to the page. The scene is the page's hero at a quarter of the length: four lines
  * of one job's feed on a quiet grey sheet, a small reader stepping down
  * them, and what each became arriving beside it as a white card.
  *
@@ -106,7 +106,9 @@ export const CrispIntelBand = () => (
   <section id={crispIntelBand.id} aria-label={crispIntelBand.eyebrow} className="scroll-mt-24 bg-crisp-band py-20 md:py-28">
     <Container>
       <Grid className="items-center gap-y-12">
-        <div className="col-span-12 lg:col-span-5">
+        {/* Scene left, copy right (Stephen, 19 Dec 2026): the chapter under
+            it is copy left, so the two alternate down the page. */}
+        <div className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8">
           <Intro eyebrow={crispIntelBand.eyebrow} heading={crispIntelBand.heading} copy={crispIntelBand.copy} />
           <Reveal variant="up" delay={140}>
             <Link
@@ -118,7 +120,7 @@ export const CrispIntelBand = () => (
             </Link>
           </Reveal>
         </div>
-        <Reveal variant="rise" className="col-span-12 lg:col-span-6 lg:col-start-7">
+        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
           <Scene />
         </Reveal>
       </Grid>
