@@ -8,6 +8,17 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Home: Get found scene is the search, not the tidy-up)
+
+- The scene repeated the Aplify Intelligence panel now above it (Stephen).
+  `home-found.tsx` rewritten: a search typed, the jobs results arriving with
+  one of yours picked out, then a cut to an AI assistant asked in plain
+  words and answering with the same job. Marks and the "every" line sit
+  under both. Drawn light; the `light` and unused `paused` props are gone.
+- `crispFoundScene` gained `search`, `assistant`, `site`, `apply`, `marks`,
+  `line`. Its tidy-up fields stay for `found/clean-scene` and
+  `overview-minis`, which still draw that.
+
 ## 2026-12-19 (Home: Get found light, Job search dark)
 
 - With the black Aplify Intelligence panel above the chapters, Get found's

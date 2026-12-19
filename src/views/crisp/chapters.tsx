@@ -81,7 +81,7 @@ export const CrispChapters = () => {
     <>
       <Chapter chapter={found} before={<Marks names={found.marks} />}>
         <Reveal variant="rise">
-          <HomeFoundScene light />
+          <HomeFoundScene />
         </Reveal>
       </Chapter>
 

@@ -603,27 +603,50 @@ export const crispPoolScene = unwidow({
 } as const);
 
 /**
- * Home's own Get found scene (Stephen, 17 Dec 2026): dark, edge to edge,
- * on the job search scene's pattern. One job arrives as the ATS sent it and
- * Aplify Intelligence does all of its work on it, not one part: the title,
- * pay and place, a short summary written for the job card, and the full
- * description improved. Then the result: somebody searches, and the job is
- * the answer.
+ * Home's own Get found scene. From 19 Dec 2026 it is the search and
+ * nothing of the tidy-up (Stephen): the Aplify Intelligence panel directly
+ * above it on Home already shows a job's feed being put right, so this
+ * starts where that ends. Somebody searches, and one of your jobs is among
+ * the results; somebody asks an AI assistant, and it answers with the same
+ * job.
  *
- * The end is a result and not a checklist of engines (Stephen: "it should
+ * It ends on a result and not a checklist of engines (Stephen: "it should
  * feel less of a tick box and more of a result"). Jobs are structured for
  * every search engine and AI assistant, so the marks shown are examples
- * and the line says "every". The job is the Get found page's (`foundHero`),
- * and every word of the summary can be traced to what the ATS sent.
+ * and the line says "every". Nothing here promises where a job ranks or
+ * what an assistant will say. The job is the Get found page's
+ * (`foundHero`), and every word about it can be traced to its feed.
  */
 export const crispFoundScene = unwidow({
   label:
-    "One job arrives from the ATS with an internal title and buried pay. Aplify Intelligence gives it a clear title, pay and place, writes a short summary for the job card and improves the description. Then somebody searches for night warehouse jobs and it is the answer",
+    "Somebody searches for night warehouse jobs near them, and one of your jobs is in the results with its pay, its place and a way to apply. Then somebody asks an AI assistant for night warehouse work near Holbeck, and it answers with the same job",
+  site: "yourcompany.example",
+  apply: "Apply",
+  search: {
+    placeholder: "Search",
+    query: "night warehouse jobs near me",
+    heading: "Jobs",
+    near: "near Leeds",
+    summary: "Night shifts in Holbeck, four on, four off, at £13.40 an hour.",
+  },
+  assistant: {
+    name: "AI assistant",
+    question: "Is there any night warehouse work near Holbeck?",
+    /** Arrives in these parts, in order. */
+    answer: ["Yes. There is a night warehouse operative job in Holbeck, Leeds.", "It pays £13.40 an hour,", "four nights on, four off."],
+    source: "Read from",
+  },
+  marks: ["google", "bing", "openai", "gemini", "perplexity"],
+  line: "Read by every search engine and AI assistant, and sent to your job boards.",
+
+  /* The tidy-up, which this scene no longer shows. The Get found page's
+     clean-up drawing (`found/clean-scene`) and the overview card
+     (`overview-minis`) still do, and read it from here. */
   by: "Aplify Intelligence",
   before: "As your ATS sent it",
   working: "Working on it",
   after: "Ready",
-  /** How many of `foundHero.clean.pairs` the scene shows: title, pay, place. */
+  /** How many of `foundHero.clean.pairs` are shown: title, pay, place. */
   lines: 3,
   summary: {
     label: "Summary for the job card",
