@@ -20,6 +20,12 @@ This is a human-curated log — not a mirror of `git log`.
   The pieces stay; the camera now eases in to 1.2x and only follows down,
   a row at a time. The drawing is inset at the sides by what the push
   takes off, so no row is cropped.
+- Fourth cut, same day: the black slips pulled the eye left and the filled
+  blue ticks were heavy. The feed is now one quiet grey sheet whose lines
+  arrive from the top; a small dark reader (the one orange mark) steps
+  down it, lifting the line it reads to white; the white cards on the
+  right are the only white and ink on the stage. Ticks are plain strokes;
+  the count's pill is white.
 - The count is a dark pill in the stage's corner, outside the camera, so
   it stays in view. The drawing is a grid of equal rows, so the column
   labels sit exactly over the pieces and the camera's aim is exact.
