@@ -12,7 +12,7 @@ import { Container } from "./primitives";
  * The sticky header: 64px, the ground at 92% with a blur. Measured off
  * SonicJobs, but with no hairline under it (Stephen, 15 Dec 2026). The links point at sections of this page for
  * now; they move to the four product pages once those are built. `current`
- * is the page's own path: its link is marked and set in ink. Below `md` the
+ * is the page's own path: its link is marked and set in ink. Below `lg` (six links need the room) the
  * links give way to the menu button (`nav-menu.tsx`).
  */
 export const CrispNav = ({ current }: { current?: string }) => (
@@ -28,7 +28,7 @@ export const CrispNav = ({ current }: { current?: string }) => (
           className="h-6 w-auto"
         />
       </Link>
-      <nav aria-label="Main" className="hidden md:block">
+      <nav aria-label="Main" className="hidden lg:block">
         <ul className="flex items-center gap-7">
           {crispNav.links.map((l) => (
             <li key={l.href}>

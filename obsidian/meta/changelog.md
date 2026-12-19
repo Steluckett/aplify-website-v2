@@ -19,7 +19,9 @@ This is a human-curated log — not a mirror of `git log`.
 - Written from the features document and the product's own code, boldly,
   on Stephen's instruction; the content file lists what he has still to
   confirm. Not pushed: shown to him first.
-- In the footer and sitemap. Not in the header or phone menu yet.
+- In the footer, sitemap, header and phone menu (Stephen: "for now").
+  With six links the header swaps to the menu button below `lg`, not `md`:
+  six did not fit at 800 wide.
 
 ## 2026-12-18 (Book a demo: every product can be asked about)
 

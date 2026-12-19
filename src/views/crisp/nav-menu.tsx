@@ -14,7 +14,7 @@ import { useContactModal } from "@/hooks/use-contact-modal";
 import { Container, ICON_STROKE } from "./primitives";
 
 /**
- * The phone menu (below `md`, where the header's links are hidden).
+ * The phone and tablet menu (below `lg`, where the header's links are hidden).
  *
  * The button is two hairlines in a round grey tile; opening it crosses them
  * into a close mark on a spring. The sheet is the page's own white ground
@@ -91,7 +91,7 @@ export const NavMenu = ({ current }: { current?: string }) => {
   /* Turned or widened past the breakpoint with the sheet open: the header's
      own links are back, so the sheet goes. */
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 48rem)");
+    const wide = window.matchMedia("(min-width: 64rem)");
     const onChange = () => wide.matches && setOpen(false);
     wide.addEventListener("change", onChange);
     return () => wide.removeEventListener("change", onChange);
@@ -126,7 +126,7 @@ export const NavMenu = ({ current }: { current?: string }) => {
         aria-expanded={open}
         aria-controls={sheetId}
         onClick={() => setOpen((v) => !v)}
-        className={`relative inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-crisp-band hover:bg-crisp-wash-strong md:hidden ${tint} ${ring}`}
+        className={`relative inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-crisp-band hover:bg-crisp-wash-strong lg:hidden ${tint} ${ring}`}
       >
         <animated.span
           aria-hidden
@@ -150,7 +150,7 @@ export const NavMenu = ({ current }: { current?: string }) => {
             aria-modal="true"
             aria-label={crispNav.menu.label}
             data-lenis-prevent
-            className="absolute inset-x-0 top-full h-[calc(100dvh-var(--spacing-crisp-header))] overflow-y-auto overscroll-contain bg-crisp-ground md:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-var(--spacing-crisp-header))] overflow-y-auto overscroll-contain bg-crisp-ground lg:hidden"
             style={{
               /* The ground drops from under the header; the rows follow. */
               clipPath: style.p.to((p) => `inset(0 0 ${(1 - p) * 100}% 0)`),

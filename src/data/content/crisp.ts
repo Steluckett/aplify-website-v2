@@ -38,7 +38,8 @@ const quote = (name: string) => {
 };
 
 export const crispNav = unwidow({
-  /* The five product pages, in the sitemap's order. The demo is the button.
+  /* The product pages, in the sitemap's order (Aplify Intelligence added
+     19 Dec 2026, on Stephen's say, "for now"). The demo is the button.
      `note` is the line under each in the phone menu: what the page is. */
   links: [
     { label: "Aplify Apply", href: "/aplify-apply", note: "The application people finish" },
@@ -46,6 +47,7 @@ export const crispNav = unwidow({
     { label: "Get found", href: "/get-found", note: "Google, AI search and the job boards" },
     { label: "Platform", href: "/platform", note: "Jobs, applications and reports in one place" },
     { label: "Talent pool", href: "/talent-pool", note: "The people who want to work for you" },
+    { label: "Aplify Intelligence", href: "/aplify-intelligence", note: "Every job tidied before anyone sees it" },
   ],
   /** The phone menu's button and sheet, for screen readers. */
   menu: { open: "Open menu", close: "Close menu", label: "Menu" },
