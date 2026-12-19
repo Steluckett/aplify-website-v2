@@ -13,6 +13,8 @@ export const crispAsk = {
   submit: "Ask",
   close: "Close",
   startersLabel: "People often ask",
+  /** The way across to the FAQ page, from the panel before a question is asked. */
+  browse: "Browse common questions",
   asked: "You asked",
   thinking: "Looking through what we know",
   readMore: "Read more",

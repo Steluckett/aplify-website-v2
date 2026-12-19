@@ -201,7 +201,7 @@ GET FOUND
 Jobs are collected from the ATS and tidied once by Aplify Intelligence:
 clearer titles, the pay up front, a real place and the hours. It works on
 the advert's words, never its facts: it never adds a duty, a benefit or a
-requirement, and it never works on people. Imports run on their own, and a
+requirement. Imports run on their own, and a
 job that leaves the ATS comes down everywhere on the next import.
 - Google for Jobs: jobs are collected from the client's ATS, tidied, and
   each given its own page on the client's careers site or landing pages.

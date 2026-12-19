@@ -8,6 +8,17 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (FAQ page)
+
+- New `/faq` (`views/crisp/faq`, `data/content/crisp-faq.ts`): 24 questions
+  in seven groups, every answer drawn from `aplify-public.ts` and keeping
+  its rules (no ATS or board named, no price or timescale, no ranking
+  promise). Native `<details>`, so every answer is in the HTML. `FAQPage`
+  structured data. It is the crawlable form of what Ask Aplify covers.
+- Footer link only, not the header (Stephen). The Ask panel links to it
+  ("Browse common questions") and the page opens the panel (`AskCta`).
+- Knowledge file: "never works on people" removed, to match Get found.
+
 ## 2026-12-19 (Company details in the footer; Home band flipped)
 
 - `company` in `crisp-legal.ts` now holds Aplify Ltd, company 17185716 and

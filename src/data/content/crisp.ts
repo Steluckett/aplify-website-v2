@@ -702,6 +702,7 @@ export const crispFooter = unwidow({
       title: "Company",
       links: [
         { label: "Book a demo", href: "/demo" },
+        { label: "Questions and answers", href: "/faq" },
         { label: "Security and GDPR", href: "/platform#security" },
         { label: "Privacy notice", href: "/privacy" },
         { label: "Cookies", href: "/cookies" },

@@ -95,3 +95,18 @@ export function getPageStructuredData({ title, description, path }: { title: str
     ],
   };
 }
+
+/** A page of questions and answers, exactly as it shows them. */
+export function getFaqStructuredData(items: readonly { q: string; a: readonly string[] }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteConfig.url}/faq#faq`,
+    inLanguage: "en-GB",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a.join(" ") },
+    })),
+  };
+}

@@ -19,6 +19,10 @@ Aplify is for employers and recruitment teams in any sector. It is based in the 
 - Candidates apply without creating an account.
 - Brandon Trust's application drop-off rate fell from 85% on its ATS form to 30% with Aplify Apply.
 
+## Questions and answers
+
+- [Questions and answers](https://www.aplify.io/faq): straight answers on ATSs, applications, Google for Jobs and AI search, candidate data, reporting and the talent pool.
+
 ## Contact
 
 - [Book a demo](https://www.aplify.io/demo)

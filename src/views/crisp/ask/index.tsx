@@ -70,6 +70,21 @@ export const AskButton = () => {
   );
 };
 
+/** The way in from a page's own copy (the FAQ page): the same panel, a fuller button. */
+export const AskCta = ({ children }: { children: string }) => {
+  const open = useAskPanel((s) => s.open);
+  return (
+    <button
+      type="button"
+      onClick={open}
+      className={`inline-flex h-11 items-center gap-2 rounded-full border border-crisp-rule bg-crisp-surface px-5 text-crisp-button font-medium text-crisp-ink hover:border-crisp-ink ${tint} ${ring}`}
+    >
+      <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-highlight" />
+      {children}
+    </button>
+  );
+};
+
 export const AskPanel = () => {
   const { isOpen, close } = useAskPanel();
   const openDemo = useContactModal((s) => s.open);
@@ -251,6 +266,16 @@ export const AskPanel = () => {
                       </li>
                     ))}
                   </ul>
+                  {/* The way across to the FAQ page: a real page of the
+                      same ground, for people who would rather browse. */}
+                  <Link
+                    href="/faq"
+                    onClick={close}
+                    className={`mt-8 inline-flex items-center gap-2 text-crisp-ui font-medium text-crisp-accent hover:text-crisp-ink ${tint} ${ring}`}
+                  >
+                    {crispAsk.browse}
+                    <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+                  </Link>
                 </div>
               ) : null}
 
