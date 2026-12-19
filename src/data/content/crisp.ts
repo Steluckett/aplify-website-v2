@@ -660,6 +660,7 @@ export const crispFooter = unwidow({
         { label: "Get found", href: "/get-found" },
         { label: "Platform", href: "/platform" },
         { label: "Talent pool", href: "/talent-pool" },
+        { label: "Aplify Intelligence", href: "/aplify-intelligence" },
       ],
     },
     {

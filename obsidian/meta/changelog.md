@@ -1,12 +1,25 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Changelog
 
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
+
+## 2026-12-19 (Aplify Intelligence gets a page)
+
+- New `/aplify-intelligence` (`views/crisp/intel`, copy in
+  `data/content/crisp-intel.ts`): what the tidy-up does to every job, and
+  why jobs arrive needing it (recruiters typing things differently; ATSs
+  with one box). Ten sections, five new self-playing scenes: the job read
+  field by field (hero), pay, place and region (black), the title taken
+  apart, and the description rewritten.
+- Written from the features document and the product's own code, boldly,
+  on Stephen's instruction; the content file lists what he has still to
+  confirm. Not pushed: shown to him first.
+- In the footer and sitemap. Not in the header or phone menu yet.
 
 ## 2026-12-18 (Book a demo: every product can be asked about)
 

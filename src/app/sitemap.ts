@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
  * Generates `/sitemap.xml`. Lists Home and the six CRISP pages.
  */
 /** Every public CRISP page. `/v1` and `/classic` are comparisons, not for indexing. */
-const PAGES = ["/aplify-apply", "/job-search", "/get-found", "/platform", "/talent-pool", "/demo", "/privacy", "/cookies", "/terms"];
+const PAGES = ["/aplify-apply", "/job-search", "/get-found", "/platform", "/talent-pool", "/aplify-intelligence", "/demo", "/privacy", "/cookies", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
