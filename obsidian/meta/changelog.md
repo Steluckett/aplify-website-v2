@@ -8,6 +8,18 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Aplify Intelligence hero: third cut)
+
+- `intel/fields-scene.tsx` rebuilt on Stephen's notes (a grid of text, a
+  gap on the right, headings off their columns). Each field is now two
+  pieces across the full width: a black slip of what the feed held and a
+  white card of what it became, with a round hand-over mark between. The
+  camera goes in to 2.6x on a slip, pans across to the card as it arrives,
+  then down a row. Rows out of focus dim.
+- The count is a dark pill in the stage's corner, outside the camera, so
+  it stays in view. The drawing is a grid of equal rows, so the column
+  labels sit exactly over the pieces and the camera's aim is exact.
+
 ## 2026-12-19 (Job search: list, grid and map shows Home's results)
 
 - `search/views-scene.tsx` showed three jobs each way; Home's search scene
