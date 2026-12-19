@@ -137,7 +137,15 @@ const POSTER = STILL;
  * `paused` holds the scene on its poster frame until it is let go. Home's
  * overview uses it: the five scenes sit still in its cards and play on hover.
  */
-export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
+export const HomeFoundScene = ({
+  paused = false,
+  light = false,
+}: {
+  paused?: boolean;
+  /** Shown light, with a hairline. Home shows it this way (19 Dec 2026): the
+      black Aplify Intelligence panel sits directly above it. */
+  light?: boolean;
+}) => {
   const reduced = Boolean(useReducedMotion());
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -181,7 +189,7 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
       ref={ref}
       role="img"
       aria-label={scene.label}
-      className="relative w-full overflow-hidden rounded-crisp-stage bg-crisp-night text-crisp-ground"
+      className={`relative w-full overflow-hidden rounded-crisp-stage bg-crisp-night text-crisp-ground ${light ? "crisp-scene-light border border-crisp-rule" : ""}`}
     >
       {/* The work: one job, top to bottom. */}
       <animated.div
@@ -273,7 +281,11 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
           <span className="truncate">{loose(scene.result.query)}</span>
         </p>
 
-        <div className="rounded-crisp-card bg-crisp-surface p-6 text-crisp-ink md:p-8">
+        {/* Light, the roles are swapped for the scene, so the card asks for
+            "night" and "ground" to come out white with navy type. */}
+        <div
+          className={`rounded-crisp-card p-6 md:p-8 ${light ? "border border-crisp-rule bg-crisp-night text-crisp-ground" : "bg-crisp-surface text-crisp-ink"}`}
+        >
           <p className="text-crisp-small text-crisp-muted">{scene.result.site}</p>
           <p className="mt-2 text-crisp-title leading-crisp-title tracking-crisp-title">{loose(title.clean)}</p>
           <p className="mt-2 text-crisp-ui font-medium">
@@ -311,7 +323,7 @@ export const HomeFoundScene = ({ paused = false }: { paused?: boolean }) => {
                   alt=""
                   width={18}
                   height={18}
-                  className={`size-4.5 object-contain ${m === "openai" ? "invert" : ""}`}
+                  className={`size-4.5 object-contain ${m === "openai" && !light ? "invert" : ""}`}
                 />
               </span>
             ))}

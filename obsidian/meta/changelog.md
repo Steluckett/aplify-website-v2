@@ -8,6 +8,18 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Home: Get found light, Job search dark)
+
+- With the black Aplify Intelligence panel above the chapters, Get found's
+  dark scene sat dark under dark (Stephen). On Home, `HomeFoundScene` now
+  takes `light` (the existing `.crisp-scene-light` skin, plus a hairline on
+  its result card) and `HomeSearchScene` takes `dark`.
+- New `.crisp-scene-dark` in `crisp.css`: the mirror of `.crisp-scene-light`,
+  re-binding the light roles for a subtree so a scene drawn for white shows
+  on the black. New `--raw-crisp-on-night-*` and `--raw-crisp-azure-light-wash`.
+- The Job search page's hero still shows the search scene light (a page
+  never leads with a dark graphic); the Get found page is untouched.
+
 ## 2026-12-19 (Home: Aplify Intelligence as a framed black panel)
 
 - The grey band was weak and one more left-right section (Stephen). It is

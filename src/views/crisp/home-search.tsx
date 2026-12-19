@@ -239,7 +239,15 @@ const POSTER = STILL;
  * `paused` holds the scene on its poster frame until it is let go. Home's
  * overview uses it: the five scenes sit still in its cards and play on hover.
  */
-export const HomeSearchScene = ({ paused = false }: { paused?: boolean }) => {
+export const HomeSearchScene = ({
+  paused = false,
+  dark = false,
+}: {
+  paused?: boolean;
+  /** Shown on the black, with no hairline. Home shows it this way (19 Dec
+      2026) so the chapters alternate; the Job search page's hero stays light. */
+  dark?: boolean;
+}) => {
   const reduced = Boolean(useReducedMotion());
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -275,7 +283,7 @@ export const HomeSearchScene = ({ paused = false }: { paused?: boolean }) => {
       ref={ref}
       role="img"
       aria-label={scene.label}
-      className="w-full overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface"
+      className={`w-full overflow-hidden rounded-crisp-stage bg-crisp-surface ${dark ? "crisp-scene-dark text-crisp-ink" : "border border-crisp-rule"}`}
     >
       <animated.div aria-hidden className="flex h-156 origin-top-left flex-col gap-4 p-5 md:gap-5 md:p-10 lg:h-crisp-stage-tall" style={{ scale: camera.scale }}>
         {/* The search: a place, and how they travel. */}

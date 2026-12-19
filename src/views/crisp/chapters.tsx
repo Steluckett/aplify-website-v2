@@ -28,8 +28,9 @@ import { Brief } from "./stage";
  * Every scene is its card: it runs edge to edge, with no stage round it and
  * no frame set into one. Light scenes have a grey hairline; dark ones, on
  * the navy, have none. Dark and light are mixed so the five do not all look
- * alike: Get found and Talent pool are dark; the search, the form and the
- * dashboard stay light (forms are read on white).
+ * alike. From 19 Dec 2026 the black Aplify Intelligence panel sits above
+ * the chapters, so Get found is light and the job search is dark: black
+ * panel, light, dark, light, light, dark. Forms are still read on white.
  */
 
 type Chapter = (typeof crispChapters)[keyof typeof crispChapters];
@@ -80,13 +81,13 @@ export const CrispChapters = () => {
     <>
       <Chapter chapter={found} before={<Marks names={found.marks} />}>
         <Reveal variant="rise">
-          <HomeFoundScene />
+          <HomeFoundScene light />
         </Reveal>
       </Chapter>
 
       <Chapter chapter={search} flip>
         <Reveal variant="rise">
-          <HomeSearchScene />
+          <HomeSearchScene dark />
         </Reveal>
       </Chapter>
 

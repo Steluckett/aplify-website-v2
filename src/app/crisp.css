@@ -78,6 +78,15 @@
   --raw-crisp-azure-night: #16329f; /* the far end of the gradient: white on it 9.6:1 */
   --raw-crisp-azure-light: #8fb0ff; /* the azure on the navy (dark scenes): 8.6:1 */
   --raw-crisp-azure-wash: rgb(46 103 255 / 0.08);
+  /* For a light scene shown dark (`.crisp-scene-dark`): white at the
+     strengths the navy washes and greys have on white, and the lightened
+     azure as a wash. */
+  --raw-crisp-on-night-muted: rgb(255 255 255 / 0.62);
+  --raw-crisp-on-night-line: rgb(255 255 255 / 0.16);
+  --raw-crisp-on-night-band: rgb(255 255 255 / 0.08);
+  --raw-crisp-on-night-wash: rgb(255 255 255 / 0.06);
+  --raw-crisp-on-night-wash-strong: rgb(255 255 255 / 0.14);
+  --raw-crisp-azure-light-wash: rgb(143 176 255 / 0.18);
   --raw-crisp-orange: #f55f25; /* the theme's #ff6c35, a shade deeper for 3:1 on the ground. Marks only, never type */
   --raw-crisp-black: #000000; /* behind every dark scene, in place of the navy (18 Dec 2026) */
   --raw-crisp-black-raised: #0f0f0f; /* a card lifted off the black: a pop-up inside a dark scene */
@@ -259,6 +268,24 @@
    The scene's own classes are untouched; the roles they read are swapped
    for this subtree. What was light-on-black becomes navy-on-white, and the
    lightened azure becomes the full azure with white type on it. */
+/* The other way (19 Dec 2026): a scene drawn for white, shown on the black.
+   Home's job search scene is dark there so it does not sit light beside a
+   light Get found; on the Job search page it leads the page and stays
+   light. White becomes black, navy type becomes white, greys become white
+   at part strength, and the azure used as type becomes the lightened one. */
+.crisp .crisp-scene-dark {
+  --crisp-surface: var(--raw-crisp-black);
+  --crisp-ground: var(--raw-crisp-black);
+  --crisp-ink: var(--raw-crisp-white);
+  --crisp-muted: var(--raw-crisp-on-night-muted);
+  --crisp-rule: var(--raw-crisp-on-night-line);
+  --crisp-band: var(--raw-crisp-on-night-band);
+  --crisp-wash: var(--raw-crisp-on-night-wash);
+  --crisp-wash-strong: var(--raw-crisp-on-night-wash-strong);
+  --crisp-accent: var(--raw-crisp-azure-light);
+  --crisp-accent-wash: var(--raw-crisp-azure-light-wash);
+}
+
 .crisp .crisp-scene-light {
   --crisp-night: var(--raw-crisp-white);
   --crisp-night-raised: var(--raw-crisp-white);
