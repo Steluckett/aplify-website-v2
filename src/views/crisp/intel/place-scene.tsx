@@ -90,7 +90,8 @@ export const PlaceScene = () => {
         <div className="absolute -translate-x-3 -translate-y-full" style={{ left: "68%", top: "66%" }}>
         <animated.div style={arrive[1]}>
           <div className="flex items-start gap-2 text-crisp-accent-light">
-            <MapPin strokeWidth={ICON_STROKE} className="size-6 shrink-0" />
+            {/* The one orange mark: the pin in the right place. */}
+            <MapPin strokeWidth={ICON_STROKE} className="size-6 shrink-0 text-crisp-highlight" />
             <p className="text-crisp-small">
               <span className="block font-medium text-crisp-ground">{loose(scene.right.name)}</span>
               <span className="block">{loose(scene.right.note)}</span>

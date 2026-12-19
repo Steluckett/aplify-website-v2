@@ -8,6 +8,20 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Aplify Intelligence page: second pass)
+
+- Hero scene now runs on a camera, as Home's do: it pushes in and follows
+  each row as it is put right, then pulls back to the finished job.
+- "Why jobs arrive like this": two cards with drawings (what six recruiters
+  typed; an ATS form and the fields it has no box for), `why-panels.tsx`.
+- "How it runs": the spec table is gone; `run-scene.tsx` draws a week in
+  one job's life, with three ruled points under it.
+- "Why it matters": six cards with small scenes that play on hover, in
+  the manner of Home's overview, `base-cards.tsx`.
+- Place scene: the right pin is the orange mark.
+- Header: below `lg`, Ask Aplify is a round icon; the logo is a step
+  smaller on phones so logo, Ask, demo and menu fit at 320.
+
 ## 2026-12-19 (Aplify Intelligence gets a page)
 
 - New `/aplify-intelligence` (`views/crisp/intel`, copy in

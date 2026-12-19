@@ -25,7 +25,7 @@ export const CrispNav = ({ current }: { current?: string }) => (
           width={96}
           height={24}
           priority
-          className="h-6 w-auto"
+          className="h-5 w-auto sm:h-6"
         />
       </Link>
       <nav aria-label="Main" className="hidden lg:block">
@@ -44,11 +44,8 @@ export const CrispNav = ({ current }: { current?: string }) => (
         </ul>
       </nav>
       <div className="ml-auto flex items-center gap-2">
-        {/* On a phone Ask Aplify lives in the menu, so the bar keeps to the
-            logo, the demo and the menu button. */}
-        <div className="hidden sm:flex">
-          <AskButton />
-        </div>
+        {/* A round icon below `lg`, where the bar is logo, Ask, demo, menu. */}
+        <AskButton />
         {/* The open menu carries its own Book a demo, so the bar's steps
             back while it is open: one call to action on screen, not two. */}
         <div className="transition-opacity duration-[var(--duration-fast)] ease-entrance [header:has(button[aria-expanded=true])_&]:pointer-events-none [header:has(button[aria-expanded=true])_&]:opacity-0">

@@ -126,7 +126,7 @@ export const NavMenu = ({ current }: { current?: string }) => {
         aria-expanded={open}
         aria-controls={sheetId}
         onClick={() => setOpen((v) => !v)}
-        className={`relative inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-crisp-band hover:bg-crisp-wash-strong lg:hidden ${tint} ${ring}`}
+        className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-crisp-band hover:bg-crisp-wash-strong lg:hidden ${tint} ${ring}`}
       >
         <animated.span
           aria-hidden

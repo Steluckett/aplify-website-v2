@@ -80,6 +80,32 @@ export const intelWhy = unwidow({
       points: ["Pay as text, not as a figure", "A site code where a place should be", "No summary, no headings, no job family"],
     },
   ],
+  /* The two drawings (Stephen, 19 Dec 2026: the section was plain). Left:
+     what six recruiters typed for the same three things. Right: the form
+     an ATS gives them, and the fields it has no box for. Invented. */
+  people: {
+    title: "What six recruiters typed",
+    entries: [
+      { who: "AK", field: "Pay", text: "£12.60ph" },
+      { who: "JS", field: "Pay", text: "12.60 per hour" },
+      { who: "RM", field: "Title", text: "Support Worker - Leeds - Nights" },
+      { who: "TB", field: "Title", text: "SUPPORT WKR (NIGHTS)" },
+      { who: "DP", field: "Region", text: "W.Yorks" },
+      { who: "LH", field: "Region", text: "West Yorkshire" },
+    ],
+    label: "Six recruiters' entries: the same pay typed two ways, the same title two ways and the same region two ways",
+  },
+  form: {
+    title: "New vacancy",
+    boxes: [
+      { label: "Salary", value: "Free text" },
+      { label: "Location", value: "SITE-014" },
+      { label: "Description", value: "One box" },
+    ],
+    missing: ["Summary", "Job family", "Region"],
+    missingNote: "No field",
+    label: "An ATS vacancy form with a free-text salary box, a site code for the location and one box for the description, and no field for a summary, a job family or a region",
+  },
 } as const);
 
 export const intelPay = unwidow({
@@ -213,28 +239,63 @@ export const intelRun = unwidow({
   eyebrow: "How it runs",
   heading: "Once per job. Again only when something changes.",
   copy: "It isn't a project and nobody has to press anything. It runs as jobs arrive.",
-  rows: [
-    { label: "When", value: "As each job comes in, on every import" },
-    { label: "Again", value: "Only for the parts of a job that have changed" },
-    { label: "Your original", value: "Kept beside the tidied version, untouched" },
-    { label: "Control", value: "Each fix can be switched on or off for a feed" },
-    { label: "A second go", value: "Any job can be tidied again from the dashboard" },
-    { label: "A new feed", value: "Read and mapped in minutes, then checked by a person" },
+  /* A week in one job's life, drawn (Stephen, 19 Dec 2026: the table was
+     weak). `parts` are the hero's nine fields by name. */
+  moments: [
+    { when: "Monday night", what: "The job arrives", note: "All nine parts are tidied" },
+    { when: "Wednesday", what: "The pay changes in your ATS", note: "Picked up on the next import" },
+    { when: "Wednesday night", what: "Only the pay is redone", note: "Eight parts left exactly as they were" },
   ],
+  parts: ["Title", "Pay", "Place", "Region", "Hours", "Job type", "Job family", "Summary", "Description"],
+  /** The part that changes mid-week: its place in `parts`. */
+  changed: 1,
+  kept: "Your original is kept beside it, untouched",
+  points: [
+    { lead: "Switch any fix off.", text: "Each one can be turned on or off for a feed." },
+    { lead: "Tidy a job again.", text: "Any job, from the dashboard, whenever you like." },
+    { lead: "A new feed in minutes.", text: "Read and mapped by Aplify Intelligence, then checked by a person." },
+  ],
+  label:
+    "One job across a week: all nine parts are tidied when it arrives on Monday night, the pay changes in the ATS on Wednesday, and that night only the pay is redone while the other eight are left as they were",
 } as const);
 
 export const intelBase = unwidow({
   eyebrow: "Why it matters",
   heading: "Everything else Aplify does stands on this.",
   copy: "A search can only filter what is consistent. A map can only pin what has a place. Google can only show the pay if it is a figure.",
+  /* Six cards in the Home overview's manner (Stephen, 19 Dec 2026): the
+     words, then a small scene that plays when the card is hovered, or on
+     screen where there is no hover. `mini` picks the scene. */
   items: [
-    { title: "A search that filters", text: "By job family, region, hours and pay, because every job now has them.", href: "/job-search", link: "Job search" },
-    { title: "Minutes, not miles", text: "Nearest first and the travel time, because every job has a pin.", href: "/job-search", link: "Travel time" },
-    { title: "Found on Google", text: "Title, pay, place and dates labelled the way Google for Jobs asks.", href: "/get-found", link: "Get found" },
-    { title: "Read by AI search", text: "A clear advert in plain words is one an assistant can quote.", href: "/get-found", link: "AI search" },
-    { title: "A feed worth sending", text: "The same clean job goes back out to wherever else you advertise.", href: "/get-found", link: "Where jobs go" },
-    { title: "People found in plain words", text: "The same reading, of CVs: profiles filled in and people matched to a job.", href: "/talent-pool", link: "Talent pool" },
+    { mini: "filter", title: "A search that filters", text: "By job family, region, hours and pay, because every job now has them.", href: "/job-search", link: "Job search" },
+    { mini: "travel", title: "Minutes, not miles", text: "Nearest first and the travel time, because every job has a pin.", href: "/job-search", link: "Travel time" },
+    { mini: "google", title: "Found on Google", text: "Title, pay, place and dates labelled the way Google for Jobs asks.", href: "/get-found", link: "Get found" },
+    { mini: "ai", title: "Read by AI search", text: "A clear advert in plain words is one an assistant can quote.", href: "/get-found", link: "AI search" },
+    { mini: "feed", title: "A feed worth sending", text: "The same clean job goes back out to wherever else you advertise.", href: "/get-found", link: "Where jobs go" },
+    { mini: "people", title: "People found in plain words", text: "The same reading, of CVs: profiles filled in and people matched to a job.", href: "/talent-pool", link: "Talent pool" },
   ],
+  /* What each small scene shows. Invented, and set in Leeds. */
+  minis: {
+    filter: { chips: ["Nursing", "Yorkshire and the Humber", "Nights"], from: "128 jobs", to: "12 jobs" },
+    travel: {
+      rows: [
+        { title: "Support worker", min: "7 min" },
+        { title: "Staff nurse (RMN)", min: "11 min" },
+        { title: "Care assistant", min: "14 min" },
+      ],
+      head: "Nearest first",
+    },
+    google: { labels: ["Title", "Pay", "Place", "Dates"], head: "What Google is told" },
+    ai: { ask: "Night nursing jobs near Headingley?", answer: "Staff nurse (RMN), nights, Headingley. £19.80 an hour." },
+    feed: { job: "Staff nurse (RMN)", places: ["Your site", "Google", "Job boards"] },
+    people: {
+      ask: "Carers with night experience",
+      rows: [
+        { name: "Hannah Whitfield", score: "94" },
+        { name: "Daniel Okoye", score: "88" },
+      ],
+    },
+  },
 } as const);
 
 export const intelClose = unwidow({

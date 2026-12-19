@@ -53,18 +53,19 @@ const tint = "transition-colors duration-[var(--duration-fast)] ease-entrance";
    between the two (it is layout, so it is not a CSS transition). */
 const BOX = { rest: 34, open: 46 };
 
-/** The header's way in: a quiet pill beside Book a demo. */
+/** The header's way in: a quiet pill beside Book a demo, and a round icon below `lg`. */
 export const AskButton = () => {
   const open = useAskPanel((s) => s.open);
   return (
     <button
       type="button"
       onClick={open}
-      className={`inline-flex h-9 items-center gap-2 rounded-full border border-crisp-rule px-3 text-crisp-small font-medium text-crisp-ink hover:border-crisp-ink sm:px-4 ${tint} ${ring}`}
+      className={`inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border border-crisp-rule text-crisp-small font-medium text-crisp-ink hover:border-crisp-ink lg:w-auto lg:px-4 ${tint} ${ring}`}
     >
       <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-highlight" />
-      <span className="hidden sm:inline">{crispAsk.button}</span>
-      <span className="sr-only sm:hidden">{crispAsk.button}</span>
+      {/* Below `lg` the button is the mark alone, in a circle (Stephen, 19
+          Dec 2026); its name stays for screen readers. */}
+      <span className="sr-only lg:not-sr-only">{crispAsk.button}</span>
     </button>
   );
 };
