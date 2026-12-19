@@ -8,6 +8,13 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-19 (Home: Aplify Intelligence as a framed black panel)
+
+- The grey band was weak and one more left-right section (Stephen). It is
+  now one full-width rounded panel on the black, copy on the right, with
+  the scene set into the panel's left as a screen with one rounded corner
+  that runs off the panel's left edge and foot, like the overview cards'.
+
 ## 2026-12-19 (FAQ page)
 
 - New `/faq` (`views/crisp/faq`, `data/content/crisp-faq.ts`): 24 questions
