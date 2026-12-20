@@ -51,23 +51,23 @@ export const searchProblem = unwidow({
   eyebrow: "The first question",
   heading: "How far is it? Most careers sites can't say.",
   problem:
-    "A careers site's own search is usually the ATS's: a keyword box that can't find the job, or finds it three times under three titles. Most people looking for frontline work are on a phone and need a job near home. Job boards answer that better, so you pay a board to send people back to your own vacancies.",
+    "The search on most careers sites is the ATS's own: a keyword box that can't find the job, or finds it three times. People on a phone want a job near home, and boards answer that better. So you pay a board to send people back to your own vacancies. Like paying someone to walk your customers to your own front door.",
   points: [
     {
       lead: "Search by job and place.",
-      text: "A keyword and a town or postcode, with places suggested as you type.",
+      text: "A keyword and a town or postcode, with places suggested as they type.",
     },
     {
       lead: "Jobs near me.",
-      text: "One tap uses the person's location, puts the nearest job first and shows the miles on every one.",
+      text: "One tap uses their location, puts the nearest job first and shows the miles.",
     },
     {
       lead: "Filters that earn their place.",
-      text: "Job family, role, region, hours, brand and site, as few or as many as you like. A filter only appears when it would narrow the list.",
+      text: "Job family, role, region, hours, brand, site. A filter only appears when it would actually narrow the list.",
     },
     {
       lead: "Your whole careers site.",
-      text: "Every job and every filter on your main jobs page. A landing page is the same search, narrowed to one thing.",
+      text: "Every job and every filter, on your main jobs page. A landing page is the same search, narrowed down.",
     },
   ],
   compare: {
@@ -96,19 +96,19 @@ export const searchViews = unwidow({
   eyebrow: "List, grid or map",
   heading: "Some people read a list. Some want the map.",
   problem:
-    "People choose a job the way they choose a flat or a takeaway. Some scan a list. Some go straight to the map to see what is round the corner. One plain list of results only suits the first.",
+    "People pick a job the way they pick a flat or a takeaway. Some scan a list. Some go straight to the map to see what's round the corner. One plain list only suits the first lot.",
   points: [
     {
       lead: "Three views of the same results.",
-      text: "List, grid or map. The search stays exactly as it was when someone switches.",
+      text: "List, grid or map. Switch between them and the search stays exactly as it was.",
     },
     {
       lead: "A map that behaves like a map.",
-      text: "Pins gather where jobs cluster, it shows where you are, and you can search the area you are looking at. The map view is an add-on.",
+      text: "Pins gather where jobs cluster, it shows where you are, and you can search the area you're looking at. The map view is an add-on.",
     },
     {
       lead: "Back to where you were.",
-      text: "A row of the jobs someone has already looked at, so a good one is never lost.",
+      text: "A row of the jobs someone's already looked at, so a good one never gets lost.",
     },
   ],
   scene: {
@@ -131,19 +131,19 @@ export const searchClosed = unwidow({
   eyebrow: "The job page",
   heading: "A closed job shouldn't be a dead end.",
   problem:
-    "A link to a job lives on long after the job closes: in an old advert, a forwarded email, a search result. On most sites it lands on an error, or on a job nobody can apply for.",
+    "A job link outlives the job. It's in an old advert, a forwarded email, a Google result from March. Click it on most sites and you get an error, or a job that shut weeks ago. Not a great look.",
   points: [
     {
       lead: "A page for every job.",
-      text: "Each job has its own page, built on the server, so it loads fast and search engines and AI tools can read it.",
+      text: "Each job has its own page. It loads fast, and search engines and AI tools can read it.",
     },
     {
       lead: "Closed, with somewhere to go.",
-      text: "A closed job says so, offers the jobs that are open now, and tells search engines it has gone.",
+      text: "A closed job says so, shows what's open now, and tells search engines it's gone.",
     },
     {
       lead: "Every live job on one page.",
-      text: "One plain page lists everything that is open, for people and for search engines.",
+      text: "One plain page lists everything that's open, for people and for search engines.",
     },
   ],
   page: {
@@ -175,7 +175,7 @@ export const searchTravel = unwidow({
 export const searchCampaign = unwidow({
   eyebrow: "Campaign landing pages",
   heading: "The advert says night shifts in Leeds. So does the page.",
-  copy: "Send an advert for night shifts to a search box with every job you have, and people leave. So a landing page takes the search that runs your whole careers site and locks it to one job family, one place or one brand. It always shows what's open now.",
+  copy: "Send an advert for night shifts to a search box with every job you've got, and people leave. A landing page is the same search, locked to one job family, place or brand. It always shows what's open now.",
   /* Three screens, each with the one thing to know about it underneath.
      The note belongs to its screen: nothing is listed apart from the
      picture it explains. */
@@ -209,7 +209,7 @@ export const searchPages = unwidow({
   eyebrow: "Every page sells its own jobs",
   /* Not care-only (19 Dec 2026): the site must read as any employer's. */
   heading: "Drivers' page, driving jobs. Store page, that store's vacancies.",
-  copy: "Each page on your site lists its own live vacancies, in your colours, fonts and buttons, without anyone updating it.",
+  copy: "Each page on your site lists its own live vacancies, in your colours, fonts and buttons. Nobody has to update it.",
   tabsLabel: "Kinds of page",
   tabs: [
     {
@@ -242,7 +242,7 @@ export const searchPages = unwidow({
 export const searchEvents = unwidow({
   eyebrow: "Open days and events",
   heading: "Open days get the same short sign-up.",
-  copy: "An event has its own page with the venue and directions. Places are tracked, and attendance is recorded against the candidate.",
+  copy: "An event gets its own page, with the venue and directions. Places are counted, and attendance is recorded against the candidate.",
   ticket: {
     day: "Sat",
     time: "10am to 2pm",

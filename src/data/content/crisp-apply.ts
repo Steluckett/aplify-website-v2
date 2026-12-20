@@ -41,7 +41,7 @@ export const applyHero = unwidow({
   lead: "No account. No redirect.",
   accent: "Just apply.",
   standfirst:
-    "Aplify Apply sits behind every Apply button and replaces the long ATS form with a short application in your own branding, on the same page, built for phones.",
+    "Aplify Apply sits behind every Apply button and swaps the long ATS form for a short application: your branding, the same page, built for phones.",
   primary: "Book a demo",
   /* The hero sets the two ways to apply side by side: length is the picture. */
   compare: {
@@ -90,32 +90,32 @@ export const applyReasons = unwidow({
   eyebrow: "Why people give up",
   heading:
     "Nobody has ever thanked you for making them create another password.",
-  copy: "The application is where recruitment marketing either pays for itself or doesn't. Four things send people away.",
+  copy: "This is where all that recruitment marketing pays off, or doesn't. We've watched too many good campaigns die here. Four things send people away.",
   tabsLabel: "What sends people away",
   cards: [
     {
       kind: "account",
       label: "The account",
       title: "A registration wall first",
-      body: "An account and a password before a single question about the job, then an email to confirm it.",
+      body: "An account and a password before one question about the job. Then an email to confirm it. Most people just wanted to apply.",
     },
     {
       kind: "redirect",
       label: "The redirect",
       title: "A different web address",
-      body: "The careers site hands over to another system in someone else's branding, and people wonder if they are still in the right place.",
+      body: "Your careers site hands them to another system, in someone else's branding. Cue wondering if they're still in the right place.",
     },
     {
       kind: "form",
       label: "The form",
       title: "Twenty fields, most on the CV",
-      body: "Page after page of dates and history that are already on the CV they uploaded two screens ago.",
+      body: "Page after page of dates and history. All of it already on the CV they uploaded two screens ago.",
     },
     {
       kind: "phone",
       label: "The phone",
       title: "On a phone, on a break",
-      body: "A form built for a desk, opened on a phone. People leave, and you have paid for every one of those clicks.",
+      body: "A form built for a desk, opened on a phone. People leave, and you've paid for every one of those clicks.",
     },
   ],
   /** Words inside the four scenes. Generic form furniture, never a named product's screen. */
@@ -211,19 +211,19 @@ export const applyChanges = unwidow({
   heading:
     "Questions first, so nobody fills in a form for a job they can't do.",
   problem:
-    "On most forms the question that rules someone out comes last, if it is asked at all. They give twenty minutes to a job they could never have had, and your team reads an application it has to turn down.",
+    "On most forms the question that rules someone out comes last, if it's asked at all. So they spend twenty minutes on a job they could never have had, and your team reads it and has to say no.",
   points: [
     {
       lead: "A few questions, before anything else.",
-      text: "Yes or no: right to work, a licence, the hours. They come before the form, not after it.",
+      text: "Yes or no: right to work, a licence, the hours. Asked before the form, not after it.",
     },
     {
       lead: "A kind no, early.",
-      text: "Someone who isn't right finds out on a page that says so kindly, before they have filled anything in.",
+      text: "If it's not right for them, a page says so kindly. Before they've filled anything in.",
     },
     {
       lead: "Your questions, for each job.",
-      text: "Whatever the role really needs, asked once and in plain words.",
+      text: "Whatever the role really needs, asked once, in plain words.",
     },
   ],
   scene: {
@@ -248,15 +248,15 @@ export const applyForm = unwidow({
   eyebrow: "Your form",
   heading: "The form is yours. We'd keep it short.",
   problem:
-    "An ATS form asks everything it might ever need, of everyone, on day one. Most of it is already on the CV, and the rest can wait until you know you want to talk to them.",
+    "An ATS form asks for everything it might ever need, from everyone, on day one. Your life story, before anyone's said hello. Most of it's on the CV already. The rest can wait.",
   points: [
     {
       lead: "Build your own.",
-      text: "Questions that only appear when they apply, follow-ups, your own fields and file uploads.",
+      text: "Questions that only appear when they apply, follow-ups, your own fields, file uploads. Your form, your call.",
     },
     {
       lead: "A CV from the phone.",
-      text: "People add a CV or other files from wherever they are, checked for type and size.",
+      text: "A CV or other files, added from wherever they are. Checked for type and size.",
     },
     {
       lead: "Consent in the right place.",
@@ -311,11 +311,11 @@ export const applyAts = unwidow({
   eyebrow: "Into your dashboard",
   heading: "Every application lands in your dashboard.",
   problem:
-    "An application that arrives as an email, or waits in a queue nobody opens, is a person left waiting. And if you can't see which advert brought them, you can't tell which of your spend is working.",
+    "An application that sits in a queue nobody opens is a person left waiting. And if you can't see which advert brought them, you can't tell what's working. We've sat in that budget meeting.",
   points: [
     {
       lead: "The whole application, in one list.",
-      text: "The person, their CV and their answers, where your recruiters can work from them.",
+      text: "The person, their CV and their answers, all in one place for your recruiters.",
     },
     {
       lead: "Every applicant carries its channel.",
@@ -331,7 +331,7 @@ export const applyAts = unwidow({
     },
     {
       lead: "Into your ATS too.",
-      text: "Aplify is already integrated with major ATSs. If yours isn't one of them yet, it is on its way or we build it for you.",
+      text: "Aplify is already integrated with major ATSs. If yours isn't one of them yet, it's on its way, or it can be built for you.",
     },
   ],
   record: {
@@ -370,7 +370,7 @@ export const applyAts = unwidow({
 export const applyChoice = unwidow({
   eyebrow: "Your choice",
   heading: "Found wherever people look. Finished on your own site.",
-  copy: "Aplify Apply is optional. The job search works on your site either way. This is what changes when you turn it on.",
+  copy: "Aplify Apply is optional. The job search works either way. Here's what changes when you switch it on.",
   marks: ["google", "bing", "openai", "gemini", "perplexity"],
   marksLine: "Read by search engines and AI assistants",
   with: {
@@ -379,7 +379,7 @@ export const applyChoice = unwidow({
       {
         icon: "page",
         lead: "A page for every job.",
-        text: "On your own site, in your branding, built on the server so it loads fast.",
+        text: "On your own site, in your branding, and built to load fast.",
       },
       {
         icon: "found",
@@ -389,7 +389,7 @@ export const applyChoice = unwidow({
       {
         icon: "apply",
         lead: "They apply where they are.",
-        text: "No redirect and no account. The application is on the page they are already on.",
+        text: "No redirect, no account. The application's on the page they're already on.",
       },
       {
         icon: "source",

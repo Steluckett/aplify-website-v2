@@ -104,6 +104,7 @@ export const CrispProblem = () => (
       <Eyebrow>{crispProblem.eyebrow}</Eyebrow>
       <Heading>{crispProblem.heading}</Heading>
       <Lead>{crispProblem.body}</Lead>
+      <Lead className="mt-5">{crispProblem.bodyAfter}</Lead>
       {DRAWING === "chart" ? <Chart /> : null}
     </Container>
     {DRAWING === "leak" ? <Leak /> : null}

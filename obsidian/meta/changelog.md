@@ -8,6 +8,20 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-20 (Tone of voice: empathy, dry humour, tighter copy)
+
+- Sixteen exact swaps from the tone-of-voice change list (Home, Aplify Apply,
+  Job search, Get found, Platform, Talent pool, the demo form's finished
+  screen); the Get found hero is split over its two rows ("Send Google a
+  job," / "not a database row."); the Home problem section gained a second
+  paragraph (`crispProblem.bodyAfter`); the form's finished headline is "Done."
+  in `crisp-demo-form.ts` only, so the Aurora form keeps its own.
+- Then a pass over every body paragraph, intro and bullet across the six pages
+  for plainer, warmer, shorter copy, and a layer of "we know this problem"
+  (Stephen). Net length is about the same as before. Security and GDPR wording,
+  the FAQ and the legal pages are untouched; the FAQ is to move with Ask
+  Aplify's knowledge.
+
 ## 2026-12-19 (Home: Get found scene is the search, not the tidy-up)
 
 - The scene repeated the Aplify Intelligence panel now above it (Stephen).

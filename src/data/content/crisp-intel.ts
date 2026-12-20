@@ -73,12 +73,12 @@ export const intelWhy = unwidow({
   causes: [
     {
       title: "Ten recruiters, ten ways",
-      text: "One writes £12.60ph. One writes 12.60 per hour. One puts the town in the title, another the shift. Each is fine on its own. Together they are a search nobody can filter.",
+      text: "One writes £12.60ph. One writes 12.60 per hour. One puts the town in the title, another the shift. Each is fine on its own. Together they're a search nobody can filter.",
       points: ["The same pay, written five ways", "The same region, spelled three ways", "Shifts, towns and codes in the title"],
     },
     {
       title: "One box is all the ATS has",
-      text: "An ATS was built to run hiring, not to publish adverts. Pay is a line of free text. The place is a site code. There is nowhere to write a summary, and the description is one block.",
+      text: "An ATS was built to run hiring, not to publish adverts. Pay is a line of free text. The place is a site code. There's nowhere to write a summary, and the description is one block.",
       points: ["Pay as text, not as a figure", "A site code where a place should be", "No summary, no headings, no job family"],
     },
   ],
@@ -201,7 +201,7 @@ export const intelWords = unwidow({
   eyebrow: "Summary and description",
   heading: "The words get rewritten. The facts don't move.",
   problem:
-    "The description arrives as one block, often in capitals, opening with the pay and the reference all over again. There is no short version for a job card, because the ATS never had a box for one.",
+    "The description arrives as one block, often in capitals, opening with the pay and the reference all over again. There's no short version for a job card, because the ATS never had a box for one.",
   points: [
     { lead: "A summary for the card.", text: "About 40 words that open on the job and say what it asks for, written from the description itself." },
     { lead: "Headings people can scan.", text: "The same content, in clear sections. A list stays a list. Prose stays prose." },
@@ -264,7 +264,7 @@ export const intelRun = unwidow({
 export const intelBase = unwidow({
   eyebrow: "Why it matters",
   heading: "Everything else Aplify does stands on this.",
-  copy: "A search can only filter what is consistent. A map can only pin what has a place. Google can only show the pay if it is a figure.",
+  copy: "A search can only filter what's consistent. A map can only pin what has a place. Google can only show pay if it's a figure.",
   /* Six cards in the Home overview's manner (Stephen, 19 Dec 2026): the
      words, then a small scene that plays when the card is hovered, or on
      screen where there is no hover. `mini` picks the scene. */

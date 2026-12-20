@@ -110,7 +110,9 @@ export const crispProblem = unwidow({
   /* Widened 17 Dec 2026 (Stephen): people drop out across the whole
      journey, not only at the form, and Home has to say so before it shows
      what Aplify does about each part. No figures beyond the approved one. */
-  body: "The money goes into adverts, job boards, social and the careers site. Then people meet a job advert they can't make sense of, a search that can't tell them how far away it is, and a form built for HR. At each one, more of them leave.",
+  body: "You pay for the advert, the board, the social post and the careers site. Then the person who clicked hits a job title that's half a postcode, a search that can't say how far away anything is, and a form that wants a password before it'll say a word. They give up one step at a time, and you never see them go. That's the bit that hurts.",
+  /* The founders' own point, as a paragraph of its own (tone of voice pass, 20 Dec 2026). */
+  bodyAfter: "We built Aplify because we got fed up watching good campaigns die at a bad form.",
   /* The leak (Stephen, 17 Dec 2026): the problem drawn as people dropping
      away at each of the three places, which is what the paragraph says and
      what the rest of Home answers. It replaced a single line on a chart,
@@ -238,8 +240,8 @@ export const crispHow = unwidow({
 export const crispWhat = unwidow({
   id: "what-aplify-does",
   eyebrow: "What Aplify does",
-  heading: "One platform for the whole candidate journey.",
-  lead: "Aplify takes your jobs, cleans them up and gets them found. It gives people a proper job search and a short application, keeps them informed, and remembers them for next time.",
+  heading: "Every step a candidate takes, with fewer places to give up.",
+  lead: "Aplify takes your jobs, tidies them up and gets them found. People get a proper search and a short application, hear from you at every step, and you keep them for next time.",
   stages: [
     {
       href: "#get-found",
@@ -247,31 +249,31 @@ export const crispWhat = unwidow({
       /* The cleaning has its own band under the overview now (19 Dec 2026),
          so this card is only about where the jobs go. */
       title: "Found wherever people look",
-      text: "Sent to Google for Jobs, AI search and the job boards, and taken down everywhere when a job closes.",
+      text: "Out to Google for Jobs, AI search and the job boards. Closed means closed, everywhere.",
     },
     {
       href: "#job-search",
       label: "Job search",
       title: "A search people can use",
-      text: "Nearest first, with the travel time, on your own careers site and landing pages.",
+      text: "Nearest first, with the travel time. On your own careers site and landing pages.",
     },
     {
       href: "#aplify-apply",
       label: "Aplify Apply",
       title: "An application they finish",
-      text: "A short form on the same page. No account, no redirect, built for phones.",
+      text: "A short form on the same page. No account, no redirect, no pinching and zooming.",
     },
     {
       href: "#platform",
       label: "Platform",
       title: "Everyone kept informed",
-      text: "Every application in your dashboard, and every candidate emailed at each step.",
+      text: "Every application in your dashboard. Every candidate emailed at each step, so nobody's left guessing.",
     },
     {
       href: "#talent-pool",
       label: "Talent pool",
       title: "Kept for next time",
-      text: "People who missed out on this job hear about the next one that fits.",
+      text: "Missed out on this job? They hear about the next one that fits.",
     },
   ],
 } as const);
@@ -289,7 +291,7 @@ export const crispIntelBand = unwidow({
   id: "aplify-intelligence",
   eyebrow: "Aplify Intelligence",
   heading: "None of it works on the data your ATS sends.",
-  copy: "So every job is put right first. The title, the pay, the place, the summary: read and tidied as the job arrives, on every job. Everything below stands on it.",
+  copy: "It's nobody's fault. ATSs were built to run hiring, not to publish adverts. So every job gets put right before anyone sees it: title, pay, place, summary. Everything below stands on that.",
   link: { label: "See everything it puts right", href: "/aplify-intelligence" },
   fields: ["Title", "Pay", "Place", "Summary"],
   from: "From your ATS",
@@ -306,19 +308,19 @@ export const crispChapters = unwidow({
        Each chapter now says, once, what a clean job makes possible there. */
     heading: "Your jobs, found wherever people look.",
     problem:
-      "Most job hunts start on Google, an AI assistant or a job board, not on your careers site. A job only shows up there if it is labelled the way each one asks.",
+      "Most job hunts start on Google, an AI assistant or a job board. Not on your careers site. Write a cracking advert, label it wrong, and it may as well be in a drawer.",
     points: [
       {
         lead: "In Google's jobs box.",
-        text: "Every job carries the title, pay, place and dates Google asks for, because each is now a real figure and a real place.",
+        text: "Every job carries the title, pay, place and dates Google asks for. Real figures, real places.",
       },
       {
         lead: "Read by AI search.",
-        text: "A clear advert in plain words is one an assistant can find and quote.",
+        text: "Say it plainly and an assistant can find it and quote it. No wall of capitals.",
       },
       {
         lead: "Out to your job boards.",
-        text: "One clean feed for wherever else you advertise. When a job closes, it comes down everywhere.",
+        text: "One clean feed to wherever else you advertise. When a job closes, it comes down everywhere. No chasing ghosts.",
       },
     ],
     marks: ["google", "bing", "openai", "gemini", "perplexity"],
@@ -329,14 +331,14 @@ export const crispChapters = unwidow({
     eyebrow: "Job search",
     heading: "A job search that works like the apps on their phone.",
     problem:
-      "Most careers sites offer a keyword box and a long list. People want to know one thing first: can I get there?",
+      "Most careers sites give you a keyword box and a very long list. Forty jobs in, you find the one you liked is an hour's drive away. People just want to know: can I get there?",
     points: [
       {
         lead: "Nearest first.",
-        text: "Every result shows the travel time by car, by bus or on foot, because every job has a real place on the map.",
+        text: "Every result shows the time by car, bus or on foot. Every job has a real place on the map, so it can.",
       },
-      { lead: "List, grid or map.", text: "People browse the way they prefer." },
-      { lead: "On your own site.", text: "Your careers site and landing pages, in your brand." },
+      { lead: "List, grid or map.", text: "People browse however they like." },
+      { lead: "On your own site.", text: "Your careers site and your landing pages, in your brand. Not ours." },
     ],
     link: { label: "See the job search", href: "/job-search" },
   },
@@ -345,11 +347,11 @@ export const crispChapters = unwidow({
     eyebrow: "Aplify Apply",
     heading: "An application people actually finish.",
     problem:
-      "A typical ATS asks for an account, a password and an email confirmation before the first question. On a phone, on a break, most people give up.",
+      "A typical ATS wants an account, a password and a confirmation email before it asks one question. Try that on your phone, on a ten-minute break, with your bus about to turn up. You'd give up too.",
     points: [
-      { lead: "No account, no redirect.", text: "They apply on the page they are already on." },
-      { lead: "A few questions first.", text: "People find out early whether the job is for them." },
-      { lead: "Built for phones.", text: "They add a CV from the phone in their hand." },
+      { lead: "No account, no redirect.", text: "They apply on the page they're already on." },
+      { lead: "A few questions first.", text: "People find out early whether the job's right for them, before they've filled anything in." },
+      { lead: "Built for phones.", text: "They add a CV straight from their phone." },
     ],
     link: { label: "See Aplify Apply", href: "/aplify-apply" },
   },
@@ -360,18 +362,18 @@ export const crispChapters = unwidow({
        characters a line: "Every application in one place." was 31, so each
        sentence wrapped and the headline ran to four ragged lines (Stephen,
        18 Dec 2026). */
-    heading: "Applications in one place. Candidates kept informed.",
+    heading: "Nobody left wondering. Not them, not you.",
     problem:
-      "After they apply, most candidates hear nothing. And recruiters are left piecing together who applied, and from where.",
+      "After they apply, most people hear nothing. And you're left piecing together who applied, and from where. Then someone asks how the campaign did, and you open three spreadsheets.",
     points: [
       {
         lead: "One dashboard.",
-        text: "Every application lands with the channel that brought it, under a job family and region you can report on.",
+        text: "Every application lands with the channel that brought it, so you can report on what's working.",
       },
-      { lead: "Emails in your voice.", text: "Candidates hear from you at each step." },
+      { lead: "Emails in your voice.", text: "Candidates hear from you at every step, and it sounds like you." },
       {
         lead: "With your ATS, or without one.",
-        text: "Aplify is already integrated with major ATSs, and you don't need one at all.",
+        text: "Aplify is already integrated with major ATSs. And you don't need one at all.",
       },
     ],
     link: { label: "See the platform", href: "/platform" },
@@ -381,18 +383,18 @@ export const crispChapters = unwidow({
     eyebrow: "Talent pool",
     heading: "The people you didn't hire this time, ready for next time.",
     problem:
-      "Good people apply for one job, miss out and are never contacted again. The talent pool gives them a reason to stay in touch, and gives you somewhere to find them.",
+      "Good people apply, miss out, and never hear from you again. You know the one: great candidate, wrong moment, gone by the time the right job turns up. The talent pool keeps them in touch, and gives you somewhere to find them.",
     /* Both halves (Stephen, 17 Dec 2026: "only half of it is recruiter"):
        what the candidate gets, then what the recruiter can do. */
     points: [
       {
         lead: "A dashboard of their own.",
-        text: "Candidates sign in with an email link and see the latest jobs for them, stories from you and their profile.",
+        text: "They sign in with an email link. Latest jobs, stories from you, their own profile.",
       },
-      { lead: "New jobs by email.", text: "Jobs that fit them, as they go live, and never the same job twice." },
+      { lead: "New jobs by email.", text: "Jobs that fit them, as they go live. Never the same one twice." },
       {
         lead: "Search by skills.",
-        text: "Recruiters find people in plain words, each with a quality score and the reasons behind it.",
+        text: "Recruiters search in plain words, and get a quality score with the reasons behind it.",
       },
     ],
     link: { label: "See the talent pool", href: "/talent-pool" },
@@ -686,12 +688,12 @@ export const crispAts = unwidow({
     {
       label: "Applications",
       title: "Your ATS",
-      body: "Keep it. Jobs come in from it, and applications land in your Aplify dashboard and your ATS. Aplify is already integrated with major ATSs, and you don't need one at all to use it.",
+      body: "Keep it. Jobs come in from it, applications land in your dashboard and in your ATS. Aplify is already integrated with major ATSs, and you don't need one at all.",
     },
     {
       label: "Job search",
       title: "Your careers site and landing pages",
-      body: "The job search and the application sit on the site you already have, and on your campaign landing pages, in your branding. On WordPress, two settings to go live.",
+      body: "The search and the application sit on your site and your landing pages, in your branding. On WordPress, it's two settings to go live.",
     },
     {
       label: "Security",

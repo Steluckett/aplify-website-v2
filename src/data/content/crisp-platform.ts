@@ -63,7 +63,7 @@ export const platformDash = unwidow({
   eyebrow: "The dashboard",
   heading: "What came in today? One screen answers it.",
   problem:
-    "ATS screens are built for process and compliance, not for a quick look at what came in today. Recruiters without a connected ATS end up in shared inboxes and spreadsheets. And nobody can see at a glance where applicants came from, or how far they live from the job.",
+    "Your ATS is built for process and compliance, and it's good at both. Ask it \"what came in today?\" and it's another matter. Without one, it's a shared inbox, a spreadsheet and whoever remembers where things are. Either way, nobody can see where applicants came from, or how far they live. We've lived in those spreadsheets.",
   points: [
     {
       lead: "The numbers first.",
@@ -75,7 +75,7 @@ export const platformDash = unwidow({
     },
     {
       lead: "The person, not the form.",
-      text: "One record for each person, with everything they have applied for and every email they have had.",
+      text: "One record for each person, with everything they've applied for and every email they've had.",
     },
     {
       lead: "It looks like yours.",
@@ -106,7 +106,7 @@ export const platformEmails = unwidow({
   eyebrow: "Candidate emails",
   heading: "Hearing nothing is what puts people off applying again.",
   problem:
-    "Most applicants hear nothing after pressing submit, or get one automated line from a no-reply address. They don't apply to that employer again, and they tell others. ATS emails are hard for a recruitment team to edit and rarely look like the brand.",
+    "Most people hit submit and hear nothing. Or one line from a no-reply address, which is nothing with better manners. They don't apply again, and they tell their friends. ATS emails are hard to edit and rarely look like the brand.",
   points: [
     {
       lead: "Silence is a decision.",
@@ -114,7 +114,7 @@ export const platformEmails = unwidow({
     },
     {
       lead: "Your voice.",
-      text: "Twelve ready-made emails. Your team edits the words in plain text and the branded design is applied for them.",
+      text: "Twelve ready-made emails. Edit the words in plain text; the branded design looks after itself.",
     },
     {
       lead: "Know it arrived.",
@@ -128,15 +128,15 @@ export const platformReport = unwidow({
   eyebrow: "Reporting",
   heading: "Do you know which advert your last hire came from?",
   problem:
-    "Most teams can't see which advert, board or campaign produced a hire. The ATS records \"website\" or nothing at all, because the person was redirected and the tracking was lost on the way. So budget follows habit, not results, and good channels get cut.",
+    "Ask where your last hire came from and you'll get \"website\", which is true of everyone, or nothing at all. The tracking got lost on the redirect, so the budget follows habit, not results. Sometimes the channel that was working gets cut. That's a rotten one.",
   points: [
     {
       lead: "Caught at the door.",
-      text: "The source is captured on your own site, before any redirect can lose it, and travels with the application.",
+      text: "Caught on your own site, before any redirect can lose it, and kept with the application.",
     },
     {
       lead: "First touch, not last click.",
-      text: "The channel that first brought someone is remembered for 30 days. It is the one that earned them.",
+      text: "The channel that first brought someone is remembered for 30 days. It's the one that earned them.",
     },
     {
       lead: "Hires, not only applications.",
@@ -152,7 +152,7 @@ export const platformReport = unwidow({
 export const platformAts = unwidow({
   eyebrow: "Your ATS",
   heading: "Keep your ATS. Or don't have one at all.",
-  copy: "Jobs come from it on day one, and applications land in your dashboard. Aplify is already integrated with major ATSs, and if yours isn't one of them yet, it is on its way or we build it for you. No ATS? Create your jobs in Aplify and run everything from here.",
+  copy: "Jobs come from it on day one; applications land in your dashboard. Aplify is already integrated with major ATSs, and if yours isn't one yet, it's on its way or can be built. No ATS? Create your jobs in Aplify and run it all from here.",
   flow: { ats: "Your ATS", aplify: "Aplify", dashboard: "Your dashboard", jobs: "Jobs", applications: "Applications" },
   request: "Connected: applications go into your ATS as well",
 } as const);

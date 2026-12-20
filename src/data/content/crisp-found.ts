@@ -28,8 +28,8 @@ export const foundMeta = {
 export const foundHero = unwidow({
   eyebrow: "Get found",
   /* Two rows (Stephen, 15 Dec 2026): the second, in blue, is the point. */
-  lead: "Better jobs start",
-  accent: "with better data.",
+  lead: "Send Google a job,",
+  accent: "not a database row.",
   standfirst: "Every job is collected from your ATS, cleaned up once, and sent everywhere people look for work.",
   primary: "Book a demo",
   clean: {
@@ -136,7 +136,7 @@ export type MarkName = "google" | "bing" | "openai" | "gemini" | "perplexity";
 export const foundOut = unwidow({
   eyebrow: "Where your jobs go",
   heading: "One clean job. Everywhere people look.",
-  copy: "People look for work in four places now. Each one needs something different from a job, and a raw ATS feed gives none of them what they need.",
+  copy: "People look for work in four places now. Each wants something different from a job, and a raw ATS feed gives none of them what it needs.",
   channels: [
     { href: "#google-for-jobs", label: "Google for Jobs", line: "The jobs box above the results", marks: ["google"] },
     { href: "#organic-search", label: "Organic search", line: "The ordinary results underneath", marks: ["google", "bing"] },
@@ -151,19 +151,19 @@ export const foundGoogle = unwidow({
   marks: ["google"],
   heading: "Search Google for one of your jobs. Is it in the jobs box?",
   problem:
-    "The jobs box sits above the normal results, and a lot of job searches start there. Your jobs may be in it already, but through a job board, with the board's apply journey attached. Or they are there with the wrong employer, no pay and a date that has passed, while a fuller listing from someone else sits above them.",
+    "A lot of job searches start in the jobs box. Yours might be in it, but through a job board, with the board's apply journey attached. Or they're there with the wrong employer, no pay and a date that's already passed, under somebody else's fuller listing. We've been in that seat. It stings.",
   points: [
     {
       lead: "A page for every job.",
-      text: "Each job gets its own page on your careers site or landing pages, built on the server and labelled the way Google asks, so Google sees the whole job and not an empty shell.",
+      text: "Each job gets its own page on your site, labelled the way Google asks. Google sees the whole job, not an empty shell.",
     },
     {
       lead: "Your name on the listing.",
-      text: "The job stays on your site, in your branding, and the apply button leads to your own form. That is why this comes with Aplify Apply.",
+      text: "The job stays on your site, in your branding, and Apply goes to your own form. That's why this comes with Aplify Apply.",
     },
     {
       lead: "Closed means closed.",
-      text: "When a job closes, its page says so and Google takes it down. Nobody is sent to a dead advert.",
+      text: "When a job closes, its page says so and Google takes it down. Nobody gets sent to a dead advert.",
     },
   ],
   check: {
@@ -207,11 +207,11 @@ export const foundSeen = unwidow({
   items: [
     {
       lead: "Someone else's job sits above yours.",
-      text: "Their listing shows the pay, the hours and a full address. Google has more to put in front of a candidate, and more to match a search with.",
+      text: "Their listing shows the pay, the hours and a full address. Google has more to work with.",
     },
     {
       lead: "Yours is there, but through a job board.",
-      text: "Google shows where it got the job. When that is a board, the apply goes to the board and usually on to the same long ATS form. You are found, and then you lose them.",
+      text: "Google shows where it got the job. When that's a board, the apply goes to the board, and usually on to the same long ATS form. You're found, then you lose them.",
     },
     {
       lead: "A job you closed is still listed.",
@@ -255,19 +255,19 @@ export const foundOrganic = unwidow({
   marks: ["google", "bing"],
   heading: "Under the jobs box, the ordinary results still count.",
   problem:
-    "Most ATS job pages sit on the ATS's address, not yours, and are put together in the browser after the page loads. A search engine that arrives often finds an empty page. Any visits those jobs do earn go to someone else's site.",
+    "Most ATS job pages sit on the ATS's address, not yours, and only assemble themselves after the page loads. Google turns up, knocks, and the job hasn't loaded. Any visit it does get goes to someone else's website.",
   points: [
     {
       lead: "Every job on your own site.",
-      text: "A page of its own for each job, on your careers site or landing pages, at an address people and search engines can read.",
+      text: "A page of its own for each job, on your site, at an address people and search engines can read.",
     },
     {
       lead: "The whole job is in the page.",
-      text: "Pages are built on the server, so the title, pay and place are there the moment Google or Bing arrives. Nothing waits on a script.",
+      text: "The title, pay and place are already in the page when Google or Bing arrives. Nothing waits on a script.",
     },
     {
       lead: "A map that stays current.",
-      text: "New jobs join your sitemap and closed ones leave it, so search engines are not sent to jobs that have gone.",
+      text: "New jobs join your sitemap, closed ones leave it. Search engines aren't sent to jobs that have gone.",
     },
   ],
   page: {
@@ -291,7 +291,7 @@ export const foundAi = unwidow({
   marks: ["openai", "gemini", "perplexity"],
   heading: "If someone asks ChatGPT for jobs like yours nearby, do you come up?",
   problem:
-    "More people now ask an assistant instead of typing a search. There is no page of results to work your way up. There is one answer, and a job is either in it or it is not.",
+    "More people now ask an assistant instead of typing a search. No page of results to work your way up, no page two to hide on. One answer, and a job is either in it or it isn't.",
   routes: [
     { label: "Traditional search", marks: ["google", "bing"], steps: ["Search", "Results", "Website"] },
     { label: "AI search", marks: ["openai", "gemini", "perplexity"], steps: ["Question", "Answer"] },
@@ -323,7 +323,7 @@ export const foundAi = unwidow({
   points: [
     {
       lead: "The same groundwork as Google.",
-      text: "Every job page carries its facts in a form machines can read. There is no separate feed for AI tools to keep up.",
+      text: "Every job page carries its facts in a form machines can read. No separate feed to keep up.",
     },
     {
       lead: "Facts worth quoting.",
@@ -341,11 +341,11 @@ export const foundBoards = unwidow({
   eyebrow: "Job boards",
   heading: "Once a feed is clean, it's an asset.",
   problem:
-    "Most boards take your jobs as a feed, and each one wants it laid out its own way. Send the raw ATS feed and every board shows the same codes, the same missing pay and the jobs that closed last week.",
+    "Most boards take your jobs as a feed, each laid out its own way. Send the raw ATS feed and every board shows the same codes, the same missing pay and jobs that closed last week. A perfectly good job, looking like a typo.",
   points: [
     {
       lead: "A feed for each board.",
-      text: "The cleaned-up jobs go out as a ready-made feed for every board and partner you use, in the shape that board asks for.",
+      text: "Cleaned-up jobs go out as a ready-made feed for every board you use, in the shape each one asks for.",
     },
     {
       lead: "The apply comes back to you.",

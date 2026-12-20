@@ -50,7 +50,7 @@ export const talentProblem = unwidow({
   eyebrow: "The people you don't hire",
   heading: "What happens to the good people you don't hire?",
   problem:
-    "Recruitment teams pay to attract good people, turn most of them down for today's job, and never contact them again. Next month they pay to attract the same people. Old applicants sit in the ATS, where nobody can search them by what they can actually do.",
+    "You pay to attract good people. You can't hire all of them, so most get a polite no. Next month you pay to find them all over again. Meanwhile they sit in the ATS, where nobody can search them by what they can actually do.",
   points: [
     {
       lead: "You already paid for them.",
@@ -62,7 +62,7 @@ export const talentProblem = unwidow({
     },
     {
       lead: "They already know you.",
-      text: "A growing pool of people who have seen your jobs and wanted one.",
+      text: "A growing pool of people who've seen your jobs and wanted one.",
     },
   ],
   /* One job, played twice: the same applicants without a talent pool and
@@ -188,7 +188,7 @@ export const talentManagers = unwidow({
   id: "talent-managers",
   eyebrow: "For managers",
   heading: "See who's actually using it.",
-  problem: "A talent pool nobody opens is just another list. So the pool reports on its own use, person by person, month by month.",
+  problem: "A talent pool nobody opens is just another list. We've all got one. So the pool reports on its own use, person by person, month by month.",
   points: [
     { lead: "Usage per person.", text: "Profiles viewed, CVs downloaded, notes written, invites sent and time spent." },
     { lead: "Activity over time.", text: "A daily view of how much the pool is being used." },
@@ -318,7 +318,7 @@ export const talentCandidate = unwidow({
   id: "talent-candidate",
   eyebrow: "The candidate's side",
   heading: "Not just a list of names. A reason to stay.",
-  problem: "Most people aren't ready to apply the first time. So joining gets them something: their own dashboard on your site, in your brand, with the latest jobs for the work they chose.",
+  problem: "Most people aren't ready to apply first time. So joining gets them something: their own dashboard, in your brand, with the latest jobs for the work they chose.",
   points: [
     { lead: "One nudge at a time.", text: "Add a CV, finish your profile, turn on job alerts: the next useful step, never a list of chores." },
     { lead: "Stories from you.", text: "Articles and videos matched to their kind of work, so there is a reason to return." },
@@ -378,11 +378,11 @@ export const talentEmail = unwidow({
   points: [
     {
       lead: "New jobs, near them.",
-      text: "An alert when a job goes live that fits the work they asked for and how far they said they would travel.",
+      text: "An alert when a job goes live that fits the work they chose and how far they'll travel.",
     },
     {
       lead: "Never the same job twice.",
-      text: "Each email only carries jobs they have not been sent before.",
+      text: "Each email only carries jobs they haven't been sent before.",
     },
     {
       lead: "Their data, their control.",
@@ -450,7 +450,7 @@ export const talentSearch = unwidow({
 export const talentPerson = unwidow({
   eyebrow: "One person",
   heading: "Open anyone. Everything you need to make the call.",
-  copy: "Their score and how it was reached, your team's notes, what they have applied for and the live jobs that fit. Email, call or find more people like them from the same place.",
+  copy: "Their score and how it was reached, your team's notes, what they've applied for and the live jobs that fit. Email, call or find more people like them from the same place.",
   card: {
     label:
       "A talent pool member opened by a recruiter. A header with email, call, CV and find similar, a summary of score, availability, right to work and work status, and three tabs: an overview with a quality score of 94 broken into seven weighted parts, the team's notes with a new one being added, and the jobs they have applied for beside the live jobs that fit them",
@@ -555,7 +555,7 @@ export const talentRecords = unwidow({
   id: "talent-records",
   eyebrow: "Records and consent",
   heading: "One person. One record. One timeline.",
-  problem: "An applicant and a talent pool member are the same person, so they are the same record. Nothing is typed in twice.",
+  problem: "An applicant and a talent pool member are the same person, so they're the same record. Nothing is typed in twice.",
   points: [
     { lead: "Applications and the pool, joined up.", text: "Open a pool member and see what they applied for. Open an applicant and see whether they are in the pool." },
     { lead: "Notes follow the person.", text: "Wherever they are viewed, with who wrote them." },

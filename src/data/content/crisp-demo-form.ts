@@ -15,6 +15,8 @@ export const crispDemoForm = {
   sending: "Sending",
   /** Shown if the request could not be sent and the server gave no reason. */
   failed: "We couldn't send that just now. Try again in a moment.",
+  /* The finished screen's headline (tone of voice pass, 20 Dec 2026). Here, not in `book-demo.ts`, so the Aurora form keeps its own. One line, so nothing takes the accent blue. */
+  done: { ...bookDemo.done, lines: ["Done."] },
   agenda: {
     ...bookDemo.agenda,
     /* Everything the site sells, so anyone can ask about any or all of it
