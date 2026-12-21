@@ -7,8 +7,9 @@ import { Band, Container, Eyebrow, Heading, Lead } from "./primitives";
 import { CrispRace } from "./race";
 
 /**
- * Which drawing the completion problem carries. Two are built:
+ * Which drawing the completion problem carries. Three are built:
  *
+ * `cuts`   a route that thins at eight cuts (Stephen, 21 Dec 2026). Live.
  * `chart`  the Brandon Trust line, falling from 85% to 30% (the first one).
  * `leak`   a river of people hitting three walls and piling up (`CrispLeak`).
  *
@@ -16,7 +17,7 @@ import { CrispRace } from "./race";
  * problem section is a single line on a chart. Stephen had it saved as an
  * option and the chart brought back for now. To swap, change this one word.
  */
-const DRAWING = "chart" as "chart" | "leak";
+const DRAWING = "cuts" as "cuts" | "chart" | "leak";
 
 const W = 1200;
 const H = 300;
@@ -81,6 +82,92 @@ const Chart = () => {
   );
 };
 
+/** How thick the route is at each cut, in rem: it starts at a rope and ends at a thread. */
+const THICKNESS = [1.25, 1.1, 0.95, 0.8, 0.65, 0.5, 0.375, 0.25] as const;
+
+/** A short upright tick joining a label to the route. */
+const Tick = () => <i aria-hidden className="block h-3 w-px bg-crisp-muted/50" />;
+
+/**
+ * The cuts: the route a candidate takes, thinning at eight places (Stephen,
+ * 21 Dec 2026, from "death by a thousand cuts"). Bare on the grey band, no
+ * frame, no figures. It is laid across the page from `md` and down it on a
+ * phone, and is drawn once, by a spring on its clip-path, when it comes into
+ * view. One orange mark only: the few who are still there at the end.
+ */
+const Cuts = () => {
+  const { cuts } = crispProblem;
+  return (
+    <figure className="mt-crisp-rhythm-content" role="img" aria-label={cuts.label}>
+      <div aria-hidden className="hidden md:block">
+        <Inview
+          mode="once"
+          from={{ clipPath: "inset(0% 100% 0% 0%)" }}
+          to={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          config={{ tension: 40, friction: 26 }}
+        >
+          <ol className="flex gap-2">
+            {cuts.items.map((label, i) => {
+              const up = i % 2 === 0;
+              return (
+                <li key={label} className="grid min-w-0 flex-1 grid-rows-[4.5rem_1.5rem_4.5rem]">
+                  <span className={`flex flex-col items-center justify-end gap-1.5 text-center ${up ? "" : "invisible"}`}>
+                    <span className="text-crisp-small leading-snug text-balance text-crisp-ink">{label}</span>
+                    <Tick />
+                  </span>
+                  <span className="flex items-center">
+                    <i className="block w-full rounded-full bg-crisp-accent" style={{ height: `${THICKNESS[i]}rem` }} />
+                  </span>
+                  <span className={`flex flex-col items-center justify-start gap-1.5 text-center ${up ? "invisible" : ""}`}>
+                    <Tick />
+                    <span className="text-crisp-small leading-snug text-balance text-crisp-ink">{label}</span>
+                  </span>
+                </li>
+              );
+            })}
+            <li className="grid w-24 shrink-0 grid-rows-[4.5rem_1.5rem_4.5rem]">
+              <span className="flex flex-col items-center justify-end gap-1.5 text-center">
+                <span className="text-crisp-small leading-snug text-crisp-ink">{cuts.end}</span>
+                <Tick />
+              </span>
+              <span className="flex items-center justify-center">
+                <i className="block size-3 rounded-full bg-crisp-highlight" />
+              </span>
+              <span />
+            </li>
+          </ol>
+        </Inview>
+      </div>
+
+      <div aria-hidden className="md:hidden">
+        <Inview
+          mode="once"
+          from={{ clipPath: "inset(0% 0% 100% 0%)" }}
+          to={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          config={{ tension: 40, friction: 26 }}
+        >
+          <ol className="flex flex-col gap-1.5">
+            {cuts.items.map((label, i) => (
+              <li key={label} className="flex items-center gap-5">
+                <span className="flex w-6 shrink-0 justify-center">
+                  <i className="block h-10 rounded-full bg-crisp-accent" style={{ width: `${THICKNESS[i]}rem` }} />
+                </span>
+                <span className="text-crisp-ui text-crisp-ink">{label}</span>
+              </li>
+            ))}
+            <li className="flex items-center gap-5 pt-1.5">
+              <span className="flex w-6 shrink-0 justify-center">
+                <i className="block size-3 rounded-full bg-crisp-highlight" />
+              </span>
+              <span className="text-crisp-ui text-crisp-ink">{cuts.end}</span>
+            </li>
+          </ol>
+        </Inview>
+      </div>
+    </figure>
+  );
+};
+
 /** The leak, at the full width of the screen, with the reasons spelt out where the gates have no room for them. */
 const Leak = () => (
   <>
@@ -104,10 +191,18 @@ export const CrispProblem = () => (
       <Eyebrow>{crispProblem.eyebrow}</Eyebrow>
       <Heading>{crispProblem.heading}</Heading>
       <Lead>{crispProblem.body}</Lead>
-      <Lead className="mt-5">{crispProblem.bodyAfter}</Lead>
+      {DRAWING === "cuts" ? <Cuts /> : null}
       {DRAWING === "chart" ? <Chart /> : null}
     </Container>
     {DRAWING === "leak" ? <Leak /> : null}
+    <Container>
+      <Reveal variant="up">
+        <p className="mt-crisp-rhythm-content max-w-crisp-measure-lead text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-muted">
+          <span className="inline-block text-balance">{crispProblem.closingMuted}</span>{" "}
+          <b className="inline-block font-normal text-balance text-crisp-ink">{crispProblem.closing}</b>
+        </p>
+      </Reveal>
+    </Container>
   </Band>
 );
 

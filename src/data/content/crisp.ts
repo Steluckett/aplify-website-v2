@@ -110,9 +110,33 @@ export const crispProblem = unwidow({
   /* Widened 17 Dec 2026 (Stephen): people drop out across the whole
      journey, not only at the form, and Home has to say so before it shows
      what Aplify does about each part. No figures beyond the approved one. */
-  body: "You pay for the advert, the board, the social post and the careers site. Then the person who clicked hits a job title that's half a postcode, a search that can't say how far away anything is, and a form that wants a password before it'll say a word. They give up one step at a time, and you never see them go. That's the bit that hurts.",
-  /* The founders' own point, as a paragraph of its own (tone of voice pass, 20 Dec 2026). */
-  bodyAfter: "We built Aplify because we got fed up watching good campaigns die at a bad form.",
+  body: "It's never one big thing. It's death by a thousand cuts. You pay for the advert, the board, the social post and the careers site, then people drop away at every step, and you never see them go. That's the bit that hurts.",
+  /* The hinge into the answer (Stephen, 21 Dec 2026): who is saying this.
+     The Aurora site's "Why we built it" line, without its last sentence,
+     which tied the whole story to the form. */
+  closingMuted: "Aplify wasn't built by software people trying to understand recruitment.",
+  closing: "It was built by recruitment people who got tired of the software.",
+  /* The cuts (Stephen, 21 Dec 2026): the playbook's "death by a thousand
+     cuts" drawn as a route that thins at eight places, in the order a
+     candidate meets them. They are the places the five chapters beneath
+     answer, not only the form: found, search, the apply journey, the
+     silence after it, and being let go for good. No figures: there are no
+     approved ones. */
+  cuts: {
+    label:
+      "A candidate's route from your advert, getting thinner at eight cuts: not found, can't say how far, sent elsewhere, make an account, twenty fields, on a phone, silence, never heard again. Only a few are still there at the end",
+    items: [
+      "Not found",
+      "Can't say how far",
+      "Sent elsewhere",
+      "Make an account",
+      "Twenty fields",
+      "On a phone",
+      "Silence",
+      "Never heard again",
+    ],
+    end: "Still here",
+  },
   /* The leak (Stephen, 17 Dec 2026): the problem drawn as people dropping
      away at each of the three places, which is what the paragraph says and
      what the rest of Home answers. It replaced a single line on a chart,

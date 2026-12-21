@@ -8,6 +8,22 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-21 (Home problem section: the cuts)
+
+- The drop-off line is replaced by a route that thins at eight cuts, from
+  "death by a thousand cuts" (Stephen): not found, can't say how far, sent
+  elsewhere, make an account, twenty fields, on a phone, silence, never heard
+  again. They are the places the five chapters beneath answer, not only the
+  form. Bare on the grey, no figures; drawn once by a spring on its
+  clip-path; down the page on a phone; one orange mark for who is still there.
+  `DRAWING = "cuts"` in `views/crisp/problem.tsx`; the line and the leak stay
+  as options. The Brandon Trust 85% to 30% is carried by the proof band.
+- Body now opens "It's never one big thing. It's death by a thousand cuts."
+  The "We built Aplify..." line is gone (it tied the story to the form); the
+  section closes on the Aurora site's origin line, minus its last sentence:
+  "Aplify wasn't built by software people trying to understand recruitment.
+  It was built by recruitment people who got tired of the software."
+
 ## 2026-12-20 (Tone of voice: empathy, dry humour, tighter copy)
 
 - Sixteen exact swaps from the tone-of-voice change list (Home, Aplify Apply,
