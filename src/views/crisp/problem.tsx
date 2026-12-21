@@ -82,8 +82,8 @@ const Chart = () => {
   );
 };
 
-/** How thick the route is at each cut, in rem: it starts at a rope and ends at a thread. */
-const THICKNESS = [1.25, 1.1, 0.95, 0.8, 0.65, 0.5, 0.375, 0.25] as const;
+/** How thick the route is at each cut, in rem: it starts at a rope and ends at a thread, and loses most of it early. */
+const THICKNESS = [2.75, 2.2, 1.7, 1.3, 0.95, 0.65, 0.4, 0.2] as const;
 
 /** A short upright tick joining a label to the route. */
 const Tick = () => <i aria-hidden className="block h-3 w-px bg-crisp-muted/50" />;
@@ -110,7 +110,7 @@ const Cuts = () => {
             {cuts.items.map((label, i) => {
               const up = i % 2 === 0;
               return (
-                <li key={label} className="grid min-w-0 flex-1 grid-rows-[4.5rem_1.5rem_4.5rem]">
+                <li key={label} className="grid min-w-0 flex-1 grid-rows-[4.5rem_3rem_4.5rem]">
                   <span className={`flex flex-col items-center justify-end gap-1.5 text-center ${up ? "" : "invisible"}`}>
                     <span className="text-crisp-small leading-snug text-balance text-crisp-ink">{label}</span>
                     <Tick />
@@ -125,7 +125,7 @@ const Cuts = () => {
                 </li>
               );
             })}
-            <li className="grid w-24 shrink-0 grid-rows-[4.5rem_1.5rem_4.5rem]">
+            <li className="grid w-24 shrink-0 grid-rows-[4.5rem_3rem_4.5rem]">
               <span className="flex flex-col items-center justify-end gap-1.5 text-center">
                 <span className="text-crisp-small leading-snug text-crisp-ink">{cuts.end}</span>
                 <Tick />
@@ -149,14 +149,14 @@ const Cuts = () => {
           <ol className="flex flex-col gap-1.5">
             {cuts.items.map((label, i) => (
               <li key={label} className="flex items-center gap-5">
-                <span className="flex w-6 shrink-0 justify-center">
+                <span className="flex w-12 shrink-0 justify-center">
                   <i className="block h-10 rounded-full bg-crisp-accent" style={{ width: `${THICKNESS[i]}rem` }} />
                 </span>
                 <span className="text-crisp-ui text-crisp-ink">{label}</span>
               </li>
             ))}
             <li className="flex items-center gap-5 pt-1.5">
-              <span className="flex w-6 shrink-0 justify-center">
+              <span className="flex w-12 shrink-0 justify-center">
                 <i className="block size-3 rounded-full bg-crisp-highlight" />
               </span>
               <span className="text-crisp-ui text-crisp-ink">{cuts.end}</span>

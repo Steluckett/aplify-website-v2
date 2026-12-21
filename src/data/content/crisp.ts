@@ -124,13 +124,13 @@ export const crispProblem = unwidow({
      approved ones. */
   cuts: {
     label:
-      "A candidate's route from your advert, getting thinner at eight cuts: not found, can't say how far, sent elsewhere, make an account, twenty fields, on a phone, silence, never heard again. Only a few are still there at the end",
+      "A candidate's route from your advert, getting thinner at eight cuts: not found, can't say how far, sent elsewhere, make an account, 50 form fields, on a phone, silence, never heard again. Only a few are still there at the end",
     items: [
       "Not found",
       "Can't say how far",
       "Sent elsewhere",
       "Make an account",
-      "Twenty fields",
+      "50 form fields",
       "On a phone",
       "Silence",
       "Never heard again",
