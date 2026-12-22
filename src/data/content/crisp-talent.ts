@@ -41,7 +41,7 @@ export const talentHero = unwidow({
   eyebrow: "Talent pool",
   lead: "You already paid for that candidate.",
   accent: "Keep them.",
-  standfirst: "The people you turned down for one job, and the people who simply want to work for you. Kept warm, and found again in plain words.",
+  standfirst: "The ones who just missed out, and the ones who searched and found nothing that day. They wanted to work for you. Keep them warm, and find them again in plain words.",
   primary: "Book a demo",
 } as const);
 

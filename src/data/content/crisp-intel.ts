@@ -42,7 +42,7 @@ export const intelHero = unwidow({
   lead: "The job is good.",
   accent: "The data isn't.",
   standfirst:
-    "Every job that leaves an ATS carries the same handful of faults. Aplify Intelligence puts each one right, on every job, before a single person sees it.",
+    "Every job that leaves an ATS carries the same handful of faults: a shouted title, pay as a riddle, a place no map has heard of. Aplify Intelligence puts each one right before a single person sees it.",
   primary: "Book a demo",
   /* One job, field by field: what arrived, and what it became. Nine fields,
      because that is how far it goes. `raw` is what the feed held. */

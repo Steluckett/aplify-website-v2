@@ -177,34 +177,69 @@ export const Ai = () => {
           </Reveal>
         </div>
 
-        <Reveal variant="rise" className="mt-12">
-          <div className="overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface">
-            <ul className="grid border-b border-crisp-rule lg:grid-cols-2">
-              {foundAi.routes.map((r) => (
-                <li
-                  key={r.label}
-                  className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-crisp-rule p-6 not-last:border-b md:p-10 lg:not-last:border-r lg:not-last:border-b-0"
-                >
-                  <span className="flex items-center gap-3">
-                    <Marks names={r.marks} />
-                    <span className="text-crisp-button font-medium text-crisp-ink">{r.label}</span>
-                  </span>
-                  <ol className="flex items-center gap-3 text-crisp-button text-crisp-ink">
-                    {r.steps.map((s, i) => (
-                      <li key={s} className="flex items-center gap-3">
-                        {i ? <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-muted" /> : null}
-                        {s}
-                      </li>
-                    ))}
-                  </ol>
-                </li>
-              ))}
-            </ul>
-            <p className="max-w-crisp-measure-head p-6 text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-muted md:p-10 md:py-14">
-              {foundAi.statement} <span className="text-crisp-ink">{foundAi.statementAccent}</span>
+        {/* The difference between the two kinds of search, and the line it
+            leads to. Laid out as our own split (Stephen, 22 Dec 2026): the
+            two routes drawn as steps on the left and the line on the right in
+            one colour (the rows above and below it are words left, picture
+            right, so this one is turned round), so the shorter route is seen, not read. It
+            was one tall box with a two-tone statement under a row of text,
+            which was SonicJobs' arrangement. */}
+        <Grid className="mt-12 items-center gap-y-10 md:mt-16">
+          <Reveal variant="up" className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8">
+            <p className="text-crisp-statement leading-crisp-display tracking-crisp-display text-balance text-crisp-ink">
+              {foundAi.statement} {foundAi.statementAccent}
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+          <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
+            <ul className="overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface">
+              {foundAi.routes.map((r, n) => {
+                const ai = n === foundAi.routes.length - 1;
+                const most = Math.max(...foundAi.routes.map((x) => x.steps.length));
+                return (
+                  <li key={r.label} className="p-6 not-last:border-b not-last:border-crisp-rule md:p-8">
+                    <p className="flex items-center gap-3">
+                      <Marks names={r.marks} />
+                      <span className="text-crisp-button font-medium text-crisp-ink">{r.label}</span>
+                    </p>
+                    <ol className="mt-5 flex flex-wrap items-center gap-2">
+                      {Array.from({ length: most }, (_, i) => {
+                        const step = r.steps[i];
+                        const end = i === r.steps.length - 1;
+                        return (
+                          <li key={step ?? `gap-${i}`} className="flex items-center gap-2">
+                            {i ? (
+                              <ArrowRight
+                                aria-hidden
+                                strokeWidth={ICON_STROKE}
+                                className={`size-4 ${step ? "text-crisp-muted" : "text-crisp-rule"}`}
+                              />
+                            ) : null}
+                            {step ? (
+                              <span
+                                className={`flex h-10 items-center rounded-full px-4 text-crisp-ui font-medium ${
+                                  end && ai
+                                    ? "bg-crisp-accent text-crisp-action-ink"
+                                    : end
+                                      ? "bg-crisp-ink text-crisp-ground"
+                                      : "border border-crisp-rule text-crisp-ink"
+                                }`}
+                              >
+                                {step}
+                              </span>
+                            ) : (
+                              /* The step AI search does not have: no page of results to visit. */
+                              <span aria-hidden className="h-10 w-24 rounded-full border border-dashed border-crisp-rule" />
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+        </Grid>
 
         <Grid className="mt-12 items-center gap-y-12 md:mt-16">
           <Reveal variant="up" className="col-span-12 lg:col-span-5">

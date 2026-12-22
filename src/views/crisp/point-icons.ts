@@ -25,6 +25,7 @@ import {
   Globe,
   Handshake,
   Heading,
+  History,
   HeartHandshake,
   Inbox,
   Layers,
@@ -90,6 +91,11 @@ import {
  * written by the model, so they cannot have icons of their own.
  */
 const ICONS: Record<string, LucideIcon> = {
+  /* Ask Aplify's one written answer (`OVERVIEW` in the knowledge file) */
+  "Found.": Search,
+  "Finished.": BadgeCheck,
+  "Kept.": Users,
+
   /* Home's chapters */
   "In Google's jobs box.": Search,
   "Built for SEO.": TextSearch,
@@ -111,15 +117,14 @@ const ICONS: Record<string, LucideIcon> = {
   /* Aplify Apply */
   "A few questions, before anything else.": ListChecks,
   "A kind no, early.": HeartHandshake,
-  "Your questions, for each job.": SlidersHorizontal,
+  "Different for each job family.": SlidersHorizontal,
   "Build your own.": Blocks,
-  "A CV from the phone.": FileUp,
+  "CVs and other files.": FileUp,
   "Consent in the right place.": BadgeCheck,
   "Your branding throughout.": Palette,
   "The whole application, in one list.": Inbox,
   "Every applicant carries its channel.": Tag,
   "Nobody left wondering.": MailCheck,
-  "A way to stay in touch.": BellRing,
   "Into your ATS too.": ArrowRightLeft,
 
   /* Get found */
@@ -170,7 +175,7 @@ const ICONS: Record<string, LucideIcon> = {
   "Your whole careers site.": PanelsTopLeft,
   "Three views of the same results.": LayoutGrid,
   "A map that behaves like a map.": Map,
-  "Back to where you were.": Undo2,
+  "Recently viewed jobs.": History,
   "Closed, with somewhere to go.": Signpost,
   "Every live job on one page.": List,
 

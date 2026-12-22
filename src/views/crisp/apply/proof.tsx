@@ -96,9 +96,6 @@ export const ApplyProof = () => (
               })}
             </ul>
           </Grid>
-          <p className="mt-8 border-t border-crisp-rule pt-4 text-crisp-small text-crisp-muted">
-            {cost.note}
-          </p>
         </div>
       </Reveal>
     </Container>

@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { z } from "zod";
 
-import { KNOWLEDGE, PAGES, type PageId, PROOF, type ProofId, RULES } from "@/data/knowledge/aplify-public";
+import { KNOWLEDGE, OVERVIEW, PAGES, type PageId, PROOF, type ProofId, RULES } from "@/data/knowledge/aplify-public";
 import { getServerEnv } from "@/env";
 import { ApiError, handle } from "@/lib/api";
 import { checkAskLimit } from "@/lib/api/ask-limit";
@@ -78,6 +78,12 @@ const LIMIT_MESSAGE = {
  */
 const MAX_ANSWER_TOKENS = 4000;
 
+/** Whether two questions are the same but for case, punctuation and spacing. */
+const same = (a: string, b: string) => {
+  const plain = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return plain(a) === plain(b);
+};
+
 /** Turn the model's ids into what the panel shows. */
 const present = (a: Answer, sample = false) => ({
   covered: a.covered,
@@ -116,6 +122,11 @@ export const POST = handle(async (req) => {
   const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const limit = await checkAskLimit(who);
   if (limit !== "ok") throw new ApiError(429, "too_many", LIMIT_MESSAGE[limit]);
+
+  /* Home's "in a nutshell" question has a written answer: no model, no wait. */
+  if (same(question, OVERVIEW.question)) {
+    return answered({ ...OVERVIEW.answer, points: [...OVERVIEW.answer.points], links: [...OVERVIEW.answer.links] });
+  }
 
   const { OPENAI_API_KEY, OPENAI_MODEL } = getServerEnv();
   if (!OPENAI_API_KEY || !OPENAI_MODEL) {

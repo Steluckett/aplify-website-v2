@@ -1,6 +1,6 @@
 "use client";
 
-import { animated } from "@react-spring/web";
+import { animated, useSpring } from "@react-spring/web";
 
 import { crispSearchScene as home } from "@/data/content/crisp";
 import { searchViews } from "@/data/content/crisp-search";
@@ -13,8 +13,8 @@ import { loose, useTake } from "../use-take";
  * List, grid or map, as a dark scene: the same jobs, shown each way in
  * turn, in the numbers Home's search scene shows them (eight in the list,
  * four in the grid, four on the map). The switch at the top is the one a candidate has; the results
- * under it arrive again each time, nearest first, and the camera pushes in
- * on the map.
+ * under it arrive again each time, nearest first, and the map pushes in on
+ * the nearest job while that job's card stays put at its foot.
  */
 
 const { scene } = searchViews;
@@ -54,12 +54,25 @@ const SUMMARY = [
 
 const TIME = "shrink-0 rounded-full bg-crisp-accent-light px-2.5 py-1 text-crisp-small font-medium text-crisp-ink tabular-nums";
 
-const Results = ({ view, still }: { view: View; still: boolean }) => {
+/** The map's own size, in its units. */
+const MAP = { w: 440, h: 280 };
+/** How far the map pushes in on the nearest job. */
+const MAP_CLOSE = 1.5;
+
+const Results = ({ view, close, still }: { view: View; close: boolean; still: boolean }) => {
   const trail = useArrive(view === 0 ? LIST.length : JOBS.length, still);
+  /* The push-in is the MAP's, inside its own box, around the first pin, as
+     on Home. It used to be the whole frame's, which carried the job's card
+     at the foot out of sight just as it mattered (Stephen, 22 Dec 2026). */
+  const { scale } = useSpring({ scale: close ? MAP_CLOSE : 1, immediate: still, config: { tension: 60, friction: 22 } });
   if (view === 2) {
     return (
       <div className="relative mt-5 min-h-0 flex-1 overflow-hidden rounded-crisp-card bg-crisp-ground/5">
-        <svg viewBox="0 0 440 280" preserveAspectRatio="xMidYMid slice" className="block size-full">
+        <animated.div
+          className="size-full"
+          style={{ scale, transformOrigin: `${(SPOTS[0].x / MAP.w) * 100}% ${(SPOTS[0].y / MAP.h) * 100}%` }}
+        >
+        <svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} preserveAspectRatio="xMidYMid slice" className="block size-full">
           <path d="M-10 190 C 120 150, 220 230, 450 120" className="fill-none stroke-crisp-ground/10" strokeWidth={14} />
           <path d="M150 -10 C 190 90, 260 150, 330 290" className="fill-none stroke-crisp-ground/10" strokeWidth={10} />
           <path d="M-10 60 C 140 70, 300 30, 450 60" className="fill-none stroke-crisp-ground/10" strokeWidth={8} />
@@ -75,6 +88,7 @@ const Results = ({ view, still }: { view: View; still: boolean }) => {
             </animated.g>
           ))}
         </svg>
+        </animated.div>
         <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-crisp-small bg-crisp-ground px-4 py-3 text-crisp-ink">
           <span className="truncate text-crisp-ui font-medium">
             1 · {loose(JOBS[0].title)}, {JOBS[0].place}
@@ -145,9 +159,9 @@ export const ViewsScene = () => {
   const { ref, index, reduced } = useTake(FRAMES, STILL);
   const f = FRAMES[index];
   return (
-    <SceneFrame sceneRef={ref} label={scene.label} dark zoom={f.close ? 1.35 : 1} origin="origin-[70%_55%]" still={reduced}>
+    <SceneFrame sceneRef={ref} label={scene.label} dark still={reduced}>
       <Switch options={scene.views.map((v) => v.label)} at={f.view} dark />
-      <Results key={f.view} view={f.view} still={reduced} />
+      <Results key={f.view} view={f.view} close={Boolean(f.close)} still={reduced} />
     </SceneFrame>
   );
 };

@@ -9,6 +9,15 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
 
+
+## 2026-12-22 - Copy pass on Aplify Apply, Job search and Get found; "Aplify in a nutshell"
+
+- Home hero: the second button is "Aplify in a nutshell". It opens Ask Aplify and asks a set question whose answer is written, not generated (`OVERVIEW` in `aplify-public.ts`; the route returns it with no model call). A first-visit note (`v2/nutshell-spotlight.tsx`) rises in above the button once per browser and leaves after nine seconds: a small frosted box, not a full-screen veil, so it is not an interstitial.
+- Hero lead-ins on all six product pages rewritten in the approved voice (a specific, slightly absurd example of the reader's problem, then what Aplify does). `--raw-crisp-measure-copy` widened from 480 to 640.
+- Aplify Apply: the race holds each stop for 2s; "Pre-screening questions", tailored by job family; no "yes or no", no "CV from the phone", no "every application carries a talent pool invitation".
+- Job search: map view and creating jobs in Aplify are included, not add-ons; "Recently viewed jobs"; the map scene zooms inside its own box; the campaign scene is rebuilt at a fixed height around delivery drivers, with a pointer tapping the advert and a grid of job cards; the careers-site section is about setting the search for the page it sits on.
+- Get found: "SEO for your jobs" with Yahoo and DuckDuckGo marks added; generic "search engine" wording; the AI search comparison is a split with the routes drawn as steps; job boards spelled out, with the drop-off on paid listings.
+
 ## 2026-12-22 - Pricing and getting started page, Home strip, Pricing in the header (not pushed)
 
 - New page `/pricing` (`src/views/crisp/pricing/`, copy in `src/data/content/crisp-pricing.ts`): a centred, type-only hero; the page in three linked beats (choose, we set it up, off you go); the price table (`price-table.tsx`: the monthly figure on black, a switch that adds the talent pool and runs the figure up on a spring, and what is included); who does what either side of one numbered line, with a small still drawing beside each of nine steps (`art.tsx`); a three-way switch for what the client's site runs on (WordPress, other, none), each with a drawing; a small spec sheet and the close. Figures: £1,500 setup and £500 a month for Aplify; the talent pool adds £500 setup and £500 a month; no minimum term, plus VAT.

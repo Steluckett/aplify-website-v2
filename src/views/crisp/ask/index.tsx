@@ -70,13 +70,18 @@ export const AskButton = () => {
   );
 };
 
-/** The way in from a page's own copy (the FAQ page): the same panel, a fuller button. */
-export const AskCta = ({ children }: { children: string }) => {
+/**
+ * The way in from a page's own copy: the same panel, a fuller button. With
+ * `question` it opens the panel and asks that question at once (Home's
+ * hero, 22 Dec 2026: one tap for "what does Aplify do?").
+ */
+export const AskCta = ({ children, question }: { children: string; question?: string }) => {
   const open = useAskPanel((s) => s.open);
+  const openWith = useAskPanel((s) => s.openWith);
   return (
     <button
       type="button"
-      onClick={open}
+      onClick={() => (question ? openWith(question) : open())}
       className={`inline-flex h-11 items-center gap-2 rounded-full border border-crisp-rule bg-crisp-surface px-5 text-crisp-button font-medium text-crisp-ink hover:border-crisp-ink ${tint} ${ring}`}
     >
       <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4 text-crisp-highlight" />
@@ -86,7 +91,7 @@ export const AskCta = ({ children }: { children: string }) => {
 };
 
 export const AskPanel = () => {
-  const { isOpen, close } = useAskPanel();
+  const { isOpen, close, pending, taken } = useAskPanel();
   const openDemo = useContactModal((s) => s.open);
   const stopScroll = useScroll((s) => s.stop);
   const startScroll = useScroll((s) => s.start);
@@ -151,6 +156,17 @@ export const AskPanel = () => {
       setState({ kind: "error", question: q, message: crispAsk.error });
     }
   };
+
+  /* A question handed over with the opening (`openWith`) is asked at once.
+     It is taken first, so it is asked once and not again on a later render. */
+  useEffect(() => {
+    if (!isOpen || !pending) return;
+    const question = pending;
+    taken();
+    void ask(question);
+    // `ask` is rebuilt every render; only a new pending question should run this.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, pending, taken]);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();

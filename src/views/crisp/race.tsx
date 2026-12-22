@@ -35,10 +35,15 @@ import { useLoopStep } from "./use-loop-step";
 const { left, right } = crispCompare;
 
 /** Where each window is on every frame: 0 is the Apply button, then the stops in order. */
-const ATS_POS = [0, 1, 2, 3, 3, 4, 5, 6, 6];
-const APPLY_POS = [0, 1, 2, 3, 4, 4, 4, 4, 4];
+/* The long form is held for two frames: it is the last thing the ATS asks,
+   and it was gone before it could be read. */
+const ATS_POS = [0, 1, 2, 3, 3, 4, 5, 5, 6, 6];
+const APPLY_POS = [0, 1, 2, 3, 4, 4, 4, 4, 4, 4];
 const FRAMES = ATS_POS.length;
-const FRAME_MS = 1100;
+/* 2s a stop (Stephen, 22 Dec 2026: at 1.1s the card had moved on before
+   its line could be read; the slide between stops takes about half a second
+   of each). */
+const FRAME_MS = 2000;
 /** The frame reduced motion shows: Aplify done, the ATS still on its email. */
 const STILL = 4;
 /** Past its last stop, the ATS window has nothing left to show. */

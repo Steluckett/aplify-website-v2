@@ -77,6 +77,20 @@ export const crispHero = unwidow({
   primary: "Book a demo",
   secondary: "See how it works",
   secondaryHref: "#what-aplify-does",
+  /* Home's second button (22 Dec 2026): it opens Ask Aplify and asks this
+     for the visitor, so the whole of Aplify is one tap and one screen. The
+     answer is written, not generated: see `OVERVIEW` in the knowledge file,
+     whose question must match this one. */
+  ask: {
+    label: "Aplify in a nutshell",
+    question: "What does Aplify do, in a nutshell?",
+    /* The first-visit note that points at the button (`v2/nutshell-spotlight.tsx`). */
+    nudge: {
+      line: "No time to read a whole website?",
+      sub: "Fair enough. Here's all of it in one screen.",
+      close: "Close this message",
+    },
+  },
   device: {
     context: "Warehouse operative · Leeds",
     step: "Before you apply",
@@ -230,7 +244,7 @@ export const crispCompare = unwidow({
   },
   right: {
     label: "With Aplify Apply",
-    stops: ["A few yes / no questions", "Your details, on the same page", "Your CV, from your phone"],
+    stops: ["A few quick questions", "Your details, on the same page", "Add your CV"],
     done: "Done",
     foot: "Same page, same brand. Straight into your Aplify dashboard.",
     tags: ["No account", "No redirect", "Built for phones"],

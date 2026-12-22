@@ -30,7 +30,7 @@ export const foundHero = unwidow({
   /* Two rows (Stephen, 15 Dec 2026): the second, in blue, is the point. */
   lead: "Send Google a job,",
   accent: "not a database row.",
-  standfirst: "Every job is collected from your ATS, cleaned up once, and sent everywhere people look for work.",
+  standfirst: "Nobody has ever searched for \u201cREQ-48213 Support Wkr (Nights)\u201d. Every job is collected from your ATS, cleaned up once, and sent everywhere people look for work.",
   primary: "Book a demo",
   clean: {
     fromLabel: "From your ATS",
@@ -84,7 +84,7 @@ export const foundGuard = unwidow({
   heading: "Nobody ever applied for a bullet point.",
   /* "and never on people" came out (19 Dec 2026): in the talent pool it
      does read CVs, and says so. The whole story now has its own page. */
-  copy: "So it rewrites the advert to be found and read. It works on the advert's words, never its facts.",
+  copy: "Most adverts leave an ATS as a list of duties in capitals, written for the file, not for a person. So Aplify Intelligence rewrites each one to be found and read, in your tone of voice. It works on the advert's words, never its facts.",
   rules: ["Never adds a duty", "Never adds a benefit", "Never adds a requirement"],
   link: { label: "See everything Aplify Intelligence puts right", href: "/aplify-intelligence" },
 } as const);
@@ -131,7 +131,7 @@ export const foundImport = unwidow({
  * Facts are the Bible's Google for Jobs, AI search and job board modules
  * (read 15 Dec 2026). Still no ranking promise anywhere.
  */
-export type MarkName = "google" | "bing" | "openai" | "gemini" | "perplexity";
+export type MarkName = "google" | "bing" | "yahoo" | "duckduckgo" | "openai" | "gemini" | "perplexity";
 
 export const foundOut = unwidow({
   eyebrow: "Where your jobs go",
@@ -139,7 +139,7 @@ export const foundOut = unwidow({
   copy: "People look for work in four places now. Each wants something different from a job, and a raw ATS feed gives none of them what it needs.",
   channels: [
     { href: "#google-for-jobs", label: "Google for Jobs", line: "The jobs box above the results", marks: ["google"] },
-    { href: "#organic-search", label: "Organic search", line: "The ordinary results underneath", marks: ["google", "bing"] },
+    { href: "#organic-search", label: "SEO for your jobs", line: "The ordinary results underneath", marks: ["google", "bing", "yahoo", "duckduckgo"] },
     { href: "#ai-search", label: "AI search", line: "One answer, not a page of links", marks: ["openai", "gemini", "perplexity"] },
     { href: "#job-boards", label: "Job boards", line: "A feed for every board", marks: [] },
   ],
@@ -251,11 +251,13 @@ export const foundSeen = unwidow({
 
 export const foundOrganic = unwidow({
   id: "organic-search",
-  eyebrow: "Organic search",
-  marks: ["google", "bing"],
-  heading: "Under the jobs box, the ordinary results still count.",
+  eyebrow: "SEO for your jobs",
+  /* Organic search is every search engine, not two (Stephen, 22 Dec 2026):
+     the marks and the wording both say so. */
+  marks: ["google", "bing", "yahoo", "duckduckgo"],
+  heading: "The ordinary results still count.",
   problem:
-    "Most ATS job pages sit on the ATS's address, not yours, and only assemble themselves after the page loads. Google turns up, knocks, and the job hasn't loaded. Any visit it does get goes to someone else's website.",
+    "Most ATS job pages sit on the ATS's address, not yours, and only assemble themselves after the page loads. Both are bad news for SEO. A search engine turns up, knocks, and the job hasn't loaded. Any visit it does get goes to someone else's website.",
   points: [
     {
       lead: "Every job on your own site.",
@@ -263,7 +265,7 @@ export const foundOrganic = unwidow({
     },
     {
       lead: "The whole job is in the page.",
-      text: "The title, pay and place are already in the page when Google or Bing arrives. Nothing waits on a script.",
+      text: "The title, pay and place are already in the page when a search engine arrives. Nothing waits on a script.",
     },
     {
       lead: "A map that stays current.",
@@ -341,15 +343,15 @@ export const foundBoards = unwidow({
   eyebrow: "Job boards",
   heading: "Once a feed is clean, it's an asset.",
   problem:
-    "Most boards take your jobs as a feed, each laid out its own way. Send the raw ATS feed and every board shows the same codes, the same missing pay and jobs that closed last week. A perfectly good job, looking like a typo.",
+    "Most job boards take your jobs as a feed, each laid out its own way. Send the raw ATS feed and every job board shows the same codes, the same missing pay and jobs that closed last week. A perfectly good job, looking like a typo.",
   points: [
     {
       lead: "A feed for each board.",
-      text: "Cleaned-up jobs go out as a ready-made feed for every board you use, in the shape each one asks for.",
+      text: "Cleaned-up jobs go out as a ready-made feed for every job board you use, in the shape each one asks for.",
     },
     {
       lead: "The apply comes back to you.",
-      text: "With Aplify Apply, every apply link on a board leads to your own form, not the board's.",
+      text: "Most job boards send people back to the ATS: a sign-up wall, and the same drop-off. On a paid listing, that's budget you watch leave. With Aplify Apply the link leads to your own short form.",
     },
     {
       lead: "You see what each board sent.",

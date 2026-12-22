@@ -49,6 +49,31 @@ export const PAGES = {
   pricing: { label: "Pricing and getting started", href: "/pricing" },
 } as const;
 
+/**
+ * The one answer that is written, not generated (Stephen, 22 Dec 2026):
+ * Home's "Aplify in a nutshell" button asks `question` for the visitor, and
+ * the route returns this at once, with no call to the model. It is every
+ * benefit in as few words as will carry them, so nobody has to read the
+ * whole site to know what Aplify is. `question` must match
+ * `crispHero.ask.question`. Keep it to three points: the panel shows three.
+ */
+export const OVERVIEW = {
+  question: "What does Aplify do, in a nutshell?",
+  answer: {
+    covered: true,
+    headline: "More of the people you pay to reach end up applying.",
+    detail:
+      "Aplify sits between your jobs and the people looking for them. It tidies every job, gets it found, gives people a proper search and a short application on your own site, and keeps them in touch. Nothing you already run is replaced.",
+    points: [
+      { lead: "Found.", text: "Clean jobs sent to Google for Jobs, search engines, AI search and your job boards." },
+      { lead: "Finished.", text: "The nearest job first, then an application with no account and no redirect." },
+      { lead: "Kept.", text: "Every application in one dashboard, every candidate kept informed, and a talent pool for next time." },
+    ],
+    proof: "brandon_dropoff",
+    links: ["pricing", "apply", "search"],
+  },
+} as const;
+
 export type ProofId = keyof typeof PROOF;
 export type PageId = keyof typeof PAGES;
 
@@ -157,7 +182,7 @@ own screening questions can be pulled into the form, and status changes
 come back so candidates are kept informed. If a client's ATS is not
 connected yet, that connection is either on its way or can be built for
 them. A client does not need an ATS at all. Recruiters can create, edit and
-duplicate jobs in Aplify itself (an add-on for clients with no feed), ask
+duplicate jobs in Aplify itself (included, not an add-on), ask
 everything they need on the application form, and manage every application
 in the dashboard, so Aplify can be the whole recruitment experience on its
 own.
@@ -198,15 +223,19 @@ full export lets a client work cost out in its own tools.
 APLIFY APPLY (optional; the client chooses it)
 Sits behind every Apply button and replaces the long ATS form with a short
 application in the client's own branding, on the same page, built for
-phones. No account, no redirect, no password. A few yes or no questions
-(right to work, a licence, the hours) come first, so someone who is not
+phones. No account, no redirect, no password. A few pre-screening questions
+(right to work, a licence, the hours; not always yes or no) come first, so someone who is not
 right finds out kindly and early on a "not suitable" page. Each client
 builds its own form: questions that appear only when they apply,
-follow-ups, custom fields and file uploads. Aplify recommends short, with a
-CV from the phone and longer details collected later. Consent boxes and a
+follow-ups, custom fields and file uploads. Both the pre-screening
+questions and the form can be different for each job family: a care role
+might ask about right to work, a nursing role for an NMC PIN. Aplify
+recommends short, with longer details collected later. Never say people add
+a CV "from their phone": many do not keep one there. Consent boxes and a
 link to the client's privacy notice sit on the form. Every application
-carries the channel that brought the person and an invitation to join the
-talent pool. Without Aplify Apply the job search still works and "Find out
+carries the channel that brought the person. Where the client also has the
+talent pool, an application can carry an invitation to join it; never say
+every application does. Without Aplify Apply the job search still works and "Find out
 more" goes to the job's page on the ATS.
 
 JOB SEARCH (standard for every client)
@@ -216,7 +245,7 @@ person's location, sorts nearest first and shows the miles. Travel time:
 people choose car, public transport, walking or cycling and every job shows
 the minutes to get there. Filters for job family, role, region and
 employment type that only appear when they help. Results as a list, a grid
-or a map; the map view is an add-on. Any page can show just its own jobs: a
+or a map; the map view is included. Any page can show just its own jobs: a
 drivers' page shows driving roles, a store's or a care home's page shows its
 own vacancies. Each job has its own page, built on the server so it loads fast
 and can be read by search engines and AI tools. A closed job says so,

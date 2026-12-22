@@ -41,7 +41,7 @@ export const applyHero = unwidow({
   lead: "No account. No redirect.",
   accent: "Just apply.",
   standfirst:
-    "Aplify Apply sits behind every Apply button and swaps the long ATS form for a short application: your branding, the same page, built for phones.",
+    "Nobody ever said \u201cI\u2019d love to create an account first.\u201d Aplify Apply sits behind every Apply button and swaps the long ATS form for a short one, on the same site, in your branding.",
   primary: "Book a demo",
   /* The hero sets the two ways to apply side by side: length is the picture. */
   compare: {
@@ -207,23 +207,26 @@ export const applyReasons = unwidow({
 
 export const applyChanges = unwidow({
   id: "apply-questions",
-  eyebrow: "Questions first",
+  /* The trade's name for these (Stephen, 22 Dec 2026), and no longer
+     "Questions first" twice. They are not always yes or no, and both they
+     and the main form can differ for each job family. */
+  eyebrow: "Pre-screening questions",
   heading:
     "Questions first, so nobody fills in a form for a job they can't do.",
   problem:
-    "On most forms the question that rules someone out comes last, if it's asked at all. So they spend twenty minutes on a job they could never have had, and your team reads it and has to say no.",
+    "On most forms the question that rules someone out comes last, if it's asked at all. So they spend twenty minutes on a job they could never have had, and your team reads it and has to say no. Pre-screening questions ask it first.",
   points: [
     {
       lead: "A few questions, before anything else.",
-      text: "Yes or no: right to work, a licence, the hours. Asked before the form, not after it.",
+      text: "Right to work, a licence, the hours. Asked before the form, not after it.",
     },
     {
       lead: "A kind no, early.",
       text: "If it's not right for them, a page says so kindly. Before they've filled anything in.",
     },
     {
-      lead: "Your questions, for each job.",
-      text: "Whatever the role really needs, asked once, in plain words.",
+      lead: "Different for each job family.",
+      text: "A care role can ask about right to work, a nursing role for an NMC PIN. Each kind of job asks only what it needs.",
     },
   ],
   scene: {
@@ -252,11 +255,11 @@ export const applyForm = unwidow({
   points: [
     {
       lead: "Build your own.",
-      text: "Questions that only appear when they apply, follow-ups, your own fields, file uploads. Your form, your call.",
+      text: "Questions that only appear when they apply, follow-ups, your own fields, file uploads. A different form for each job family, if you want one.",
     },
     {
-      lead: "A CV from the phone.",
-      text: "A CV or other files, added from wherever they are. Checked for type and size.",
+      lead: "CVs and other files.",
+      text: "Added from wherever people keep them. Checked for type and size.",
     },
     {
       lead: "Consent in the right place.",
@@ -302,7 +305,6 @@ export const applyProof = unwidow({
     ],
     finishLabel: "finish",
     costLabel: "an application",
-    note: "Worked from Brandon Trust's application drop-off rate. Your own figures will differ.",
   },
 } as const);
 
@@ -311,7 +313,7 @@ export const applyAts = unwidow({
   eyebrow: "Into your dashboard",
   heading: "Every application lands in your dashboard.",
   problem:
-    "An application that sits in a queue nobody opens is a person left waiting. And if you can't see which advert brought them, you can't tell what's working. We've sat in that budget meeting.",
+    "An application that sits in a queue nobody opens is a person left waiting. And if you can't see which source brought them, you can't tell what's working. We've sat in that budget meeting.",
   points: [
     {
       lead: "The whole application, in one list.",
@@ -323,11 +325,7 @@ export const applyAts = unwidow({
     },
     {
       lead: "Nobody left wondering.",
-      text: "Candidates get an email in your branding when their status changes.",
-    },
-    {
-      lead: "A way to stay in touch.",
-      text: "Every application carries an invitation to join your talent pool.",
+      text: "Candidates get an email in your branding when their status changes. You choose which of those emails are switched on.",
     },
     {
       lead: "Into your ATS too.",
@@ -399,7 +397,7 @@ export const applyChoice = unwidow({
       {
         icon: "touch",
         lead: "Nobody left wondering.",
-        text: "Status emails in your branding, and an invitation to your talent pool.",
+        text: "Status emails in your branding, for the steps you switch on.",
       },
     ],
   },

@@ -14,10 +14,15 @@ import type { MarkName } from "@/data/content/crisp-found";
 const NAMES: Record<MarkName, string> = {
   google: "Google",
   bing: "Bing",
+  yahoo: "Yahoo",
+  duckduckgo: "DuckDuckGo",
   openai: "ChatGPT",
   gemini: "Gemini",
   perplexity: "Perplexity",
 };
+
+/** Marks kept as the platform's own app icon, a PNG, where it publishes no plain SVG mark. */
+const PNG: readonly MarkName[] = ["yahoo", "duckduckgo"];
 
 /** Marks whose own artwork is black, so it is shown white where the circle is black. */
 const INVERT_ON_DARK: readonly MarkName[] = ["openai"];
@@ -38,7 +43,7 @@ export const Marks = ({
           className={`flex size-10 items-center justify-center rounded-full border ${dark ? "border-crisp-ground/25 bg-crisp-night" : "border-crisp-rule bg-crisp-surface"}`}
         >
           <Image
-            src={`/assets/marks/${n}.svg`}
+            src={`/assets/marks/${n}.${PNG.includes(n) ? "png" : "svg"}`}
             alt={NAMES[n]}
             width={20}
             height={20}

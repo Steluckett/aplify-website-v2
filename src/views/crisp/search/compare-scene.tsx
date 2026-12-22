@@ -59,7 +59,7 @@ const AplifyRows = ({ still }: { still: boolean }) => {
       {trail.map((style, i) => {
         const r = c.after.rows[i];
         return (
-          <animated.li key={r.title} style={style} className="flex items-center justify-between gap-4 border-b border-crisp-rule py-4">
+          <animated.li key={`${r.title} ${r.place}`} style={style} className="flex items-center justify-between gap-4 border-b border-crisp-rule py-4">
             <span className="min-w-0">
               <span className="block truncate text-crisp-button font-medium text-crisp-ink">{loose(r.title)}</span>
               <span className="mt-0.5 block text-crisp-small text-crisp-muted">

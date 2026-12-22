@@ -26,7 +26,7 @@ export const searchMeta = {
 export const searchHero = unwidow({
   eyebrow: "Job search",
   lead: "A job search that works like the apps on everyone's phone.",
-  standfirst: "Nearest first, with the minutes it takes to get there. On your own site, in your own branding.",
+  standfirst: "Nobody finds a job with a keyword box and a prayer. People want the right one, near enough to get to: nearest first, with travel times and filters that fit, on your own site.",
   primary: "Book a demo",
   ui: {
     address: "yourcareers.co.uk/jobs",
@@ -51,7 +51,7 @@ export const searchProblem = unwidow({
   eyebrow: "The first question",
   heading: "How far is it? Most careers sites can't say.",
   problem:
-    "The search on most careers sites is the ATS's own: a keyword box that can't find the job, or finds it three times. People on a phone want a job near home, and boards answer that better. So you pay a board to send people back to your own vacancies. Like paying someone to walk your customers to your own front door.",
+    "The search on most careers sites is the ATS's own: a keyword box that can't find the job, or finds it three times. Job boards do it better, so you pay one to send people back to your own vacancies. You're renting your own candidates.",
   points: [
     {
       lead: "Search by job and place.",
@@ -104,11 +104,11 @@ export const searchViews = unwidow({
     },
     {
       lead: "A map that behaves like a map.",
-      text: "Pins gather where jobs cluster, it shows where you are, and you can search the area you're looking at. The map view is an add-on.",
+      text: "Pins gather where jobs cluster, it shows where you are, and you can search the area you're looking at.",
     },
     {
-      lead: "Back to where you were.",
-      text: "A row of the jobs someone's already looked at, so a good one never gets lost.",
+      lead: "Recently viewed jobs.",
+      text: "The jobs someone has already looked at, kept in one place so they can go straight back to a good one.",
     },
   ],
   scene: {
@@ -174,47 +174,62 @@ export const searchTravel = unwidow({
 
 export const searchCampaign = unwidow({
   eyebrow: "Campaign landing pages",
-  heading: "The advert says night shifts in Leeds. So does the page.",
-  copy: "Send an advert for night shifts to a search box with every job you've got, and people leave. A landing page is the same search, locked to one job family, place or brand. It always shows what's open now.",
+  /* Delivery drivers throughout (Stephen, 22 Dec 2026): the headline, the
+     paragraph and the three screens all tell the one campaign. */
+  heading: "The campaign says delivery drivers in Leeds. So does the landing page.",
+  copy: "Send an advert for a delivery driver to a search box with every job you've got, and people leave. Nobody taps \u201cDrivers wanted\u201d hoping to scroll past forty finance roles. A landing page search is locked to one job family, place or brand, or any mix of the three, and only shows what's open now.",
   /* Three screens, each with the one thing to know about it underneath.
      The note belongs to its screen: nothing is listed apart from the
-     picture it explains. */
+     picture it explains. Sample employer and jobs, invented, in Leeds. */
   flow: {
     advert: {
       label: "The advert",
+      by: "Your company",
+      initial: "Y",
       source: "Sponsored",
-      title: "Night shifts in Leeds",
+      title: "Delivery drivers wanted in Leeds",
       cta: "See the jobs",
-      note: { lead: "Any search, as a link or a QR code.", text: "For adverts, posters, emails and social posts." },
+      note: { lead: "This is what they saw.", text: "So delivery driver jobs in Leeds are what they expect to find when they tap." },
     },
     page: {
       label: "The landing page",
-      title: "Night shifts in Leeds",
-      count: "12 jobs open now",
-      jobs: ["Night warehouse operative", "Night support worker", "Night security officer"],
-      note: { lead: "Always current.", text: "Jobs appear and come down on their own." },
+      address: "yourcompany.example/drivers",
+      title: "Delivery drivers in Leeds",
+      locks: ["Driving", "Leeds"],
+      count: "4 open now",
+      jobs: [
+        { title: "Delivery driver", place: "Burley", pay: "£13.20 an hour", min: "7 min" },
+        { title: "Multi-drop driver", place: "Hunslet", pay: "£13.60 an hour", min: "12 min" },
+        { title: "Van driver", place: "Morley", pay: "£12.90 an hour", min: "16 min" },
+        { title: "Night trunk driver", place: "Stourton", pay: "£15.10 an hour", min: "19 min" },
+      ],
+      note: { lead: "Only the jobs it promised.", text: "Locked to a job family, a place, a brand, or any mix of them. Closed jobs come down on their own." },
     },
     applied: {
       label: "The application",
       title: "Applied",
+      job: "Delivery driver, Burley",
       source: "Source: Facebook advert",
-      note: { lead: "Applied on the page.", text: "And it carries the advert it came from." },
+      note: { lead: "Applied on the landing page.", text: "And it carries the source it came from." },
     },
     label:
-      "An advert for night shifts in Leeds, the landing page it opens with the same words and the night jobs open now, and an application that carries the advert it came from",
+      "An advert for delivery drivers in Leeds whose button is tapped, the landing page it opens with the same words and four driving jobs open now, one of which is chosen, and an application that carries the advert it came from",
   },
 } as const);
 
 export const searchPages = unwidow({
-  eyebrow: "Every page sells its own jobs",
+  /* About the careers site, not landing pages (Stephen, 22 Dec 2026): the
+     search can be set for whichever page it sits on, so a job family's page
+     shows that family's jobs. The section above covers campaigns. */
+  eyebrow: "On your careers site",
   /* Not care-only (19 Dec 2026): the site must read as any employer's. */
   heading: "Drivers' page, driving jobs. Store page, that store's vacancies.",
-  copy: "Each page on your site lists its own live vacancies, in your colours, fonts and buttons. Nobody has to update it.",
+  copy: "The search isn't one box on one page. Put it on any page of your careers site and set what it shows there: your drivers' page lists driving jobs, a store's page lists that store's. Always live, and nobody has to update it.",
   tabsLabel: "Kinds of page",
   tabs: [
     {
       id: "service",
-      label: "A service page",
+      label: "A job family page",
       address: "yourcareers.co.uk/drivers",
       strip: "Driving jobs",
       jobs: ["HGV driver, nights", "Van driver", "Transport planner"],

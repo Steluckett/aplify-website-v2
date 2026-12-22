@@ -102,8 +102,8 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Can we ask our own questions?",
         a: [
-          "Yes. You build your own form: questions that appear only when they apply, follow-ups, custom fields and file uploads. A few yes or no questions, such as right to work, a licence or the hours, can come first, so someone who is not right for the job finds out kindly and early.",
-          "We recommend keeping it short, with a CV added from the phone and longer details collected later.",
+          "Yes. You build your own form: questions that appear only when they apply, follow-ups, custom fields and file uploads. Pre-screening questions, such as right to work, a licence or the hours, can come first, so someone who is not right for the job finds out kindly and early. Both those and the form itself can be different for each job family.",
+          "We recommend keeping it short, with longer details collected later.",
         ],
       },
       {

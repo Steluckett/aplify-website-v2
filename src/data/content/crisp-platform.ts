@@ -40,7 +40,7 @@ export const platformHero = unwidow({
   eyebrow: "Platform",
   lead: "Every application in one place.",
   accent: "Nothing replaced.",
-  standfirst: "Applications and event sign-ups in one list, not four inboxes. Your ATS and your careers site stay as they are.",
+  standfirst: "Applications and event sign-ups in one list, not four inboxes and a spreadsheet called FINAL v3. Your ATS and your careers site stay as they are.",
   primary: "Book a demo",
   table: {
     address: "Aplify dashboard · Applications",

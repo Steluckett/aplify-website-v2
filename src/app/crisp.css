@@ -160,7 +160,7 @@
   --raw-crisp-measure-head: 80rem; /* 1280. Was their 1120, which broke "They have a completion problem." in two */
   --raw-crisp-measure-lead: 47.5rem; /* 760 */
   --raw-crisp-measure-section: 50rem; /* 800: an inner-page section heading */
-  --raw-crisp-measure-copy: 30rem; /* 480: the one sentence under it */
+  --raw-crisp-measure-copy: 40rem; /* 640: the lead-in under a heading. Was 480, which ran a three-sentence lead-in to five or six lines (Stephen, 22 Dec 2026) */
   --raw-crisp-radius-stage: 1.5rem; /* 24: the tinted panel a drawn scene sits on */
   --raw-crisp-stage: 30rem; /* 480: a stage's least height */
   /* A stage beside a longer, problem-first block of copy: near square at
