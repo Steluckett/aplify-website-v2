@@ -65,6 +65,7 @@ import {
   Smartphone,
   StickyNote,
   Tag,
+  TextSearch,
   ThumbsUp,
   TrendingUp,
   Undo2,
@@ -91,6 +92,7 @@ import {
 const ICONS: Record<string, LucideIcon> = {
   /* Home's chapters */
   "In Google's jobs box.": Search,
+  "Built for SEO.": TextSearch,
   "Read by AI search.": MessageSquareText,
   "Out to your job boards.": Megaphone,
   "Nearest first.": Navigation,
@@ -98,7 +100,7 @@ const ICONS: Record<string, LucideIcon> = {
   "On your own site.": Globe,
   "No account, no redirect.": UserX,
   "A few questions first.": ListChecks,
-  "Built for phones.": Smartphone,
+  "Built for phones too.": Smartphone,
   "One dashboard.": LayoutDashboard,
   "Emails in your voice.": Mail,
   "With your ATS, or without one.": Plug,

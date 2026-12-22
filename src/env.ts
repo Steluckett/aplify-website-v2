@@ -38,6 +38,14 @@ const serverSchema = z.object({
    *  fixed sample in development and is off in production. */
   OPENAI_API_KEY: optionalText(),
   OPENAI_MODEL: optionalText(),
+  /** The shared counts behind Ask Aplify's rate limit (`lib/api/ask-limit`):
+   *  an Upstash Redis database's REST address and token. Vercel's Upstash
+   *  integration sets these itself, under one pair of names or the other.
+   *  Without them the limit is kept in each server's memory, which is weaker. */
+  UPSTASH_REDIS_REST_URL: optionalUrl(),
+  UPSTASH_REDIS_REST_TOKEN: optionalText(),
+  KV_REST_API_URL: optionalUrl(),
+  KV_REST_API_TOKEN: optionalText(),
   /** "Book a demo" (`app/api/demo`): a SendGrid key limited to Mail Send,
    *  where requests go, and the address they come from (on the domain
    *  SendGrid is authenticated for). Without all three the form logs in
@@ -63,6 +71,10 @@ export function getServerEnv() {
     CONTACT_ENDPOINT: process.env.CONTACT_ENDPOINT,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     OPENAI_MODEL: process.env.OPENAI_MODEL,
+    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+    KV_REST_API_URL: process.env.KV_REST_API_URL,
+    KV_REST_API_TOKEN: process.env.KV_REST_API_TOKEN,
     SENDGRID_API_KEY: process.env.SENDGRID_API_KEY,
     DEMO_TO_EMAIL: process.env.DEMO_TO_EMAIL,
     DEMO_FROM_EMAIL: process.env.DEMO_FROM_EMAIL,

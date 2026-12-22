@@ -113,7 +113,7 @@ export const CrispIntelBand = () => (
   <section id={crispIntelBand.id} aria-labelledby={`${crispIntelBand.id}-title`} className="scroll-mt-24 pb-16 md:pb-24">
     <Container>
       <div className="grid overflow-hidden rounded-crisp-stage bg-crisp-night text-crisp-ground lg:grid-cols-12">
-        <div className="flex flex-col justify-center p-8 md:p-14 lg:order-2 lg:col-span-5 lg:col-start-8 lg:py-20">
+        <div className="flex flex-col justify-center p-8 md:p-14 lg:order-2 lg:col-span-5 lg:col-start-8 lg:py-36">
           <Reveal variant="fade">
             <p className="text-crisp-small font-medium tracking-crisp-label text-crisp-accent-light uppercase">{crispIntelBand.eyebrow}</p>
           </Reveal>

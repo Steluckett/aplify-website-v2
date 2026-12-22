@@ -4,6 +4,7 @@ import { z } from "zod";
 import { KNOWLEDGE, PAGES, type PageId, PROOF, type ProofId, RULES } from "@/data/knowledge/aplify-public";
 import { getServerEnv } from "@/env";
 import { ApiError, handle } from "@/lib/api";
+import { checkAskLimit } from "@/lib/api/ask-limit";
 
 /**
  * "Ask Aplify": one question in, one composed answer out.
@@ -47,26 +48,26 @@ type Answer = z.infer<typeof answerSchema>;
 const answerJsonSchema: Record<string, unknown> = { ...z.toJSONSchema(answerSchema) };
 delete answerJsonSchema.$schema;
 
-/** Not a limit on questions (Stephen, 18 Dec 2026: visitors are never to be
- *  told they have asked too many). It is a brake on a script hammering the
- *  route from one address: set far above anything a person typing can reach,
- *  about one question every ten seconds for ten minutes. The spend cap on the
- *  OpenAI project is the real ceiling. It lives in this server's memory, so
- *  it is per server, not a quota across them. */
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_IN_WINDOW = 60;
-const seen = new Map<string, number[]>();
+/**
+ * What a visitor reads when a limit stops their question (`lib/api/ask-limit`).
+ * Tongue in cheek, never a telling-off, and each says when they can ask
+ * again (Stephen, 22 Dec 2026). This replaces his earlier rule that
+ * visitors are never told they have asked too many: Mike found that a bot
+ * in a loop could run up the model bill, so there are real limits now, set
+ * far above what a person typing reaches.
+ */
+const LIMIT_MESSAGE = {
+  minute: "We love an inquisitive mind. Give us a minute to catch up, then ask away.",
+  day: "We love an inquisitive mind, but this many questions calls for a proper conversation. Book a demo and we'll answer the lot. Ask Aplify will take more from you tomorrow.",
+  site: "Ask Aplify has answered a lot of questions today and is having a lie down. It's back tomorrow. In the meantime, book a demo and ask us directly.",
+} as const;
 
-const allow = (who: string) => {
-  const now = Date.now();
-  const recent = (seen.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= MAX_IN_WINDOW) {
-    seen.set(who, recent);
-    return false;
-  }
-  seen.set(who, [...recent, now]);
-  return true;
-};
+/**
+ * The most the model may write for one question, thinking included. An
+ * answer is a few hundred tokens, and the model thinks before it writes, so
+ * this leaves room for both and stops a single request buying a long reply.
+ */
+const MAX_ANSWER_TOKENS = 4000;
 
 /** Turn the model's ids into what the panel shows. */
 const present = (a: Answer, sample = false) => ({
@@ -97,9 +98,8 @@ export const POST = handle(async (req) => {
   const { question } = askSchema.parse(await req.json());
 
   const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!allow(who)) {
-    throw new ApiError(429, "too_many", "That's a lot of questions. Give it a few minutes, or book a demo and ask us directly.");
-  }
+  const limit = await checkAskLimit(who);
+  if (limit !== "ok") throw new ApiError(429, "too_many", LIMIT_MESSAGE[limit]);
 
   const { OPENAI_API_KEY, OPENAI_MODEL } = getServerEnv();
   if (!OPENAI_API_KEY || !OPENAI_MODEL) {
@@ -137,11 +137,19 @@ export const POST = handle(async (req) => {
         type: "json_schema",
         json_schema: { name: "answer", strict: true, schema: answerJsonSchema },
       },
+      max_completion_tokens: MAX_ANSWER_TOKENS,
     });
 
     const message = completion.choices[0]?.message;
     if (!message?.content || message.refusal) return present(elsewhere);
-    const parsed = answerSchema.safeParse(JSON.parse(message.content));
+    /* An answer cut off at the token cap is not whole JSON: treat it as no answer. */
+    let json: unknown;
+    try {
+      json = JSON.parse(message.content);
+    } catch {
+      return present(elsewhere);
+    }
+    const parsed = answerSchema.safeParse(json);
     return present(parsed.success ? parsed.data : elsewhere);
   } catch (error) {
     if (error instanceof OpenAI.RateLimitError) {

@@ -107,6 +107,39 @@ export const crispLogos = unwidow({
   ],
 } as const);
 
+/*
+ * The ATS logos under "Nothing replaced" (Stephen, 22 Dec 2026). They
+ * replaced the dashboard quote there. The claim is narrow on purpose: Aplify
+ * READS THE JOB FEED these systems can send, which is true of them without
+ * a formal integration, so the label never says "integrated" or "partner".
+ * "and plenty more" keeps it from reading as the whole list. Shown in their
+ * own colours. This is the one place the site names ATSs; written copy and
+ * Ask Aplify still name none. Each file came from the vendor's own website
+ * on 22 Dec 2026 (TribePad's is white on their site, so it is set in their
+ * own purple here). `ratio` is width over height.
+ */
+export const crispAtsLogos = unwidow({
+  label: "Reads the job feed from the ATS you already use. These, and plenty more.",
+  logos: [
+    { name: "TribePad", src: "/assets/ats/tribepad.svg", ratio: 4.13 },
+    { name: "Workday", src: "/assets/ats/workday.svg", ratio: 2.12, shift: -0.14 },
+    { name: "Eploy", src: "/assets/ats/eploy.svg", ratio: 2.6, shift: 0.06 },
+    { name: "Greenhouse", src: "/assets/ats/greenhouse.svg", ratio: 4.47 },
+    { name: "Sona", src: "/assets/ats/sona.png", ratio: 3.7 },
+    { name: "Teamtailor", src: "/assets/ats/teamtailor.svg", ratio: 9.32 },
+    { name: "Jobtrain", src: "/assets/ats/jobtrain.svg", ratio: 3.55 },
+    { name: "iCIMS", src: "/assets/ats/icims.svg", ratio: 5.91 },
+    { name: "Oleeo", src: "/assets/ats/oleeo.png", ratio: 2.75 },
+    { name: "Hireful", src: "/assets/ats/hireful.svg", ratio: 4.67 },
+    { name: "BambooHR", src: "/assets/ats/bamboohr.svg", ratio: 7.08 },
+    { name: "Bullhorn", src: "/assets/ats/bullhorn.svg", ratio: 2.62 },
+    { name: "Lever", src: "/assets/ats/lever.png", ratio: 4.05 },
+    { name: "Cornerstone", src: "/assets/ats/cornerstone.svg", ratio: 6.43 },
+    { name: "Ashby", src: "/assets/ats/ashby.svg", ratio: 3.05 },
+    { name: "Jobvite", src: "/assets/ats/jobvite.svg", ratio: 4.55 },
+  ],
+} as const);
+
 export const crispProblem = unwidow({
   eyebrow: "The problem",
   heading:
@@ -118,6 +151,8 @@ export const crispProblem = unwidow({
   /* The hinge into the answer (Stephen, 21 Dec 2026): who is saying this.
      The Aurora site's "Why we built it" line, without its last sentence,
      which tied the whole story to the form. */
+  /* Not shown from 22 Dec 2026 (Stephen: off Home for now, may be used
+     elsewhere). Kept here so the approved wording is not lost. */
   closingMuted: "Aplify wasn't built by software people trying to understand recruitment.",
   closing: "It was built by recruitment people who got tired of the software.",
   /* The cuts (Stephen, 21 Dec 2026): the playbook's "death by a thousand
@@ -139,7 +174,7 @@ export const crispProblem = unwidow({
       "Silence",
       "Never heard again",
     ],
-    end: "Still here",
+    end: "Actually applied",
   },
   /* The leak (Stephen, 17 Dec 2026): the problem drawn as people dropping
      away at each of the three places, which is what the paragraph says and
@@ -268,7 +303,10 @@ export const crispHow = unwidow({
 export const crispWhat = unwidow({
   id: "what-aplify-does",
   eyebrow: "What Aplify does",
-  heading: "Every step a candidate takes, with fewer places to give up.",
+  /* In two parts so the second can take its own line from `lg` (Stephen,
+     22 Dec 2026: turn over after the comma). */
+  heading: "Every step a candidate takes,",
+  headingRest: "with fewer places to give up.",
   lead: "Aplify takes your jobs, tidies them up and gets them found. People get a proper search and a short application, hear from you at every step, and you keep them for next time.",
   stages: [
     {
@@ -277,31 +315,31 @@ export const crispWhat = unwidow({
       /* The cleaning has its own band under the overview now (19 Dec 2026),
          so this card is only about where the jobs go. */
       title: "Found wherever people look",
-      text: "Out to Google for Jobs, AI search and the job boards. Closed means closed, everywhere.",
+      text: "Out to search engines, Google for Jobs, AI search and the job boards. Closed means closed, everywhere.",
     },
     {
       href: "#job-search",
       label: "Job search",
       title: "A search people can use",
-      text: "Nearest first, with the travel time. On your own careers site and landing pages.",
+      text: "Nearest first, with travel times and filters you choose. On your own careers site and landing pages.",
     },
     {
       href: "#aplify-apply",
       label: "Aplify Apply",
       title: "An application they finish",
-      text: "A short form on the same page. No account, no redirect, no pinching and zooming.",
+      text: "A short form on the same site. No account, no redirect, no pinching and zooming.",
     },
     {
       href: "#platform",
       label: "Platform",
       title: "Everyone kept informed",
-      text: "Every application in your dashboard. Every candidate emailed at each step, so nobody's left guessing.",
+      text: "Candidates, applications and talent pool members in one place. Nobody left guessing.",
     },
     {
       href: "#talent-pool",
       label: "Talent pool",
       title: "Kept for next time",
-      text: "Missed out on this job? They hear about the next one that fits.",
+      text: "Missed out, or just want to stay in touch? They hear about the next job that fits.",
     },
   ],
 } as const);
@@ -318,8 +356,8 @@ export const crispWhat = unwidow({
 export const crispIntelBand = unwidow({
   id: "aplify-intelligence",
   eyebrow: "Aplify Intelligence",
-  heading: "None of it works on the data your ATS sends.",
-  copy: "It's nobody's fault. ATSs were built to run hiring, not to publish adverts. So every job gets put right before anyone sees it: title, pay, place, summary. Everything below stands on that.",
+  heading: "Your ATS wasn't built for this bit.",
+  copy: "It's nobody's fault. It was built to run hiring, not to publish adverts. So every job gets put right before anyone sees it: title, pay, place, summary and the full job description. Clean data is the foundation. Everything else is built on it.",
   link: { label: "See everything it puts right", href: "/aplify-intelligence" },
   fields: ["Title", "Pay", "Place", "Summary"],
   from: "From your ATS",
@@ -343,6 +381,10 @@ export const crispChapters = unwidow({
         text: "Every job carries the title, pay, place and dates Google asks for. Real figures, real places.",
       },
       {
+        lead: "Built for SEO.",
+        text: "Every job gets its own page on your site, with the whole job in it for search engines to read.",
+      },
+      {
         lead: "Read by AI search.",
         text: "Say it plainly and an assistant can find it and quote it. No wall of capitals.",
       },
@@ -359,13 +401,13 @@ export const crispChapters = unwidow({
     eyebrow: "Job search",
     heading: "A job search that works like the apps on their phone.",
     problem:
-      "Most careers sites give you a keyword box and a very long list. Forty jobs in, you find the one you liked is an hour's drive away. People just want to know: can I get there?",
+      "Most careers sites give you a keyword box and a very long list. Forty jobs in, you find the one you liked is an hour's drive away, or it's nights when you wanted days. People want to find the job that's right for them, and to know how long it takes to get there.",
     points: [
       {
         lead: "Nearest first.",
         text: "Every result shows the time by car, bus or on foot. Every job has a real place on the map, so it can.",
       },
-      { lead: "List, grid or map.", text: "People browse however they like." },
+      { lead: "List, grid or map.", text: "People browse however they like, and filter by the things that matter: role, hours, region." },
       { lead: "On your own site.", text: "Your careers site and your landing pages, in your brand. Not ours." },
     ],
     link: { label: "See the job search", href: "/job-search" },
@@ -375,11 +417,11 @@ export const crispChapters = unwidow({
     eyebrow: "Aplify Apply",
     heading: "An application people actually finish.",
     problem:
-      "A typical ATS wants an account, a password and a confirmation email before it asks one question. Try that on your phone, on a ten-minute break, with your bus about to turn up. You'd give up too.",
+      "A typical ATS wants an account, a password and a confirmation email before it even asks one question. Try that on your phone, on a ten-minute break, with your bus about to turn up. You'd give up too.",
     points: [
-      { lead: "No account, no redirect.", text: "They apply on the page they're already on." },
+      { lead: "No account, no redirect.", text: "They apply on the page, on the site they're already on." },
       { lead: "A few questions first.", text: "People find out early whether the job's right for them, before they've filled anything in." },
-      { lead: "Built for phones.", text: "They add a CV straight from their phone." },
+      { lead: "Built for phones too.", text: "Big buttons, short steps and nothing to pinch or zoom. One thumb does the job." },
     ],
     link: { label: "See Aplify Apply", href: "/aplify-apply" },
   },
@@ -392,7 +434,7 @@ export const crispChapters = unwidow({
        18 Dec 2026). */
     heading: "Nobody left wondering. Not them, not you.",
     problem:
-      "After they apply, most people hear nothing. And you're left piecing together who applied, and from where. Then someone asks how the campaign did, and you open three spreadsheets.",
+      "After they apply, most people hear nothing. And you're left piecing together who applied, and from where. Then someone asks how the campaign did, and the honest answer is three spreadsheets and a shrug.",
     points: [
       {
         lead: "One dashboard.",
@@ -401,7 +443,7 @@ export const crispChapters = unwidow({
       { lead: "Emails in your voice.", text: "Candidates hear from you at every step, and it sounds like you." },
       {
         lead: "With your ATS, or without one.",
-        text: "Aplify is already integrated with major ATSs. And you don't need one at all.",
+        text: "Aplify is already integrated with major ATSs. And you don't need one at all, if you'd prefer.",
       },
     ],
     link: { label: "See the platform", href: "/platform" },
@@ -409,15 +451,18 @@ export const crispChapters = unwidow({
   talent: {
     id: "talent-pool",
     eyebrow: "Talent pool",
-    heading: "The people you didn't hire this time, ready for next time.",
+    /* Not only people who applied and missed out (Stephen, 22 Dec 2026):
+       the pool is also for people who searched, found nothing that fitted
+       and want to hear when something does. */
+    heading: "The people who want to work for you, kept for the right job.",
     problem:
-      "Good people apply, miss out, and never hear from you again. You know the one: great candidate, wrong moment, gone by the time the right job turns up. The talent pool keeps them in touch, and gives you somewhere to find them.",
+      "Some people search and don't find the right job. Others apply and just miss out. Either way they wanted to work for you, and they're working for your competitor by the time the right job turns up. The talent pool keeps them in touch, and gives you somewhere to find them.",
     /* Both halves (Stephen, 17 Dec 2026: "only half of it is recruiter"):
        what the candidate gets, then what the recruiter can do. */
     points: [
       {
         lead: "A dashboard of their own.",
-        text: "They sign in with an email link. Latest jobs, stories from you, their own profile.",
+        text: "They sign in with an email link, so there's no password to forget. Latest jobs, stories from you, their own profile.",
       },
       { lead: "New jobs by email.", text: "Jobs that fit them, as they go live. Never the same one twice." },
       {
@@ -715,17 +760,17 @@ export const crispAts = unwidow({
   cards: [
     {
       label: "Applications",
-      title: "Your ATS",
-      body: "Keep it. Jobs come in from it, applications land in your dashboard and in your ATS. Aplify is already integrated with major ATSs, and you don't need one at all.",
+      title: "Your ATS, right where it is",
+      body: "Nobody's asking you to rip anything out. Jobs come in from your ATS, and applications land in your dashboard and back in your ATS. Haven't got one? You don't need one.",
     },
     {
       label: "Job search",
       title: "Your careers site and landing pages",
-      body: "The search and the application sit on your site and your landing pages, in your branding. On WordPress, it's two settings to go live.",
+      body: "People stay with you from the first search to the last question. Your name, your colours, your address at the top. Nobody gets handed to a site that looks nothing like you.",
     },
     {
       label: "Security",
-      title: "Your data",
+      title: "Your data, locked up tight",
       body: "No candidate data is stored on your website. Personal details are encrypted, and old applications are anonymised after 12 months.",
     },
   ],
@@ -738,14 +783,24 @@ export const crispAts = unwidow({
 export const crispStart = unwidow({
   eyebrow: "Getting started",
   heading: "You bring the jobs. We do the rest.",
-  steps: [
-    { title: "Point us at your jobs", text: "A feed from your ATS, or add them straight into Aplify." },
-    { title: "We set it up", text: "Your feed mapped, your application form built, everything in your brand." },
-    { title: "It goes on your site", text: "A plugin on WordPress. Other sites, or no site yet, start with a chat." },
-    { title: "You invite your team", text: "One admin login, and as many recruiters as you like." },
-  ],
-  price: "£1,500 setup, then £500 a month.",
-  priceMuted: "No minimum term.",
+  /* The layout says the headline (22 Dec 2026): a narrow card for the
+     client's part beside a wide panel, three times its width, for
+     Aplify's. `art` names a drawing in `pricing/art.tsx`. */
+  you: {
+    label: "You",
+    title: "Point us at your jobs",
+    text: "A feed from your ATS, or add them straight into Aplify. Then invite your team when it's live.",
+    art: "feed",
+  },
+  us: {
+    label: "Aplify",
+    items: [
+      { art: "map", title: "We map your feed", text: "Your fields matched to ours, and your application form built." },
+      { art: "styled", title: "We put it in your brand", text: "The search, the application and your dashboard." },
+      { art: "site", title: "We get it on your site", text: "A plugin on WordPress. Other sites start with a chat." },
+    ],
+  },
+  price: { figure: "£500", per: "a month", terms: "£1,500 setup. No minimum term." },
   link: { label: "Pricing and getting started", href: "/pricing" },
 } as const);
 

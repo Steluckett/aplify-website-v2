@@ -1,10 +1,11 @@
-import { ArrowRight, Inbox, PanelsTopLeft, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowRightLeft, Inbox, Palette, PanelsTopLeft, Rss, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { Reveal } from "@/components/ui/reveal";
 import { crispAts, crispClose, crispProof, crispStart } from "@/data/content/crisp";
 
 import { DemoButton } from "./demo-button";
+import { CrispAtsMarquee } from "./logo-marquee";
 import {
   Band,
   CardArrow,
@@ -15,10 +16,10 @@ import {
   Grid,
   Heading,
   ICON_STROKE,
+  LabelIcon,
   SECTION_RULE,
   Sentences,
 } from "./primitives";
-import { Steps } from "./stage";
 
 /**
  * Proof. The page's ONE gradient moment: Aplify blue into violet as the
@@ -99,51 +100,76 @@ export const CrispAts = () => (
           </Reveal>
         ))}
       </Grid>
-      <Reveal variant="up">
-        <figure className="mt-4 rounded-crisp-card bg-crisp-band p-6 md:p-10">
-          <blockquote className="max-w-crisp-measure-lead text-crisp-body leading-crisp-body text-crisp-ink">
-            “{crispProof.secondQuote.quote}”
-          </blockquote>
-          <figcaption className="mt-4 text-crisp-small text-crisp-muted">
-            {crispProof.secondQuote.name}, {crispProof.secondQuote.org}
-          </figcaption>
-        </figure>
-      </Reveal>
     </Container>
+    {/* The ATSs whose job feed Aplify reads. It replaced the dashboard quote
+        that sat here (Stephen, 22 Dec 2026). */}
+    <CrispAtsMarquee />
   </Band>
 );
 
+/** One per step, in order: the feed, the mapping, the brand, the site. */
+const START_ICONS = [Rss, ArrowRightLeft, Palette, PanelsTopLeft];
+
 /**
- * Getting started: what it takes to get Aplify on a site, as four steps on
- * a line, then the price in one sentence and the way to the full page.
- * On the grey, so it reads as the answer to the white section above it
- * ("nothing replaced") and hands on to the close.
+ * Getting started, as ONE white panel split into four by hairlines, the way
+ * the tab cards are (22 Dec 2026). It replaced four numbered dots on a line
+ * (an unconsidered timeline), then a version with a drawing in each box,
+ * which read as bitty: the drawings were all different heights, and a blue
+ * wash for Aplify's boxes clashed with the grey band. Now nothing is drawn.
+ * The headline is carried by one line along the panel's top edge: grey over
+ * the client's single column, blue over Aplify's three. The price is the
+ * panel's own foot, so the section is one object and uses no black.
  */
-export const CrispStart = () => (
-  <Band id="getting-started" tone="band" label={crispStart.eyebrow}>
-    <Container>
-      <Eyebrow>{crispStart.eyebrow}</Eyebrow>
-      <Heading>{crispStart.heading}</Heading>
-      <div className="mt-crisp-rhythm-content">
-        <Steps items={crispStart.steps} />
-      </div>
-      <Reveal variant="up">
-        <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 border-t border-crisp-rule pt-8">
-          <p className="text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">
-            {crispStart.price} <span className="text-crisp-muted">{crispStart.priceMuted}</span>
-          </p>
-          <Link
-            href={crispStart.link.href}
-            className="inline-flex items-center gap-2 text-crisp-ui font-medium text-crisp-accent transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
-          >
-            {crispStart.link.label}
-            <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
-          </Link>
-        </div>
-      </Reveal>
-    </Container>
-  </Band>
-);
+export const CrispStart = () => {
+  const { you, us, price, link } = crispStart;
+  const cells = [{ ...you, label: you.label, ours: false }, ...us.items.map((it) => ({ ...it, label: us.label, ours: true }))];
+  return (
+    <Band id="getting-started" tone="band" label={crispStart.eyebrow}>
+      <Container>
+        <Eyebrow>{crispStart.eyebrow}</Eyebrow>
+        <Heading>{crispStart.heading}</Heading>
+
+        <Reveal variant="rise">
+          <div className="mt-crisp-rhythm-content overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface">
+            <ol className="grid md:grid-cols-2 lg:grid-cols-4">
+              {cells.map((c, i) => (
+                <li
+                  key={c.title}
+                  className={`flex flex-col border-t-2 p-crisp-card-pad not-last:border-b not-last:border-b-crisp-rule md:min-h-crisp-card-min lg:border-b-0 lg:not-last:border-r lg:not-last:border-r-crisp-rule ${c.ours ? "border-t-crisp-accent" : "border-t-crisp-wash-strong"}`}
+                >
+                  <span className="flex items-center gap-2">
+                    <LabelIcon icon={START_ICONS[i]} active={c.ours} />
+                    <CardLabel active={c.ours}>{c.label}</CardLabel>
+                  </span>
+                  <h3 className="mt-crisp-card-title-gap text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">
+                    {c.title}
+                  </h3>
+                  <p className="mt-3.5 max-w-crisp-measure-card text-crisp-card leading-crisp-body text-crisp-muted">{c.text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-crisp-rule p-crisp-card-pad">
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-ink tabular-nums">
+                  {price.figure}
+                </span>
+                <span className="text-crisp-body text-crisp-ink">{price.per}</span>
+                <span className="text-crisp-body text-crisp-muted md:ml-6">{price.terms}</span>
+              </p>
+              <Link
+                href={link.href}
+                className="inline-flex items-center gap-2 text-crisp-button font-medium text-crisp-accent transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+              >
+                {link.label}
+                <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </Band>
+  );
+};
 
 /** The close: SonicJobs' two-tone statement, ink then grey, one button. */
 export const CrispClose = () => (

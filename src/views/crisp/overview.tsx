@@ -138,7 +138,9 @@ export const CrispOverview = () => {
     >
       <Container>
         <Eyebrow>{crispWhat.eyebrow}</Eyebrow>
-        <Heading>{crispWhat.heading}</Heading>
+        <Heading>
+          {crispWhat.heading} <span className="lg:block">{crispWhat.headingRest}</span>
+        </Heading>
         <Lead>{crispWhat.lead}</Lead>
 
         {/* Two wide over three: the first two stages get the room, in order. */}
