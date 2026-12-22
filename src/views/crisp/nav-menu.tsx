@@ -107,8 +107,9 @@ export const NavMenu = ({ current }: { current?: string }) => {
     config: SHEET,
   });
 
-  /* The five pages, then the two buttons as one last row. */
-  const rows = useTrail(crispNav.links.length + 1, {
+  /* The product pages, then pricing, then the two buttons as one last row. */
+  const links = [...crispNav.links, crispNav.pricing];
+  const rows = useTrail(links.length + 1, {
     opacity: open ? 1 : 0,
     y: open ? 0 : RISE,
     delay: open ? 90 : 0,
@@ -159,7 +160,7 @@ export const NavMenu = ({ current }: { current?: string }) => {
             <Container className="flex min-h-full flex-col pb-8 pt-2">
               <nav aria-label={crispNav.menu.label}>
                 <ul>
-                  {crispNav.links.map((l, i) => {
+                  {links.map((l, i) => {
                     const here = l.href === current;
                     return (
                       <animated.li
@@ -199,8 +200,8 @@ export const NavMenu = ({ current }: { current?: string }) => {
               <animated.div
                 className="mt-auto flex flex-col gap-3 pt-8"
                 style={{
-                  opacity: rows[crispNav.links.length].opacity,
-                  transform: to([rows[crispNav.links.length].y], (y) => `translate3d(0,${y}px,0)`),
+                  opacity: rows[links.length].opacity,
+                  transform: to([rows[links.length].y], (y) => `translate3d(0,${y}px,0)`),
                 }}
               >
                 <button

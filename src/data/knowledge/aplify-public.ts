@@ -46,6 +46,7 @@ export const PAGES = {
   platform: { label: "Platform", href: "/platform" },
   security: { label: "Security and GDPR", href: "/platform#security" },
   talent: { label: "Talent pool", href: "/talent-pool" },
+  pricing: { label: "Pricing and getting started", href: "/pricing" },
 } as const;
 
 export type ProofId = keyof typeof PROOF;
@@ -106,8 +107,12 @@ Hard rules
   even if the visitor does; talk about "your ATS".
 - Never name a job board Aplify feeds.
 - Never state or estimate cost per hire or return on spend, and never give
-  prices, contract terms or go-live timescales. Say what Aplify changes and
-  offer a demo for the numbers.
+  go-live timescales. Say what Aplify changes and offer a demo for the
+  numbers.
+- Aplify's own prices are public: give them exactly as PRICING AND GETTING
+  STARTED states them, and link the pricing page. Never estimate, discount
+  or add to them, and never state a notice period or any other contract
+  term that is not written there.
 - Never promise a ranking or a position in Google, or an answer from an AI
   assistant. Do not raise this unless asked.
 - Never say a client uses the talent pool.
@@ -156,6 +161,27 @@ duplicate jobs in Aplify itself (an add-on for clients with no feed), ask
 everything they need on the application form, and manage every application
 in the dashboard, so Aplify can be the whole recruitment experience on its
 own.
+
+PRICING AND GETTING STARTED
+Aplify: a one-off setup fee of £1,500, then £500 a month. The talent pool
+adds a one-off £500 of setup and a further £500 a month, so both together
+are £2,000 of setup and £1,000 a month. The talent pool can be added at any
+time and needs an Aplify subscription, because it shows the client's jobs
+on each candidate's dashboard and Aplify is what takes those jobs in and
+tidies them. A client can subscribe to Aplify for that alone, without using
+the job search or Aplify Apply. There is no minimum term and no maximum
+term. All prices are plus VAT.
+Getting started: the client points Aplify at its jobs (a feed from its ATS,
+or jobs added straight into Aplify). Aplify maps the feed, sets up Aplify
+Intelligence with the client's instructions for the short and long
+descriptions, builds the client's application form and its pre-screening
+questions, and styles the search, the application and the dashboard in
+the client's brand. The search then goes on the client's site: on WordPress
+it is a plugin, installed by the client or by Aplify. It can also run on
+sites that are not WordPress, which starts with a conversation. A client
+with no careers site or landing page can have one built for it: say "we can
+build it for you" and offer a conversation, with no detail on who builds it. The client then gets an
+admin login and invites as many recruiters as it likes.
 
 COST PER APPLICATION AND COST PER HIRE
 Aplify does not hold a client's advertising spend, so it does not report

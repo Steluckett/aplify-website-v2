@@ -8,6 +8,16 @@ updated: 2026-12-19
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+
+## 2026-12-22 - Pricing and getting started page, Home strip, Pricing in the header (not pushed)
+
+- New page `/pricing` (`src/views/crisp/pricing/`, copy in `src/data/content/crisp-pricing.ts`): a centred, type-only hero; the page in three linked beats (choose, we set it up, off you go); the price table (`price-table.tsx`: the monthly figure on black, a switch that adds the talent pool and runs the figure up on a spring, and what is included); who does what either side of one numbered line, with a small still drawing beside each of nine steps (`art.tsx`); a three-way switch for what the client's site runs on (WordPress, other, none), each with a drawing; a small spec sheet and the close. Figures: £1,500 setup and £500 a month for Aplify; the talent pool adds £500 setup and £500 a month; no minimum term, plus VAT.
+- Home: `CrispStart` (in `proof.tsx`, copy `crispStart` in `crisp.ts`) after "Nothing replaced": four steps, the price in one line and a link to the page.
+- Header: "Pricing" sits on the right beside Ask Aplify, apart from the six product links (`crispNav.pricing`); last row in the phone menu; in the footer's Company column and the sitemap.
+- Feature lists site-wide: SonicJobs' 7px blue square marker is gone. Each point has a small icon of its own subject (18px, copy grey), looked up by its lead phrase in `src/views/crisp/point-icons.ts`; a lead with no entry, and Ask Aplify's model-written points, get a tick. Change a lead, change its key there.
+- This reverses the rule that the site gives no price or contract term (Stephen, 22 Dec 2026). The FAQ's pricing answer and the Ask Aplify knowledge (`PRICING AND GETTING STARTED`, the rules and a `pricing` page link) carry the same figures. Go-live timescales are still not given.
+- Where a client has no site the page says "we can build it for you"; AudienceLink is not named on the site. Outside WordPress is kept to one light paragraph until Mike confirms how it works.
+
 ## 2026-12-21 (Home problem section: the cuts)
 
 - The drop-off line is replaced by a route that thins at eight cuts, from

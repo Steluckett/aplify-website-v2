@@ -3,7 +3,7 @@ import { CrispIntelBand } from "../home-intel";
 import { CrispLogoMarquee } from "../logo-marquee";
 import { CrispOverview } from "../overview";
 import { CrispProblem } from "../problem";
-import { CrispAts, CrispClose, CrispProof } from "../proof";
+import { CrispAts, CrispClose, CrispProof, CrispStart } from "../proof";
 import { CrispShell } from "../shell";
 import { CrispHeroV2 } from "./hero";
 
@@ -31,6 +31,7 @@ export const CrispHomeV2View = () => (
     <CrispChapters />
     <CrispProof />
     <CrispAts />
+    <CrispStart />
     <CrispClose />
   </CrispShell>
 );

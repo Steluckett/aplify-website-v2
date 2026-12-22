@@ -1,7 +1,8 @@
-import { Inbox, PanelsTopLeft, ShieldCheck } from "lucide-react";
+import { ArrowRight, Inbox, PanelsTopLeft, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 import { Reveal } from "@/components/ui/reveal";
-import { crispAts, crispClose, crispProof } from "@/data/content/crisp";
+import { crispAts, crispClose, crispProof, crispStart } from "@/data/content/crisp";
 
 import { DemoButton } from "./demo-button";
 import {
@@ -13,9 +14,11 @@ import {
   Eyebrow,
   Grid,
   Heading,
+  ICON_STROKE,
   SECTION_RULE,
   Sentences,
 } from "./primitives";
+import { Steps } from "./stage";
 
 /**
  * Proof. The page's ONE gradient moment: Aplify blue into violet as the
@@ -105,6 +108,38 @@ export const CrispAts = () => (
             {crispProof.secondQuote.name}, {crispProof.secondQuote.org}
           </figcaption>
         </figure>
+      </Reveal>
+    </Container>
+  </Band>
+);
+
+/**
+ * Getting started: what it takes to get Aplify on a site, as four steps on
+ * a line, then the price in one sentence and the way to the full page.
+ * On the grey, so it reads as the answer to the white section above it
+ * ("nothing replaced") and hands on to the close.
+ */
+export const CrispStart = () => (
+  <Band id="getting-started" tone="band" label={crispStart.eyebrow}>
+    <Container>
+      <Eyebrow>{crispStart.eyebrow}</Eyebrow>
+      <Heading>{crispStart.heading}</Heading>
+      <div className="mt-crisp-rhythm-content">
+        <Steps items={crispStart.steps} />
+      </div>
+      <Reveal variant="up">
+        <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 border-t border-crisp-rule pt-8">
+          <p className="text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">
+            {crispStart.price} <span className="text-crisp-muted">{crispStart.priceMuted}</span>
+          </p>
+          <Link
+            href={crispStart.link.href}
+            className="inline-flex items-center gap-2 text-crisp-ui font-medium text-crisp-accent transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+          >
+            {crispStart.link.label}
+            <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+          </Link>
+        </div>
       </Reveal>
     </Container>
   </Band>

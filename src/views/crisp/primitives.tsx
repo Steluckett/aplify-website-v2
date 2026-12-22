@@ -5,6 +5,8 @@ import type { ElementType, ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import type { Tags } from "@/types/springs";
 
+import { pointIcon } from "./point-icons";
+
 /**
  * The CRISP page's shared parts. Every section builds from these, so the page
  * has one container, one label, one heading treatment and one lead, the way
@@ -197,8 +199,12 @@ export const TagRow = ({
   ) : null;
 
 /**
- * SonicJobs' feature list: a hairline above the list and under every item,
- * a 7px blue square marker, the lead phrase in bold and the rest in grey.
+ * The feature list: a hairline above the list and under every item, the
+ * lead phrase in bold and the rest in grey. Each point is marked with a
+ * small icon of its own subject, 18px, in the copy grey (not the blue:
+ * there is enough of it). It replaced SonicJobs' 7px blue square, which
+ * tied the site back to theirs and repeated (Stephen, 22 Dec 2026). The
+ * icons are looked up by the point's lead in `point-icons.ts`.
  */
 export const FeatureList = ({
   items,
@@ -206,17 +212,20 @@ export const FeatureList = ({
   items: readonly { lead: string; text: string }[];
 }) => (
   <ul className="border-t border-crisp-rule">
-    {items.map((it) => (
-      <li
-        key={it.lead}
-        className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-crisp-rule py-4 text-crisp-ui leading-crisp-body text-crisp-muted"
-      >
-        <Bullet />
-        <span>
-          <b className="font-semibold text-crisp-ink">{it.lead}</b> {it.text}
-        </span>
-      </li>
-    ))}
+    {items.map((it) => {
+      const Icon = pointIcon(it.lead);
+      return (
+        <li
+          key={it.lead}
+          className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-crisp-rule py-4 text-crisp-ui leading-crisp-body text-crisp-muted"
+        >
+          <Icon aria-hidden strokeWidth={ICON_STROKE} className="mt-[0.2em] size-4.5 shrink-0 text-crisp-muted" />
+          <span>
+            <b className="font-semibold text-crisp-ink">{it.lead}</b> {it.text}
+          </span>
+        </li>
+      );
+    })}
   </ul>
 );
 

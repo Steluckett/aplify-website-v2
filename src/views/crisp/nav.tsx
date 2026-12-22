@@ -44,6 +44,14 @@ export const CrispNav = ({ current }: { current?: string }) => (
         </ul>
       </nav>
       <div className="ml-auto flex items-center gap-2">
+        {/* Pricing: not a product page, so it sits on this side of the bar. */}
+        <Link
+          href={crispNav.pricing.href}
+          aria-current={crispNav.pricing.href === current ? "page" : undefined}
+          className="mr-3 hidden text-crisp-small font-medium text-crisp-muted transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink aria-[current=page]:text-crisp-ink lg:block"
+        >
+          {crispNav.pricing.label}
+        </Link>
         {/* A round icon below `lg`, where the bar is logo, Ask, demo, menu. */}
         <AskButton />
         {/* The open menu carries its own Book a demo, so the bar's steps

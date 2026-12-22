@@ -8,8 +8,9 @@
  *
  * EVERY answer is drawn from `data/knowledge/aplify-public.ts`, the one
  * file that says what the site may tell a buyer, and keeps its hard rules:
- * no ATS and no job board is named, no price, contract term or go-live
- * time is given, no ranking is promised, and Brandon Trust is the only
+ * no ATS and no job board is named, no go-live time is given (the price
+ * and the no-minimum-term line are public from 22 Dec 2026, and match
+ * `crisp-pricing.ts`), no ranking is promised, and Brandon Trust is the only
  * client result. If the knowledge file changes, change the answer here.
  *
  * TO CONFIRM WITH STEPHEN: the answer to "Is Aplify only for care?" (his
@@ -223,7 +224,10 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How much does Aplify cost?",
-        a: ["It depends on which parts of Aplify you use, so we go through it with you on a demo."],
+        a: [
+          "Aplify is £500 a month, with a one-off setup fee of £1,500. The talent pool is a further £500 a month with £500 of setup, and you need Aplify to have it, because it runs on the jobs Aplify takes in. All prices are plus VAT.",
+          "There is no minimum term.",
+        ],
       },
     ],
   },

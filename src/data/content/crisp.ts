@@ -49,6 +49,10 @@ export const crispNav = unwidow({
     { label: "Talent pool", href: "/talent-pool", note: "The people who want to work for you" },
     { label: "Aplify Intelligence", href: "/aplify-intelligence", note: "Every job tidied before anyone sees it" },
   ],
+  /* Set apart from the product pages, on the right of the bar beside Ask
+     Aplify, and last in the phone menu (Stephen, 22 Dec 2026: the price is
+     public now, and the bar must not grow a seventh product link). */
+  pricing: { label: "Pricing", href: "/pricing", note: "What it costs and what it takes" },
   /** The phone menu's button and sheet, for screen readers. */
   menu: { open: "Open menu", close: "Close menu", label: "Menu" },
   cta: "Book a demo",
@@ -727,6 +731,24 @@ export const crispAts = unwidow({
   ],
 } as const);
 
+/* Getting started, on Home (22 Dec 2026): the short answer to "what do I
+   need to get this on my site?", and the price in one line. The full
+   version is the pricing page (`crisp-pricing.ts`); keep the figures in
+   step with it. */
+export const crispStart = unwidow({
+  eyebrow: "Getting started",
+  heading: "You bring the jobs. We do the rest.",
+  steps: [
+    { title: "Point us at your jobs", text: "A feed from your ATS, or add them straight into Aplify." },
+    { title: "We set it up", text: "Your feed mapped, your application form built, everything in your brand." },
+    { title: "It goes on your site", text: "A plugin on WordPress. Other sites, or no site yet, start with a chat." },
+    { title: "You invite your team", text: "One admin login, and as many recruiters as you like." },
+  ],
+  price: "£1,500 setup, then £500 a month.",
+  priceMuted: "No minimum term.",
+  link: { label: "Pricing and getting started", href: "/pricing" },
+} as const);
+
 export const crispClose = unwidow({
   line: "How many people start your application",
   muted: "and never finish it?",
@@ -751,6 +773,7 @@ export const crispFooter = unwidow({
       title: "Company",
       links: [
         { label: "Book a demo", href: "/demo" },
+        { label: "Pricing", href: "/pricing" },
         { label: "Questions and answers", href: "/faq" },
         { label: "Security and GDPR", href: "/platform#security" },
         { label: "Privacy notice", href: "/privacy" },
