@@ -153,7 +153,7 @@ export const privacy: LegalDoc = {
         },
         {
           lead: "When you use Ask Aplify.",
-          text: "The question you type is sent to OpenAI, which writes the answer for us. We do not store or log your questions, and we do not ask who you are. Please do not type personal details into it.",
+          text: "The question you type is sent to OpenAI, which writes the answer for us. We keep a copy of the question and of the answer it was given, for up to 180 days, so we can see what people ask and make the site answer it better. We do not ask who you are, and nothing is kept with the question that says who asked it: no name, no IP address, no account and no cookie. Email addresses and phone numbers are removed from a question before it is saved. Please do not type personal details into it.",
         },
         {
           lead: "When you visit any page.",

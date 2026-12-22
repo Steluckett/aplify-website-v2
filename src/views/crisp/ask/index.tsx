@@ -124,7 +124,13 @@ export const AskPanel = () => {
     config: { tension: 210, friction: 24 },
   });
 
+  /* A random id for this page load, sent with each question so those asked
+     in one sitting can be read as a thread on the insights page. It is not
+     stored in the browser and a new one is made on the next page. */
+  const sitting = useRef("");
+
   const ask = async (question: string) => {
+    sitting.current ||= crypto.randomUUID();
     const q = question.trim();
     if (q.length < 3 || state.kind === "loading") return;
     setText(q);
@@ -133,7 +139,7 @@ export const AskPanel = () => {
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, session: sitting.current }),
       });
       const body: { data?: Answer; error?: { message?: string } } = await res.json();
       if (!res.ok || !body.data) {

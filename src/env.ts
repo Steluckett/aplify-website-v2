@@ -46,6 +46,9 @@ const serverSchema = z.object({
   UPSTASH_REDIS_REST_TOKEN: optionalText(),
   KV_REST_API_URL: optionalUrl(),
   KV_REST_API_TOKEN: optionalText(),
+  /** The password for the `/insights` page, where the questions people ask
+   *  Ask Aplify are read. Set it in Vercel; without it the page is shut. */
+  INSIGHTS_PASSWORD: optionalText(),
   /** "Book a demo" (`app/api/demo`): a SendGrid key limited to Mail Send,
    *  where requests go, and the address they come from (on the domain
    *  SendGrid is authenticated for). Without all three the form logs in
@@ -75,6 +78,7 @@ export function getServerEnv() {
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
     KV_REST_API_URL: process.env.KV_REST_API_URL,
     KV_REST_API_TOKEN: process.env.KV_REST_API_TOKEN,
+    INSIGHTS_PASSWORD: process.env.INSIGHTS_PASSWORD,
     SENDGRID_API_KEY: process.env.SENDGRID_API_KEY,
     DEMO_TO_EMAIL: process.env.DEMO_TO_EMAIL,
     DEMO_FROM_EMAIL: process.env.DEMO_FROM_EMAIL,

@@ -168,9 +168,12 @@ adds a one-off £500 of setup and a further £500 a month, so both together
 are £2,000 of setup and £1,000 a month. The talent pool can be added at any
 time and needs an Aplify subscription, because it shows the client's jobs
 on each candidate's dashboard and Aplify is what takes those jobs in and
-tidies them. A client can subscribe to Aplify for that alone, without using
-the job search or Aplify Apply. There is no minimum term and no maximum
-term. All prices are plus VAT.
+tidies them. So the talent pool is never bought on its own: a client always
+has Aplify first, at Aplify's own price, and adds the talent pool to it. A
+client who mainly wants the talent pool still subscribes to Aplify, and
+simply need not switch on the job search or Aplify Apply. Never say the
+talent pool can be had "alone" or "on its own". There is no minimum term
+and no maximum term. All prices are plus VAT.
 Getting started: the client points Aplify at its jobs (a feed from its ATS,
 or jobs added straight into Aplify). Aplify maps the feed, sets up Aplify
 Intelligence with the client's instructions for the short and long

@@ -5,6 +5,7 @@ import { KNOWLEDGE, PAGES, type PageId, PROOF, type ProofId, RULES } from "@/dat
 import { getServerEnv } from "@/env";
 import { ApiError, handle } from "@/lib/api";
 import { checkAskLimit } from "@/lib/api/ask-limit";
+import { logAsk } from "@/lib/api/ask-log";
 
 /**
  * "Ask Aplify": one question in, one composed answer out.
@@ -21,12 +22,20 @@ import { checkAskLimit } from "@/lib/api/ask-limit";
  * an address of its own, and the answer is a validated shape, not free text.
  *
  * Nothing about the visitor is sent to OpenAI except the question they
- * typed, and questions are not stored or logged (whether to keep them is
- * still Stephen's decision; it would need a line in the privacy notice).
+ * typed. From 22 Dec 2026 (Stephen) each question is kept for the
+ * `/insights` page, with nothing that identifies who asked it: see
+ * `lib/api/ask-log` and the privacy notice.
  */
 
 const askSchema = z.object({
   question: z.string().trim().min(3).max(300),
+  /** A random id the panel makes up on each page load, so questions asked
+   *  in one sitting can be read together. It identifies nobody. */
+  session: z
+    .string()
+    .max(64)
+    .regex(/^[a-z0-9-]+$/i)
+    .optional(),
 });
 
 const proofIds = Object.keys(PROOF) as [ProofId, ...ProofId[]];
@@ -95,7 +104,14 @@ const SAMPLE: Answer = {
 };
 
 export const POST = handle(async (req) => {
-  const { question } = askSchema.parse(await req.json());
+  const { question, session } = askSchema.parse(await req.json());
+
+  /* Every answered question is kept, with nothing that identifies who asked
+     it, for the `/insights` page (`lib/api/ask-log`). */
+  const answered = async (a: Answer, sample = false) => {
+    await logAsk({ q: question, s: session ?? "", c: a.covered, h: a.headline, l: a.links.map((id) => PAGES[id].label) });
+    return present(a, sample);
+  };
 
   const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const limit = await checkAskLimit(who);
@@ -106,7 +122,7 @@ export const POST = handle(async (req) => {
     if (process.env.NODE_ENV === "production") {
       throw new ApiError(503, "not_configured", "Ask Aplify isn't switched on yet.");
     }
-    return present(SAMPLE, true);
+    return answered(SAMPLE, true);
   }
 
   const client = new OpenAI({ apiKey: OPENAI_API_KEY });
@@ -141,16 +157,16 @@ export const POST = handle(async (req) => {
     });
 
     const message = completion.choices[0]?.message;
-    if (!message?.content || message.refusal) return present(elsewhere);
+    if (!message?.content || message.refusal) return answered(elsewhere);
     /* An answer cut off at the token cap is not whole JSON: treat it as no answer. */
     let json: unknown;
     try {
       json = JSON.parse(message.content);
     } catch {
-      return present(elsewhere);
+      return answered(elsewhere);
     }
     const parsed = answerSchema.safeParse(json);
-    return present(parsed.success ? parsed.data : elsewhere);
+    return answered(parsed.success ? parsed.data : elsewhere);
   } catch (error) {
     if (error instanceof OpenAI.RateLimitError) {
       throw new ApiError(503, "busy", "Ask Aplify is busy. Try again in a moment.");
