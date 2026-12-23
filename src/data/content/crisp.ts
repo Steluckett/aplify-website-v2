@@ -84,12 +84,9 @@ export const crispHero = unwidow({
   ask: {
     label: "Aplify in a nutshell",
     question: "What does Aplify do, in a nutshell?",
-    /* The first-visit note that points at the button (`v2/nutshell-spotlight.tsx`). */
-    nudge: {
-      line: "No time to read a whole website?",
-      sub: "Fair enough. Here's all of it in one screen.",
-      close: "Close this message",
-    },
+    /* The few extra words the button opens to show on a first visit
+       (`v2/nutshell-spotlight.tsx`). Short: it has to fit a phone. */
+    nudge: { line: "Short on time?" },
   },
   device: {
     context: "Warehouse operative · Leeds",

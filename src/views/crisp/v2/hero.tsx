@@ -1,12 +1,11 @@
 import { Reveal } from "@/components/ui/reveal";
 import { crispHero } from "@/data/content/crisp";
 
-import { AskCta } from "../ask";
 import { DemoButton } from "../demo-button";
 import { Container } from "../primitives";
 import { RollWord } from "../roll-word";
 import { LiveApply } from "./live-apply";
-import { NutshellNudge } from "./nutshell-spotlight";
+import { NutshellButton } from "./nutshell-spotlight";
 
 /**
  * The v2 hero (second pass, Stephen, 15 Dec 2026: "bigger and more
@@ -62,11 +61,8 @@ export const CrispHeroV2 = () => (
         <Reveal variant="up" delay={200}>
           <div className="mt-9 flex flex-wrap gap-3">
             <DemoButton>{crispHero.primary}</DemoButton>
-            {/* The first-visit nudge sits above this button's left edge. */}
-            <span className="relative inline-flex">
-              <NutshellNudge />
-              <AskCta question={crispHero.ask.question}>{crispHero.ask.label}</AskCta>
-            </span>
+            {/* Opens Ask Aplify with the overview; on a first visit it widens and pulses for a few seconds. */}
+            <NutshellButton />
           </div>
         </Reveal>
       </div>
