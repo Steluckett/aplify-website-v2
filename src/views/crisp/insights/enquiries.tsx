@@ -59,7 +59,10 @@ const PILL: Record<Stage, string> = {
   replied: "bg-crisp-wash-strong text-crisp-ink",
   booked: "bg-crisp-accent-wash text-crisp-accent",
   onboarding: "bg-crisp-outcome-wash text-crisp-outcome",
-  live: "bg-crisp-ink text-crisp-ground",
+  /* The one orange on the page (Stephen, 23 Dec 2026): a customer who is
+     live is the thing to spot. Orange is a ground here, with ink on it:
+     the brand's orange is never used as type. */
+  live: "bg-crisp-highlight text-crisp-ink",
   lost: "border border-crisp-rule text-crisp-muted",
 };
 
