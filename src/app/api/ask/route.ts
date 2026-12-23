@@ -123,9 +123,12 @@ export const POST = handle(async (req) => {
   const limit = await checkAskLimit(who);
   if (limit !== "ok") throw new ApiError(429, "too_many", LIMIT_MESSAGE[limit]);
 
-  /* Home's "in a nutshell" question has a written answer: no model, no wait. */
+  /* Home's "in a nutshell" question has a written answer: no model, no wait.
+     It is NOT kept for `/insights` (Stephen, 23 Dec 2026): a button asks it
+     for the visitor, so in the list it would read as something people type,
+     and would bury what they really ask. */
   if (same(question, OVERVIEW.question)) {
-    return answered({ ...OVERVIEW.answer, points: [...OVERVIEW.answer.points], links: [...OVERVIEW.answer.links] });
+    return present({ ...OVERVIEW.answer, points: [...OVERVIEW.answer.points], links: [...OVERVIEW.answer.links] });
   }
 
   const { OPENAI_API_KEY, OPENAI_MODEL } = getServerEnv();

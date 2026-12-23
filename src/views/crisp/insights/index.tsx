@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { enquiriesCopy, insights } from "@/data/content/crisp-insights";
+import { OVERVIEW } from "@/data/knowledge/aplify-public";
 import { KEEP_DAYS, readAskLog } from "@/lib/api/ask-log";
 import {
   KEEP_DAYS as ENQUIRY_KEEP_DAYS,
@@ -254,7 +255,13 @@ export const CrispInsightsView = async ({ tab }: { tab?: string }) => {
 
   if (tab !== "ask") return <EnquiriesTab />;
 
-  const { entries, connected, at } = await readAskLog();
+  const { entries: logged, connected, at } = await readAskLog();
+  /* The "in a nutshell" question is asked by a button, not typed, and is no
+     longer logged. This leaves out the ones logged before that, so they do
+     not sit at the top of "Asked most" until they age out. */
+  const plain = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const preset = plain(OVERVIEW.question);
+  const entries = logged.filter((e) => plain(e.q) !== preset);
   const s = summarise(entries, at);
   const stats = [
     {
