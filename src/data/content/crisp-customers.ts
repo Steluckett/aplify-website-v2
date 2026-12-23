@@ -22,7 +22,7 @@ import { unwidow } from "@/utils/text/no-widow";
 export const customersMeta = {
   title: "Customers - Careers sites running Aplify today",
   description:
-    "See Aplify live on real careers sites. Open one, search for a job near you and start an application: Brandon Trust, Cygnet, Caring Homes and Voyage Care.",
+    "See Aplify live on real careers sites: Brandon Trust, Cygnet, Caring Homes and Voyage Care. Open one and search for a job near you.",
   path: "/customers",
 } as const;
 
@@ -31,14 +31,12 @@ export const customersHero = unwidow({
   lead: "Don't take our word for it.",
   accent: "Go and use it.",
   standfirst:
-    "Aplify is live on these careers sites today. Open one, search for a job near you and start an application. None of it is a demo, so maybe don't finish the application.",
+    "Aplify is live on these careers sites today. Open one and search for a job near you. On three of them you can start an application too. None of it is a demo, so maybe don't finish it.",
   primary: "Book a demo",
 } as const);
 
 export const customersLive = unwidow({
   label: "Careers sites running Aplify",
-  /* After the name of each part: "Job search, live on their site". */
-  running: "live on their site",
   visit: "See it live",
   jump: "Live on",
   /** Read out after the link's label: it opens the client's own site. */
@@ -54,9 +52,7 @@ export const customersLive = unwidow({
       id: "brandon-trust",
       heading: "Search, apply, done. All on their own site.",
       runs: ["Job search", "Aplify Apply"],
-      line: "Search for a role by place, then apply on the same site with no account.",
-      /* The approved figure, worded as a drop-off rate. */
-      proof: { figure: "30%", label: "application drop-off rate, down from 85% on the ATS form" },
+      line: "A candidate picks a place, picks a role and applies, with no account to create and no second website to get lost on.",
     },
     {
       name: "Cygnet",
@@ -68,7 +64,7 @@ export const customersLive = unwidow({
       id: "cygnet",
       heading: "From the search to the application, without leaving Cygnet.",
       runs: ["Job search", "Aplify Apply"],
-      line: "The job search and the full application, on Cygnet's own careers pages.",
+      line: "Candidates stay on Cygnet's own careers pages from the first search to the last question.",
     },
     {
       name: "Caring Homes",
@@ -80,7 +76,7 @@ export const customersLive = unwidow({
       id: "caring-homes",
       heading: "Find a role nearby. Apply where you found it.",
       runs: ["Job search", "Aplify Apply"],
-      line: "Find a role near you and apply without leaving the page you found it on.",
+      line: "Roles come back by distance from the person looking, and the application opens on the same site.",
     },
     {
       name: "Voyage Care",
@@ -92,7 +88,7 @@ export const customersLive = unwidow({
       id: "voyage-care",
       heading: "Every role, nearest first.",
       runs: ["Job search"],
-      line: "The job search across the whole careers site, nearest job first.",
+      line: "One search across the whole careers site, sorted by distance from the person looking.",
     },
   ],
 } as const);
@@ -121,15 +117,15 @@ export const customersTry = unwidow({
   heading: "Four things worth trying on a live site.",
   copy: "Do them on your phone. It's where most of your candidates are.",
   items: [
-    { lead: "Search from your own postcode.", text: "The results come back nearest first, with how long each one takes to get to." },
+    { lead: "Search near home.", text: "The results come back nearest first, with how long each one takes to get to." },
     { lead: "Switch to the map.", text: "The same jobs as pins. Zoom in on where you'd actually travel to." },
-    { lead: "Open a job, then go back.", text: "Your search is still there. So is the job you just looked at." },
+    { lead: "Go back from a job.", text: "Your search is still there. So is the job you just looked at." },
     { lead: "Start an application.", text: "No account, no password, no second website. Count the taps." },
   ],
 } as const);
 
 export const customersClose = unwidow({
-  line: "Seen enough of other people's careers sites?",
+  line: "Seen enough of other careers sites?",
   muted: "Let's talk about yours.",
   cta: "Book a demo",
 } as const);

@@ -63,7 +63,7 @@ export const LinkPanel = ({
               </span>
             </>
           );
-          const cls = `group flex h-full flex-col gap-8 p-4 hover:bg-crisp-accent-wash md:p-8 ${tint} ${ring}`;
+          const cls = `group flex h-full flex-col justify-between gap-8 p-5 hover:bg-crisp-accent-wash md:p-8 ${tint} ${ring}`;
           return (
             <li
               key={it.href}
@@ -100,7 +100,9 @@ export const What = ({
   copy: string;
   rows: readonly { readonly label: string; readonly value: string }[];
 }) => (
-  <section id={id} aria-label={eyebrow} className={`py-20 md:py-28 ${ANCHOR}`}>
+  /* No top padding: this is the first section under a bare hero, which
+     brings its own gap. Both together doubled it. */
+  <section id={id} aria-label={eyebrow} className={`pb-20 md:pb-28 ${ANCHOR}`}>
     <Container>
       <Grid className="items-start gap-y-12">
         <Intro
@@ -124,7 +126,9 @@ export const What = ({
 /**
  * Points as ONE white panel split by hairlines, each with its icon: the
  * approved way to set four short points (never four separate cards, and
- * never a list left floating mid-page; Stephen, 23 Dec 2026).
+ * never a list left floating mid-page; Stephen, 23 Dec 2026). Each cell
+ * shares the panel's rows (subgrid), so a title that runs to two lines does
+ * not push its own text below its neighbours'.
  */
 export const Cells = ({
   items,
@@ -137,14 +141,14 @@ export const Cells = ({
       return (
         <li
           key={it.lead}
-          className="flex flex-col p-crisp-card-pad not-last:border-b not-last:border-b-crisp-rule md:min-h-crisp-card-min lg:border-b-0 lg:not-last:border-r lg:not-last:border-r-crisp-rule"
+          className="row-span-3 grid grid-rows-subgrid content-start p-crisp-card-pad not-last:border-b not-last:border-b-crisp-rule lg:border-b-0 lg:not-last:border-r lg:not-last:border-r-crisp-rule"
         >
           <Icon
             aria-hidden
             strokeWidth={ICON_STROKE}
-            className="size-5 text-crisp-muted"
+            className="size-4.5 text-crisp-muted"
           />
-          <h3 className="mt-crisp-card-title-gap text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">
+          <h3 className="mt-crisp-card-title-gap text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">
             {it.lead}
           </h3>
           <p className="mt-3.5 max-w-crisp-measure-card text-crisp-card leading-crisp-body text-crisp-muted">

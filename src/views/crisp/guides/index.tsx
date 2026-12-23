@@ -105,11 +105,20 @@ const CROP = {
   far: "-translate-x-[22%] origin-bottom scale-105",
 } as const;
 
-const Art = ({ guide, hero = false }: { guide: Guide; hero?: boolean }) => {
+const Art = ({
+  guide,
+  hero = false,
+  inset = false,
+}: {
+  guide: Guide;
+  hero?: boolean;
+  /** Inside a padded white card: a smaller corner, so the two sit true. */
+  inset?: boolean;
+}) => {
   const look = GROUND[guide.art.ground];
   return (
     <div
-      className={`relative overflow-hidden ${look.bg} ${hero ? "aspect-square h-full w-full lg:aspect-auto lg:min-h-crisp-stage" : "aspect-[4/3] rounded-crisp-stage"}`}
+      className={`relative overflow-hidden ${look.bg} ${hero ? "aspect-square h-full w-full lg:aspect-auto lg:min-h-crisp-stage" : `aspect-[4/3] ${inset ? "rounded-crisp-card" : "rounded-crisp-stage"}`}`}
     >
       {hero ? (
         <p
@@ -191,11 +200,17 @@ const Block = ({ block }: { block: GuideBlock }) => {
                 className="grid not-last:border-b not-last:border-crisp-rule sm:grid-cols-2"
               >
                 <p className="bg-crisp-band px-5 py-3.5 text-crisp-muted">
-                  <span className="sr-only">{block.from}: </span>
+                  <span className="text-crisp-label font-medium max-sm:mb-1 max-sm:block sm:sr-only">
+                    {loose(block.from)}
+                    <span className="sr-only">: </span>
+                  </span>
                   {loose(r.from)}
                 </p>
                 <p className="px-5 py-3.5 font-medium text-crisp-ink">
-                  <span className="sr-only">{block.to}: </span>
+                  <span className="text-crisp-label font-medium text-crisp-muted max-sm:mb-1 max-sm:block sm:sr-only">
+                    {loose(block.to)}
+                    <span className="sr-only">: </span>
+                  </span>
                   {loose(r.to)}
                 </p>
               </li>
@@ -213,28 +228,38 @@ const Block = ({ block }: { block: GuideBlock }) => {
 };
 
 /** One guide as a card: its picture, what it is about, its title. */
-const Card = ({ guide, wide = false }: { guide: Guide; wide?: boolean }) => (
+const Card = ({
+  guide,
+  wide = false,
+  inset = false,
+}: {
+  guide: Guide;
+  wide?: boolean;
+  inset?: boolean;
+}) => (
   <Link
     href={`${guidesMeta.path}/${guide.slug}`}
     className={`group flex h-full flex-col gap-5 ${wide ? "md:flex-row md:items-center md:gap-10" : ""} ${ring}`}
   >
     <div className={wide ? "md:w-1/2" : ""}>
-      <Art guide={guide} />
+      <Art guide={guide} inset={inset} />
     </div>
-    <div className={wide ? "md:w-1/2" : ""}>
+    {/* The link is pinned to the card's foot, so a row of cards ends level
+        whatever the length of each title. */}
+    <div className={`flex flex-1 flex-col ${wide ? "md:w-1/2" : ""}`}>
       <p className="text-crisp-small text-crisp-muted">
         {guide.topic} · {guide.minutes} {guidesIntro.read}
       </p>
       <h2
-        className={`mt-3 leading-crisp-title tracking-crisp-title text-crisp-ink group-hover:text-crisp-accent ${wide ? "text-crisp-section" : "text-crisp-title"} ${tint}`}
+        className={`mt-3 leading-crisp-title tracking-crisp-title text-balance text-crisp-ink group-hover:text-crisp-accent ${wide ? "text-crisp-section" : "text-crisp-title"} ${tint}`}
       >
         {guide.title}
       </h2>
       <p className="mt-3 max-w-crisp-measure-copy text-crisp-ui leading-crisp-body text-crisp-muted">
-        {guide.description}
+        {guide.card}
       </p>
       <p
-        className={`mt-4 inline-flex items-center gap-2 text-crisp-button font-medium text-crisp-accent`}
+        className={`mt-auto inline-flex items-center gap-2 pt-4 text-crisp-button font-medium text-crisp-accent`}
       >
         {guidesIntro.open}
         <ArrowRight aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
@@ -309,7 +334,7 @@ export const CrispGuideView = ({ guide }: { guide: Guide }) => {
           <Container>
             <Link
               href={guidesMeta.path}
-              className={`inline-flex items-center gap-2 text-crisp-small font-medium text-crisp-muted hover:text-crisp-ink ${tint} ${ring}`}
+              className={`inline-flex min-h-11 items-center gap-2 text-crisp-small font-medium text-crisp-muted hover:text-crisp-ink ${tint} ${ring}`}
             >
               <ArrowLeft
                 aria-hidden
@@ -331,7 +356,7 @@ export const CrispGuideView = ({ guide }: { guide: Guide }) => {
                     <Clock
                       aria-hidden
                       strokeWidth={ICON_STROKE}
-                      className="size-3.5 text-crisp-muted"
+                      className="size-4 text-crisp-muted"
                     />
                     {guide.minutes} {guidesIntro.read}
                   </span>
@@ -398,12 +423,12 @@ export const CrispGuideView = ({ guide }: { guide: Guide }) => {
                   <p className="mt-4 text-crisp-body leading-crisp-body text-crisp-muted">
                     {guide.aplify.text}
                   </p>
-                  <ul className="mt-6 flex flex-col gap-3">
+                  <ul className="mt-4 flex flex-col">
                     {guide.aplify.links.map((l) => (
                       <li key={l.href}>
                         <Link
                           href={l.href}
-                          className={`inline-flex items-center gap-2 text-crisp-button font-medium text-crisp-accent hover:text-crisp-action-hover ${tint} ${ring}`}
+                          className={`inline-flex min-h-11 items-center gap-2 text-crisp-button font-medium text-crisp-accent hover:text-crisp-action-hover ${tint} ${ring}`}
                         >
                           {l.label}
                           <ArrowRight
@@ -444,7 +469,7 @@ export const CrispGuideView = ({ guide }: { guide: Guide }) => {
                   key={g.slug}
                   className="rounded-crisp-stage bg-crisp-surface p-5 md:p-6"
                 >
-                  <Card guide={g} />
+                  <Card guide={g} inset />
                 </li>
               ))}
             </ul>

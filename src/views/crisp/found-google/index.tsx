@@ -12,14 +12,22 @@ import {
 } from "@/data/content/crisp-found-google";
 
 import { CheckScene } from "../found/check-scene";
-import { ImportScene } from "../found/import-scene";
-import { ANCHOR, COPY, Faq, H2, LinkPanel, More, What } from "../found/parts";
+import {
+  ANCHOR,
+  Cells,
+  COPY,
+  Faq,
+  H2,
+  LinkPanel,
+  More,
+  What,
+} from "../found/parts";
 import { SeenScene, Tag } from "../found/seen-scene";
 import { Marks } from "../marks";
 import { Container, Grid, Sentences } from "../primitives";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
-import { Brief, EYEBROW, StageHero } from "../stage";
+import { Brief, EYEBROW, Intro, StageHero } from "../stage";
 
 /**
  * Google for Jobs (`/get-found/google-for-jobs`), built 23 Dec 2026: the
@@ -30,14 +38,19 @@ import { Brief, EYEBROW, StageHero } from "../stage";
  *   what     white: the answer on the left, the plain facts as a sheet right
  *   missing  grey: three listings drawn left, what each one means right
  *   needs    white: what Google asks left, the facts on a job page right
- *   aplify   grey: last night's import left, what Aplify does right
+ *   aplify   grey, centred: what Aplify does, as one ruled panel of four
  *   faq      white: the questions people type, each answer in the HTML
  *   more     the rest of Get found, as a ruled panel of links
  *   close    the two-tone statement
  *
  * The drawings are Get found's own, reused.
  */
-/** Three listings somebody can go and check, numbered to the notes beside them. */
+/**
+ * Three listings somebody can go and check, numbered to the notes beside
+ * them. Three pieces, so a phone reads intro, picture, notes in that order
+ * (the notes are numbered to the picture and used to arrive a screen before
+ * it); from `lg` the picture takes the left and spans both rows.
+ */
 const Missing = () => (
   <section
     id={googleMissing.id}
@@ -45,10 +58,10 @@ const Missing = () => (
     className={`bg-crisp-band py-20 md:py-28 ${ANCHOR}`}
   >
     <Container>
-      <Grid className="items-center gap-y-12">
-        <div className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8">
+      <Grid className="gap-y-10 lg:gap-y-8">
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-end">
           <Reveal variant="fade">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Marks names={["google"]} />
               <p className={EYEBROW}>{googleMissing.eyebrow}</p>
             </div>
@@ -61,30 +74,37 @@ const Missing = () => (
           <Reveal variant="up" delay={80}>
             <p className={`mt-5 ${COPY}`}>{googleMissing.copy}</p>
           </Reveal>
-          <Reveal variant="up" delay={120}>
-            <ol className="mt-8 max-w-crisp-measure-copy border-t border-crisp-rule">
-              {googleMissing.items.map((it, i) => (
-                <li
-                  key={it.lead}
-                  className="flex gap-4 border-b border-crisp-rule py-5"
-                >
-                  <Tag n={i + 1} />
-                  <span className="text-crisp-ui leading-crisp-body text-crisp-muted">
-                    <b className="block text-crisp-button font-medium text-crisp-ink">
-                      {it.lead}
-                    </b>
-                    <span className="mt-1 block">{it.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-ink">
-              {googleMissing.cost}
-            </p>
-          </Reveal>
         </div>
-        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
+        <Reveal
+          variant="rise"
+          className="col-span-12 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center"
+        >
           <SeenScene />
+        </Reveal>
+        <Reveal
+          variant="up"
+          delay={120}
+          className="col-span-12 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-start"
+        >
+          <ol className="max-w-crisp-measure-copy border-t border-crisp-rule">
+            {googleMissing.items.map((it, i) => (
+              <li
+                key={it.lead}
+                className="flex gap-4 border-b border-crisp-rule py-5"
+              >
+                <Tag n={i + 1} />
+                <span className="text-crisp-ui leading-crisp-body text-crisp-muted">
+                  <b className="block font-semibold text-crisp-ink">
+                    {it.lead}
+                  </b>
+                  <span className="mt-1 block">{it.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-ink">
+            {googleMissing.cost}
+          </p>
         </Reveal>
       </Grid>
     </Container>
@@ -111,22 +131,28 @@ const Needs = () => (
   </section>
 );
 
+/**
+ * Centred, with the four points as one ruled panel: the two sections above
+ * are both words beside a tall card, and a third in a row read as one shape
+ * down the page (audit, 23 Dec 2026). The import drawing stays on the SEO
+ * page, where keeping jobs current is the subject.
+ */
 const WithAplify = () => (
   <section
     id={googleAplify.id}
-    aria-labelledby={`${googleAplify.id}-title`}
+    aria-label={googleAplify.eyebrow}
     className={`bg-crisp-band py-20 md:py-28 ${ANCHOR}`}
   >
     <Container>
-      <Grid className="items-center gap-y-12">
-        <Brief
-          {...googleAplify}
-          className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8"
-        />
-        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
-          <ImportScene />
-        </Reveal>
-      </Grid>
+      <Intro
+        eyebrow={googleAplify.eyebrow}
+        heading={googleAplify.heading}
+        copy={googleAplify.problem}
+        center
+      />
+      <Reveal variant="rise" className="mt-14">
+        <Cells items={googleAplify.points} />
+      </Reveal>
     </Container>
   </section>
 );

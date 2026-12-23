@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Link2, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Link2, MessageCircle, Search } from "lucide-react";
 
 import type { MarkName } from "@/data/content/crisp-found";
 import { foundAi } from "@/data/content/crisp-found";
@@ -133,7 +133,7 @@ export const RoutesScene = () => {
         </p>
         <div className={`mt-4 flex gap-3 ${TINT} ${show(5)}`}>
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-crisp-accent-wash text-crisp-accent">
-            <Sparkles strokeWidth={ICON_STROKE} className="size-4" />
+            <MessageCircle strokeWidth={ICON_STROKE} className="size-4" />
           </span>
           <div className="min-w-0 flex-1 rounded-crisp-panel border border-crisp-rule p-4">
             <p className="text-crisp-body leading-crisp-title font-medium text-crisp-ink">{loose(scene.answer.title)}</p>

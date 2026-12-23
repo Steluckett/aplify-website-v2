@@ -37,7 +37,7 @@ const LOOK = {
 
 /** A numbered tag: ties a listing in the scene to its explanation beside it. */
 export const Tag = ({ n }: { n: number }) => (
-  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-crisp-ink text-crisp-small font-medium text-crisp-ground">
+  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-crisp-rule bg-crisp-surface text-crisp-small font-medium text-crisp-ink">
     {n}
   </span>
 );

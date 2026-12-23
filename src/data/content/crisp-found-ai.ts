@@ -100,7 +100,7 @@ export const aiAplify = unwidow({
       text: "A plain title, real pay, an exact place and the hours, tidied once for every job.",
     },
     {
-      lead: "The same groundwork as Google.",
+      lead: "Labelled once.",
       text: "Every job page carries its facts in a form machines can read. No separate feed to keep up.",
     },
     {
@@ -108,8 +108,10 @@ export const aiAplify = unwidow({
       text: "When a job closes in your ATS, its page says so. Nobody gets recommended a dead advert.",
     },
     {
-      lead: "No promises.",
-      text: "Nobody can promise you the answer. Clear, current facts make a job easier to recommend.",
+      /* Was "No promises." (23 Dec 2026): the page already says nobody can
+         promise an answer, and a selling point should be something Aplify does. */
+      lead: "No ATS needed.",
+      text: "Aplify reads the feed your ATS already produces. If you don't have one, add jobs straight into Aplify.",
     },
   ],
 } as const);

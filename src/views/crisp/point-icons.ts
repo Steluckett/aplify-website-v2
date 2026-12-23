@@ -136,16 +136,16 @@ const ICONS: Record<string, LucideIcon> = {
   "Every job on your own site.": Globe,
   "The whole job is in the page.": Code,
   "A map that stays current.": Map,
-  "The same groundwork as Google.": Layers,
+  "Labelled once.": Layers,
   "Facts worth quoting.": Quote,
-  "No promises.": Scale,
+  "No ATS needed.": Blocks,
   "Facts, not adjectives.": Quote,
   "In the page when it arrives.": Code,
   "Labelled for machines.": Tag,
   "Still true today.": CalendarClock,
-  "They live on someone else's address.": Globe,
+  "They live elsewhere.": Globe,
   "They load empty.": Code,
-  "Nobody can read the address.": Link2,
+  "They have ugly addresses.": Link2,
   "They never leave.": CalendarX,
   "Words people search for.": Search,
   "New jobs appear on their own.": FileUp,
@@ -222,9 +222,9 @@ const ICONS: Record<string, LucideIcon> = {
   "What usually goes wrong": Link2,
 
   /* Customers: things to try on a live site */
-  "Search from your own postcode.": LocateFixed,
+  "Search near home.": LocateFixed,
   "Switch to the map.": Map,
-  "Open a job, then go back.": History,
+  "Go back from a job.": History,
   "Start an application.": Smartphone,
 
   /* Talent pool */

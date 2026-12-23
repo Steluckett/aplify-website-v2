@@ -26,12 +26,12 @@ export const CrispFooter = () => (
             className={`col-span-6 md:col-span-2 ${i === 0 ? "md:col-start-9" : ""}`}
           >
             <p className="text-crisp-small font-medium text-crisp-ink">{col.title}</p>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul className="mt-4 flex flex-col gap-3 max-md:mt-2 max-md:gap-0">
               {col.links.map((l) => (
                 <li key={l.label} className="text-crisp-small text-crisp-muted">
                   <Link
                     href={l.href}
-                    className="transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink"
+                    className="transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink max-md:inline-flex max-md:min-h-11 max-md:items-center"
                   >
                     {l.label}
                   </Link>

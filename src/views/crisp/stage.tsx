@@ -38,7 +38,7 @@ export const Intro = ({
       <p className={EYEBROW}>{eyebrow}</p>
     </Reveal>
     <Reveal variant="up">
-      <h2 className="mt-4 max-w-crisp-measure-section text-crisp-section leading-crisp-title font-normal tracking-crisp-title text-crisp-ink">
+      <h2 className="mt-5 max-w-crisp-measure-section text-crisp-section leading-crisp-title font-normal tracking-crisp-title text-crisp-ink">
         <Sentences>{heading}</Sentences>
       </h2>
     </Reveal>
@@ -80,7 +80,7 @@ export const Brief = ({
 }) => (
   <div className={className}>
     <Reveal variant="fade">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {before}
         <p className={EYEBROW}>{eyebrow}</p>
       </div>

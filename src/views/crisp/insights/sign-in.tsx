@@ -4,6 +4,8 @@ import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
+import { ICON_STROKE } from "../primitives";
+
 /**
  * The two controls on the insights page that need the browser: the password
  * form, and the way out. Both talk to `/api/insights/session` and then ask
@@ -83,12 +85,12 @@ export const SignIn = ({
           aria-pressed={shown}
           aria-label={shown ? copy.hide : copy.show}
           onClick={() => setShown((v) => !v)}
-          className={`mr-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-crisp-muted hover:bg-crisp-band hover:text-crisp-ink ${tint} ${ring}`}
+          className={`mr-1 flex size-10 shrink-0 items-center justify-center rounded-full text-crisp-muted hover:bg-crisp-band hover:text-crisp-ink ${tint} ${ring}`}
         >
           {shown ? (
-            <EyeOff aria-hidden className="size-4.5" />
+            <EyeOff aria-hidden strokeWidth={ICON_STROKE} className="size-4.5" />
           ) : (
-            <Eye aria-hidden className="size-4.5" />
+            <Eye aria-hidden strokeWidth={ICON_STROKE} className="size-4.5" />
           )}
         </button>
       </div>
@@ -99,7 +101,9 @@ export const SignIn = ({
       >
         {busy ? copy.busy : copy.button}
       </button>
-      <p role="alert" className="min-h-6 text-crisp-small text-crisp-outcome">
+      {/* Takes no room until there is something to say, and says it in ink:
+          the blue read as a link. */}
+      <p role="alert" className="text-crisp-small font-medium text-crisp-ink empty:hidden">
         {problem}
       </p>
     </form>

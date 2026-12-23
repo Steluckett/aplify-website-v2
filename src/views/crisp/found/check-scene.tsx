@@ -47,9 +47,9 @@ export const CheckScene = () => {
               <span className="text-crisp-small text-crisp-muted">{loose(r.field)}</span>
               <span className={`flex min-w-0 items-center gap-2.5 text-crisp-button ${TINT} ${on ? "font-medium text-crisp-ink" : "font-mono text-crisp-muted"}`}>
                 <span className={`grid size-6 shrink-0 place-items-center rounded-full ${TINT} ${on ? "bg-crisp-outcome text-crisp-ground" : "bg-crisp-band text-crisp-muted"}`}>
-                  {on ? <Check strokeWidth={2.5} className="size-3.5" /> : <X strokeWidth={ICON_STROKE} className="size-3.5" />}
+                  {on ? <Check strokeWidth={ICON_STROKE} className="size-3.5" /> : <X strokeWidth={ICON_STROKE} className="size-3.5" />}
                 </span>
-                <span className="truncate">{loose(on ? r.after : r.before)}</span>
+                <span className="min-w-0 sm:truncate">{loose(on ? r.after : r.before)}</span>
               </span>
             </li>
           );
@@ -58,7 +58,7 @@ export const CheckScene = () => {
       <p
         className={`flex shrink-0 items-center gap-2.5 px-5 py-4 text-crisp-small font-medium md:px-10 ${TINT} ${done ? "bg-crisp-outcome-wash text-crisp-outcome" : "bg-crisp-band text-crisp-muted"}`}
       >
-        {done ? <Check strokeWidth={2} className="size-4" /> : null}
+        {done ? <Check strokeWidth={ICON_STROKE} className="size-4" /> : null}
         {loose(done ? check.foot : check.before)}
       </p>
     </SceneFrame>

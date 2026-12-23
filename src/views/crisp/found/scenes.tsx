@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUp, Link2, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUp, Link2, MessageCircle } from "lucide-react";
 
 import { foundAi, foundHero } from "@/data/content/crisp-found";
 
@@ -82,12 +82,14 @@ export const AskScene = () => {
   const show = (from: number) => (step >= from ? "opacity-100" : "opacity-0");
   return (
     <div ref={ref} role="img" aria-label={ask.label}>
-      <div className="overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface">
+      {/* As tall as the other stages from `lg`, so the picture is deeper than
+          the words beside it; the message box sits at its foot. */}
+      <div className="overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface lg:flex lg:min-h-crisp-stage-tall lg:flex-col">
         <p className="flex items-center gap-3 border-b border-crisp-rule px-5 py-4 text-crisp-button font-medium text-crisp-ink">
           <Marks names={marks} />
           {ask.chatTitle}
         </p>
-        <div className="flex flex-col gap-5 p-5 md:p-6">
+        <div className="flex flex-col gap-5 p-5 md:p-6 lg:flex-1">
           <p className="ml-10 self-end rounded-crisp-card rounded-br-crisp-small bg-crisp-ink px-5 py-3.5 text-crisp-ui text-crisp-ground">
             {ask.question}
           </p>
@@ -95,16 +97,16 @@ export const AskScene = () => {
             <span
               className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-crisp-accent-wash text-crisp-accent ${fade} ${show(1)}`}
             >
-              <Sparkles aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
+              <MessageCircle aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
             </span>
             <div className="relative min-w-0 flex-1">
               <p
                 className={`absolute top-2 left-0 flex items-center gap-2.5 text-crisp-small text-crisp-muted ${fade} ${step === 1 ? "opacity-100" : "opacity-0"}`}
               >
                 <span aria-hidden className="flex gap-1">
-                  <i className="size-1.5 rounded-full bg-crisp-accent" />
-                  <i className="size-1.5 rounded-full bg-crisp-accent opacity-60" />
-                  <i className="size-1.5 rounded-full bg-crisp-accent opacity-30" />
+                  <span className="size-1.5 rounded-full bg-crisp-accent" />
+                  <span className="size-1.5 rounded-full bg-crisp-accent opacity-60" />
+                  <span className="size-1.5 rounded-full bg-crisp-accent opacity-30" />
                 </span>
                 {ask.thinking}
               </p>

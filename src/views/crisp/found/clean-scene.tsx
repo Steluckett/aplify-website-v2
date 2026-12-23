@@ -83,16 +83,19 @@ export const CleanScene = () => {
                 className={`flex items-center gap-4 rounded-crisp-small border px-4 py-3.5 font-mono text-crisp-small ${TINT} ${now ? "border-crisp-accent-light bg-crisp-ground/10 text-crisp-ground" : read ? "border-transparent bg-crisp-ground/5 text-crisp-ground/40" : "border-transparent bg-crisp-ground/5 text-crisp-ground/70"}`}
               >
                 <span className="w-12 shrink-0 text-crisp-ground/40">{p.field.toUpperCase()}</span>
-                <span className="min-w-0 truncate">{p.raw}</span>
+                <span className="min-w-0 max-sm:break-words sm:truncate">{p.raw}</span>
               </li>
             );
           })}
         </ul>
+        {/* A phone gets the four fields alone: with the wall of text the
+            record was a screen tall and had scrolled away before the tidied
+            job arrived beneath it. */}
         <div
-          className={`mt-2 flex flex-1 flex-col gap-2.5 rounded-crisp-small border px-4 py-4 ${TINT} ${step >= SUMMARY_FROM && step < DONE ? "border-crisp-accent-light bg-crisp-ground/10" : "border-transparent bg-crisp-ground/5"}`}
+          className={`mt-2 flex flex-1 flex-col gap-2.5 rounded-crisp-small border px-4 py-4 max-sm:hidden ${TINT} ${step >= SUMMARY_FROM && step < DONE ? "border-crisp-accent-light bg-crisp-ground/10" : "border-transparent bg-crisp-ground/5"}`}
         >
           {WALL.slice(0, 3).map((w, i) => (
-            <i key={i} className={`block h-2 rounded-full bg-crisp-ground/20 ${w}`} />
+            <span key={i} className={`block h-2 rounded-full bg-crisp-ground/20 ${w}`} />
           ))}
           {/* The two lines the summary's duties and requirement come from. */}
           {foundClean.raw.map((line) => (
@@ -101,7 +104,7 @@ export const CleanScene = () => {
             </span>
           ))}
           {WALL.slice(3).map((w, i) => (
-            <i key={i} className={`block h-2 rounded-full bg-crisp-ground/20 ${w}`} />
+            <span key={i} className={`block h-2 rounded-full bg-crisp-ground/20 ${w}`} />
           ))}
         </div>
       </div>
@@ -146,14 +149,14 @@ export const CleanScene = () => {
           </p>
         </animated.div>
 
-        <animated.div style={arrive[5]} className="mt-6 grid gap-5 border-t border-crisp-rule pt-6 sm:grid-cols-2">
+        <animated.div style={arrive[5]} className="mt-6 grid grid-cols-2 gap-5 border-t border-crisp-rule pt-6">
           {work.description.headings.map((h) => (
             <div key={h}>
               <p className="text-crisp-ui font-medium text-crisp-ink">{loose(h)}</p>
               <span className="mt-3 flex flex-col gap-2">
-                <i className="block h-2 w-full rounded-full bg-crisp-wash-strong" />
-                <i className="block h-2 w-5/6 rounded-full bg-crisp-wash-strong" />
-                <i className="block h-2 w-2/3 rounded-full bg-crisp-wash-strong" />
+                <span className="block h-2 w-full rounded-full bg-crisp-wash-strong" />
+                <span className="block h-2 w-5/6 rounded-full bg-crisp-wash-strong" />
+                <span className="block h-2 w-2/3 rounded-full bg-crisp-wash-strong" />
               </span>
             </div>
           ))}

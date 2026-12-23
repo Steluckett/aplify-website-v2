@@ -56,7 +56,7 @@ export const seoWhy = unwidow({
   copy: "An ATS is built to process applications, and it's good at it. Being found was never its job. Four things its job pages tend to do:",
   items: [
     {
-      lead: "They live on someone else's address.",
+      lead: "They live elsewhere.",
       text: "The job sits on the ATS's website. Any visit it earns goes to them, not to your careers site.",
     },
     {
@@ -64,7 +64,7 @@ export const seoWhy = unwidow({
       text: "The page builds itself after it opens. A search engine that doesn't wait sees a blank.",
     },
     {
-      lead: "Nobody can read the address.",
+      lead: "They have ugly addresses.",
       text: "A string of codes and numbers says nothing about the job to a person or a search engine.",
     },
     {

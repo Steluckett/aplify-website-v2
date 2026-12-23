@@ -29,7 +29,8 @@ import { Brief, Intro, StageHero } from "../stage";
  *   why      grey, centred: four things an ATS job page does, as ONE white
  *            panel split by hairlines (no drawing: the reasons are the point)
  *   needs    white: what a job page needs left, the page and its sitemap right
- *   current  grey: last night's import left, how it stays current right
+ *   current  grey: last night's import left (drawn light), how it stays
+ *            current right
  *   faq, more, close
  */
 const Why = () => (
@@ -88,7 +89,9 @@ const Current = () => (
           {...seoCurrent}
           className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8"
         />
-        <Reveal variant="rise" className="col-span-12 lg:order-1 lg:col-span-6">
+        {/* Drawn light here: the job page scene above is the page's one
+            black piece, and two in a row read as a wall on a phone. */}
+        <Reveal variant="rise" className="crisp-scene-light col-span-12 lg:order-1 lg:col-span-6">
           <ImportScene />
         </Reveal>
       </Grid>

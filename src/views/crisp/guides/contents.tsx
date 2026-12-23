@@ -34,7 +34,16 @@ export const Contents = ({
       { rootMargin: "-15% 0px -65% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    /* Back at the top no heading is in the band, so the mark would stay on
+       whichever was read last. The first item is the right answer there. */
+    const top = () => {
+      if (window.scrollY < 200) setAt(items[0]?.id);
+    };
+    window.addEventListener("scroll", top, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", top);
+    };
   }, [items]);
 
   return (

@@ -11,6 +11,8 @@ export const consentCopy = {
   label: "Cookies",
   heading: "Can we count your visit?",
   body: "We'd like to use Google Analytics to see which pages get read. It sets cookies, so it's your call. Say no and the site works exactly the same.",
+  /** What follows the question on a phone, where the box has to stay small. */
+  short: "It uses Google Analytics cookies.",
   yes: "That's fine",
   no: "No thanks",
   more: { label: "What it sets", href: "/cookies" },

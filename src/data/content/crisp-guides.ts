@@ -52,6 +52,9 @@ export type Guide = {
   readonly label: string;
   readonly title: string;
   readonly description: string;
+  /** The line on a guide's card, in the site's own voice. `description` is
+   *  written for search results and reads like it. */
+  readonly card: string;
   readonly standfirst: string;
   readonly minutes: number;
   readonly updated: string;
@@ -142,6 +145,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "Why your jobs show \u201cvia a job board\u201d on Google",
     description:
       "Why Google for Jobs lists your vacancy under a job board's name instead of yours, what that costs you in applications, and how to get your own listing shown.",
+    card: "Your job is in Google's jobs box, under somebody else's name. Why, and how to fix it.",
     standfirst:
       "You search for one of your own jobs, and there it is in the jobs box. With somebody else's name under it. Here's why that happens, what it costs, and how to put it right.",
     minutes: 4,
@@ -294,6 +298,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "How to check whether AI can read your job adverts",
     description:
       "Three quick tests to see whether ChatGPT, Gemini and other AI assistants can read your job adverts, and what to fix first if they can't. GEO for recruitment, without the jargon.",
+    card: "Three tests, ten minutes, no software. Find out whether an assistant can read your jobs.",
     standfirst:
       "People have started asking AI assistants for jobs the way they used to ask Google. An assistant gives one answer, and your job is in it or it isn't. Three tests, ten minutes, no software.",
     minutes: 5,
@@ -460,6 +465,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "Why you can't find your own jobs on Google",
     description:
       "Four reasons job adverts on an ATS rarely appear in ordinary search results, and what a job page needs so search engines can find, read and list it. Recruitment SEO in plain English.",
+    card: "Your careers site is nowhere and a job board comes first. Four reasons, and what to change.",
     standfirst:
       "Search for one of your own vacancies by its title and town. If the first thing you see is a job board, and your careers site is nowhere, you're in good company. Here's what's going on.",
     minutes: 4,
@@ -568,7 +574,7 @@ export const guides: readonly Guide[] = unwidow([
       ],
       verdicts: [
         "Your jobs are on the internet, just not on your website. Everything they earn in search is going to somebody else.",
-        "Half way there. The unticked boxes are usually the first two, and they're the ones that matter most.",
+        "Halfway there. The unticked boxes are usually the first two, and they're the ones that matter most.",
         "These are pages a search engine can work with. Now it's a matter of time and of keeping them current.",
       ],
     },
@@ -594,6 +600,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "How to write job titles people actually search for",
     description:
       "Why job titles from an ATS are full of codes, grades and reference numbers, what a good job title contains, and how to tidy pay, place and hours without changing the facts.",
+    card: "Nobody searches for a reference number. Where titles like that come from, and the fix.",
     standfirst:
       "Nobody has ever typed \u201cREQ-48213 Support Wkr (Nights)\u201d into a search box. Yet that's the title on the advert. Here's where titles like that come from and how to fix them.",
     minutes: 4,
@@ -728,6 +735,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "How long should a job application take?",
     description:
       "Why candidates abandon job application forms, the five things that lose them before the first question, and what to ask up front and what to leave for later.",
+    card: "Shorter than yours, probably. What loses people before they reach the first question.",
     standfirst:
       "Shorter than yours, probably. The honest test is to apply for one of your own jobs, on your phone, on the bus. Most people who try it don't get to the end either.",
     minutes: 5,
@@ -893,6 +901,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "How to find out where your hires actually come from",
     description:
       "Why recruitment source tracking breaks when candidates are redirected to an ATS, the difference between first touch and last click, and what to record so you know which adverts are working.",
+    card: "The system says \u201cwebsite\u201d, which is true of everyone. How to keep the real answer.",
     standfirst:
       "Ask where your last hire came from and the system says \u201cwebsite\u201d. Which is true of everyone, and tells you nothing. Here's why the answer got lost and how to keep hold of it.",
     minutes: 4,
@@ -1010,6 +1019,7 @@ export const guides: readonly Guide[] = unwidow([
     title: "What to do with the candidates who came second",
     description:
       "How to keep runner-up candidates and past applicants in touch with a talent pool they choose to join, why \u201cwe'll keep your CV on file\u201d rarely works, and how to look there before you pay to advertise again.",
+    card: "You told the runners-up you'd keep their CV on file. Here's what to do with them instead.",
     standfirst:
       "You interviewed three good people and hired one. The other two wanted to work for you, and you told them you'd keep their CV on file. Then the next vacancy came up, and you paid a job board to find someone new.",
     minutes: 4,

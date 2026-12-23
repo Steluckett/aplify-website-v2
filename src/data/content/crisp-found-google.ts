@@ -69,8 +69,8 @@ export const googleMissing = unwidow({
   copy: "Open a private window and search for a job you have live, with the town. One of three things usually turns up.",
   items: [
     {
-      lead: "A fuller listing sits above yours.",
-      text: "It shows the pay, the hours and a full address. Yours shows a title. Google has more to match a search with, and so does the person reading.",
+      lead: "A fuller listing gets the click.",
+      text: "It shows the pay, the hours and a full address. Yours shows a title. The person reading has more to go on.",
     },
     {
       lead: "Yours is there, through a job board.",
@@ -135,7 +135,7 @@ export const googleAplify = unwidow({
 export const googleFaq = unwidow({
   id: "questions",
   eyebrow: "Questions",
-  heading: "Google for Jobs, answered.",
+  heading: "Google\u00a0for\u00a0Jobs, answered.",
   items: [
     {
       q: "Is Google for Jobs free?",

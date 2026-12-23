@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 
 import { Reveal } from "@/components/ui/reveal";
 import {
@@ -25,7 +26,8 @@ import { Intro, StageHero } from "../stage";
  *   sites  a full section each, the site's usual shape: words on one side,
  *          the live page rising out of a grey stage on the other, swapping
  *          sides row by row
- *   proof  Home's own proof band (the approved Brandon Trust figures)
+ *   proof  Home's own proof band (the approved Brandon Trust figures),
+ *          straight after Brandon Trust's section
  *   try    grey: four things worth doing on a live site, as one ruled panel
  *   close  the two-tone statement
  */
@@ -84,7 +86,7 @@ const Site = ({
   <section
     id={site.id}
     aria-labelledby={`${site.id}-title`}
-    className="scroll-mt-crisp-header border-t border-crisp-rule py-16 md:py-24"
+    className="scroll-mt-crisp-header border-t border-crisp-rule py-20 md:py-28"
   >
     <Container>
       <Grid className="items-center gap-y-12">
@@ -97,13 +99,15 @@ const Site = ({
               alt={site.name}
               width={Math.round(56 * site.ratio)}
               height={56}
-              className="h-12 w-auto object-contain md:h-14"
+              className="h-12 w-auto max-w-40 object-contain object-left md:h-14"
             />
           </Reveal>
           <Reveal variant="up">
+            {/* Which parts of Aplify the site runs, said once and quietly. */}
+            <p className="mt-8 text-crisp-small text-crisp-muted">{site.runs.join(" and ")}</p>
             <h2
               id={`${site.id}-title`}
-              className="mt-8 max-w-crisp-measure-section text-crisp-section leading-crisp-title font-normal tracking-crisp-title text-crisp-ink"
+              className="mt-3 max-w-crisp-measure-section text-crisp-section leading-crisp-title font-normal tracking-crisp-title text-crisp-ink"
             >
               <Sentences>{site.heading}</Sentences>
             </h2>
@@ -114,31 +118,6 @@ const Site = ({
             </p>
           </Reveal>
           <Reveal variant="up" delay={140}>
-            <ul className="mt-8 max-w-crisp-measure-copy border-t border-crisp-rule">
-              {site.runs.map((r) => (
-                <li
-                  key={r}
-                  className="flex items-center gap-4 border-b border-crisp-rule py-4 text-crisp-ui text-crisp-muted"
-                >
-                  <Check
-                    aria-hidden
-                    strokeWidth={2.5}
-                    className="size-4.5 shrink-0 text-crisp-accent"
-                  />
-                  <span>
-                    <b className="font-semibold text-crisp-ink">{r},</b> {customersLive.running}
-                  </span>
-                </li>
-              ))}
-              {"proof" in site ? (
-                <li className="flex items-baseline gap-4 border-b border-crisp-rule py-4 text-crisp-ui leading-crisp-body text-crisp-muted">
-                  <span className="shrink-0 text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink tabular-nums">
-                    {site.proof.figure}
-                  </span>
-                  {site.proof.label}
-                </li>
-              ) : null}
-            </ul>
             <a
               href={site.href}
               target="_blank"
@@ -174,9 +153,9 @@ const Site = ({
             >
               <span className="flex items-center gap-3 border-b border-crisp-rule px-4 py-3">
                 <span className="flex gap-1.5">
-                  <i className="size-2 rounded-full bg-crisp-rule" />
-                  <i className="size-2 rounded-full bg-crisp-rule" />
-                  <i className="size-2 rounded-full bg-crisp-rule" />
+                  <span className="size-2 rounded-full bg-crisp-rule" />
+                  <span className="size-2 rounded-full bg-crisp-rule" />
+                  <span className="size-2 rounded-full bg-crisp-rule" />
                 </span>
                 <span className="min-w-0 flex-1 truncate rounded-full bg-crisp-band px-3 py-1 text-crisp-small text-crisp-muted">
                   {site.host}
@@ -188,7 +167,7 @@ const Site = ({
                 width={1280}
                 height={889}
                 sizes="(min-width: 64rem) 45vw, 90vw"
-                className="aspect-[4/3] w-full object-cover object-top"
+                className="h-auto w-full"
               />
             </span>
           </a>
@@ -223,10 +202,14 @@ export const CrispCustomersView = () => (
     <StageHero id="customers-hero" layout="center" bare {...customersHero}>
       <Logos />
     </StageHero>
+    {/* Brandon Trust's figures sit straight under Brandon Trust, and nowhere
+        near the client that runs job search alone. */}
     {customersLive.sites.map((site, i) => (
-      <Site key={site.id} site={site} flip={i % 2 === 1} />
+      <Fragment key={site.id}>
+        <Site site={site} flip={i % 2 === 1} />
+        {i === 0 ? <CrispProof /> : null}
+      </Fragment>
     ))}
-    <CrispProof />
     <Try />
     <CloseBand {...customersClose} />
   </CrispShell>

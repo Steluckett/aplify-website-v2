@@ -10,6 +10,8 @@ import { consentCopy as copy } from "@/data/content/crisp-consent";
 import { publicEnv } from "@/env";
 import { useConsent } from "@/hooks/use-consent";
 
+import { ICON_STROKE } from "./primitives";
+
 /**
  * Google Analytics, and the question that has to come first (23 Dec 2026).
  *
@@ -19,7 +21,8 @@ import { useConsent } from "@/hooks/use-consent";
  * visit and removes Analytics' cookies. Without `NEXT_PUBLIC_GA_ID` none of
  * this exists and the site sets no cookies at all.
  *
- * The banner is a small box in a corner, not a wall across the page: a
+ * The banner is a small box in the bottom right corner (bottom left sat on
+ * top of Home's "Aplify in a nutshell" button), not a wall across the page: a
  * screen-covering consent wall is the kind of form this site argues against,
  * and it would count against the page in search on a phone. It does not
  * take the keyboard's focus or lock the page.
@@ -32,7 +35,7 @@ const QUIET = ["/insights", "/creative"];
 
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action";
 const tint = "transition-colors duration-[var(--duration-fast)] ease-entrance";
-const BUTTON = `inline-flex h-10 flex-1 items-center justify-center rounded-full border border-crisp-ink px-4 text-crisp-small font-medium text-crisp-ink hover:bg-crisp-ink hover:text-crisp-ground ${tint} ${ring}`;
+const BUTTON = `inline-flex h-11 flex-1 items-center justify-center rounded-full border border-crisp-ink px-4 text-crisp-small font-medium text-crisp-ink hover:bg-crisp-ink hover:text-crisp-ground ${tint} ${ring}`;
 
 type Gtag = (...args: unknown[]) => void;
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: Gtag } & Record<string, unknown>;
@@ -107,17 +110,27 @@ export const Consent = () => {
       <animated.aside
         aria-label={copy.label}
         style={{ opacity: style.opacity, transform: style.y.to((y) => `translate3d(0,${y}px,0)`) }}
-        className="crisp fixed inset-x-4 bottom-4 z-50 rounded-crisp-card border border-crisp-rule bg-crisp-surface p-5 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-full sm:max-w-sm sm:p-6"
+        className="crisp fixed inset-x-3 bottom-3 z-50 rounded-crisp-card border border-crisp-ink bg-crisp-surface p-3 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-full sm:max-w-sm sm:p-6"
       >
-        <p className="text-crisp-body leading-crisp-title font-medium text-crisp-ink">{copy.heading}</p>
-        <p className="mt-2 text-crisp-small leading-crisp-body text-crisp-muted">
-          {copy.body}{" "}
+        {/* A phone gets the question and one short line, so the box stays
+            clear of the hero's buttons even on a small screen. */}
+        <p className="text-crisp-small leading-crisp-body text-crisp-muted sm:hidden">
+          <b className="font-medium text-crisp-ink">{copy.heading}</b> {copy.short}{" "}
           <Link href={copy.more.href} className={`font-medium text-crisp-ink underline decoration-crisp-rule underline-offset-4 hover:decoration-crisp-ink ${tint} ${ring}`}>
             {copy.more.label}
           </Link>
         </p>
+        <div className="max-sm:hidden">
+          <p className="text-crisp-body leading-crisp-title font-medium text-crisp-ink">{copy.heading}</p>
+          <p className="mt-2 text-crisp-small leading-crisp-body text-crisp-muted">
+            {copy.body}{" "}
+            <Link href={copy.more.href} className={`font-medium text-crisp-ink underline decoration-crisp-rule underline-offset-4 hover:decoration-crisp-ink ${tint} ${ring}`}>
+            {copy.more.label}
+          </Link>
+          </p>
+        </div>
         {/* Equal weight, refusal first: saying no is as easy as saying yes. */}
-        <div className="mt-5 flex gap-2">
+        <div className="mt-3 flex gap-2 sm:mt-5">
           <button type="button" onClick={() => answer("no")} className={BUTTON}>
             {copy.no}
           </button>
@@ -136,7 +149,7 @@ export const ConsentLink = ({ className = "" }: { className?: string }) => {
   if (!GA_ID) return null;
   return (
     <button type="button" onClick={ask} className={className}>
-      <Cookie aria-hidden strokeWidth={1.5} className="size-4" />
+      <Cookie aria-hidden strokeWidth={ICON_STROKE} className="size-4" />
       {copy.change}
     </button>
   );

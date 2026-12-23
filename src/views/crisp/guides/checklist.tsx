@@ -6,6 +6,8 @@ import { useId, useState } from "react";
 
 import { guideChrome } from "@/data/content/crisp-guides";
 
+import { EYEBROW } from "../stage";
+
 /**
  * A guide's working part: a checklist somebody runs on their own careers
  * site. Real checkboxes, so it works by keyboard and is read out properly.
@@ -44,7 +46,7 @@ export const Checklist = ({
       className="overflow-hidden rounded-crisp-stage border border-crisp-rule bg-crisp-surface"
     >
       <div className="p-6 md:p-8">
-        <p className="text-crisp-small font-medium tracking-crisp-label text-crisp-accent uppercase">
+        <p className={EYEBROW}>
           {guideChrome.checkLabel}
         </p>
         <h2
@@ -99,7 +101,7 @@ export const Checklist = ({
             type="button"
             onClick={() => setTicked(items.map(() => false))}
             disabled={count === 0}
-            className="text-crisp-small font-medium text-crisp-accent transition-opacity duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action disabled:opacity-0"
+            className="-my-2 min-h-11 text-crisp-small font-medium text-crisp-accent transition-[color,opacity] duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action disabled:opacity-0"
           >
             {guideChrome.reset}
           </button>
