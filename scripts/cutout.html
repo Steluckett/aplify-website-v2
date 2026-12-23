@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  Cuts a generated picture off its flat background, for a `cutout` advert
+  (see obsidian/frontend/creative-library.md). Open with ?src=<image> in
+  headless Chrome with a transparent default background and screenshot it:
+
+  chrome --headless=new --allow-file-access-from-files --default-background-color=00000000 \
+    --force-device-scale-factor=1 --window-size=1254,1254 --virtual-time-budget=5000 \
+    --screenshot=out.png "file:///path/to/scripts/cutout.html?src=/path/to/in.png"
+
+  Written for a saturated blue ground with a greyscale subject: it keys on how
+  much bluer a pixel is than it is red or green. Shadow on the ground is kept
+  as translucent black. A different ground colour needs a different test.
+--><body style="margin:0;background:transparent"><canvas id="c" style="display:block"></canvas>
+<script>
+const img = new Image();
+img.onload = () => {
+  const c = document.getElementById('c'); c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  // background colour: average of the top-left corner block
+  let br = 0, bg = 0, bb = 0, n = 0;
+  for (let yy = 0; yy < 40; yy++) for (let xx = 0; xx < 40; xx++) { const i = (yy * c.width + xx) * 4; br += p[i]; bg += p[i+1]; bb += p[i+2]; n++; }
+  br /= n; bg /= n; bb /= n; const bl = 0.3*br + 0.59*bg + 0.11*bb;
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i], g = p[i+1], b = p[i+2];
+    const blueish = b - Math.max(r, g);           // how saturated-blue the pixel is
+    if (blueish > 60) {
+      // background or shadow on it: keep only the darkening, as translucent black
+      const l = 0.3*r + 0.59*g + 0.11*b;
+      let shade = Math.max(0, Math.min(1, 1 - l / bl)); if (shade < 0.14) shade = 0; // flat background, not shadow
+      p[i] = p[i+1] = p[i+2] = 0; p[i+3] = Math.round(shade * 255 * 0.9);
+    } else if (blueish > 20) {
+      // the edge between paper and blue: fade out, and pull the blue out of the colour
+      const a = 1 - (blueish - 20) / 40; const m = Math.max(r, g);
+      p[i+2] = Math.min(b, m + 10); p[i+3] = Math.round(a * 255);
+    }
+  }
+  x.putImageData(d, 0, 0); document.title = 'done';
+};
+img.src = new URLSearchParams(location.search).get('src');
+</script>

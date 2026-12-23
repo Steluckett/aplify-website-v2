@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env*
+
+# creative: films and review images stay off the repo until sign-off
+/public/assets/creative/*.mp4
+/public/assets/creative/found-hard-to-find-*
+/public/assets/creative/apply-clyde-*
+/creative-tests/

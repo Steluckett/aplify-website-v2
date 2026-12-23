@@ -10,6 +10,33 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0038 — Social adverts are drawn from data, in container units
+
+**Date:** 2026-12-23 · **Status:** built, not pushed
+
+**Context.** Stephen wants a library of social creative at `/creative`, in
+the site's own style, in four shapes each (1:1, 4:5, 9:16, 1.91:1), that can
+be shown small on a page and downloaded at full size. Made in a design tool,
+every wording change would mean redrawing each advert four times.
+
+**Decision.**
+- An advert is an entry in `src/data/content/crisp-creative.ts`, drawn by one
+  component (`views/crisp/creative/ad.tsx`). The library thumbnail and the
+  1080px export are the same markup.
+- It scales with container units, not transforms: `.ad` is a size container
+  and re-points Tailwind's `--spacing` to `--raw-ad-unit` (`cqmin`), with its
+  own type, radius and rule tokens in `crisp.css`. This keeps hard rule 4:
+  no raw px, and standard spacing utilities still work.
+- PNGs come from `scripts/export-creative.mjs`, which drives the Chrome
+  already on the machine against `/creative/frame/[id]`. No new dependency.
+  The files are listed in `creative-exports.json`, so the page never links
+  to a file that is not there.
+- Adverts are stills, so there is no motion and hard rule 1 is not in play.
+
+**Consequences.** A rem utility inside an advert will not scale. Exports
+must be re-run after a copy change, against a production build. The PNGs
+(about 11 MB) sit in `public/`. See [[creative-library]].
+
 ## ADR-0037 — "Ask Aplify" answers from a curated public file, by id
 
 **Date:** 2026-12-15 · **Status:** first version built, knowledge file not yet signed off

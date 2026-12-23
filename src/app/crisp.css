@@ -391,3 +391,88 @@
 
 /* The sweep is a composite, not a Tailwind namespace, so it is consumed as
    bg-[image:var(--crisp-sweep)] in markup. */
+
+/* ---------------------------------------------------------------------------
+   ADS (`/creative`, 23 Dec 2026). A social advert is drawn once and shown at
+   any size: small in the library, 1080px wide when it is exported. So nothing
+   inside an advert is in rem or px. The advert is a size container, and every
+   length in it is a share of its shorter side (`cqmin`): 1cqmin is 10.8px on
+   a 1080 square, a 4:5 portrait or a 9:16 story, and 6.28px on a 1200 x 628
+   landscape.
+
+   `--raw-ad-unit` is 4px on a 1080 artboard. Inside `.ad` it replaces
+   Tailwind's own spacing step, so `p-18`, `gap-6` and `h-12` mean 72, 24 and
+   48 artboard pixels and scale with the advert. Type has its own steps
+   below. Do not put a `rem` utility (`text-crisp-*`, `rounded-crisp-*`)
+   inside an advert: it would not scale.
+   --------------------------------------------------------------------------- */
+:root {
+  --raw-ad-unit: 0.37037cqmin; /* 4px at 1080 */
+  --raw-ad-text-display: 10.4cqmin; /* 112: a one-liner */
+  --raw-ad-text-long: 7.4cqmin; /* 80: a one-liner of four sentences or more */
+  --raw-ad-text-head: 6.9cqmin; /* 75: a product advert's headline */
+  --raw-ad-text-question: 5.2cqmin; /* 56: the largest line inside drawn UI */
+  --raw-ad-text-sub: 3.6cqmin; /* 39: the line under a headline, and the endline */
+  --raw-ad-text-ui-lg: 3.9cqmin; /* 42: a row's title in drawn UI */
+  --raw-ad-text-ui: 3.1cqmin; /* 33 */
+  --raw-ad-text-ui-sm: 2.6cqmin; /* 28: the floor; smaller is unreadable in a feed */
+  --raw-ad-radius-card: 3cqmin; /* 32 */
+  --raw-ad-radius-small: 1.3cqmin; /* 14 */
+  --raw-ad-radius-bar: 0.4cqmin; /* the 2px corner of a bar, at artboard scale */
+  --raw-ad-blur: 2.6cqmin; /* 28px at 1080: behind the words on a full-background photograph */
+  --raw-ad-hairline: 0.19cqmin; /* 2px at 1080, so a rule survives the export */
+}
+
+.crisp .ad {
+  container-type: size;
+  --spacing: var(--raw-ad-unit);
+}
+
+@theme inline {
+  --text-ad-display: var(--raw-ad-text-display);
+  --text-ad-long: var(--raw-ad-text-long);
+  --text-ad-head: var(--raw-ad-text-head);
+  --text-ad-question: var(--raw-ad-text-question);
+  --text-ad-sub: var(--raw-ad-text-sub);
+  --text-ad-ui-lg: var(--raw-ad-text-ui-lg);
+  --text-ad-ui: var(--raw-ad-text-ui);
+  --text-ad-ui-sm: var(--raw-ad-text-ui-sm);
+  --radius-ad-card: var(--raw-ad-radius-card);
+  --radius-ad-small: var(--raw-ad-radius-small);
+  --radius-ad-bar: var(--raw-ad-radius-bar);
+}
+
+/* A rule inside an advert, at artboard scale. */
+@utility border-ad {
+  border-width: var(--raw-ad-hairline);
+}
+@utility border-t-ad {
+  border-top-width: var(--raw-ad-hairline);
+}
+/* The orange caret that ends a one-liner: the typed word's caret from the
+   site's hero, standing still. The advert's one orange mark. */
+@utility ad-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.82em;
+  margin-left: 0.09em;
+  translate: 0 0.07em;
+  background: var(--crisp-highlight);
+}
+/* The panel words sit on over a full-background photograph: the picture
+   behind it blurred and darkened, so white type reads whatever is there.
+   The blur is a share of the card, like everything else in an advert. */
+@utility ad-frost {
+  background: rgb(0 0 0 / 0.46);
+  backdrop-filter: blur(var(--raw-ad-blur));
+  -webkit-backdrop-filter: blur(var(--raw-ad-blur));
+}
+@utility border-b-ad {
+  border-bottom-width: var(--raw-ad-hairline);
+}
+
+/* An advert on its own (`/creative/frame/[id]`) is what gets saved as a
+   PNG, so Next's development badge is kept off that one page. */
+body:has(.ad-frame) nextjs-portal {
+  display: none;
+}
