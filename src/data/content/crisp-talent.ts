@@ -41,7 +41,7 @@ export const talentHero = unwidow({
   eyebrow: "Talent pool",
   lead: "You already paid for that candidate.",
   accent: "Keep them.",
-  standfirst: "The ones who just missed out, and the ones who searched and found nothing that day. They wanted to work for you. Keep them warm, and find them again in plain words.",
+  standfirst: "The people who just missed out, and the candidates who searched and found nothing that day. They wanted to work for you. Keep them warm, and find them again in plain words.",
   primary: "Book a demo",
 } as const);
 
@@ -175,11 +175,11 @@ export const talentCompare = unwidow({
   theirs: "A typical talent pool",
   ours: "The Aplify talent pool",
   pairs: [
-    { theirs: "They tick a box on a form.", ours: "A one-time link, and a profile their CV fills in." },
-    { theirs: "The odd job email, sometimes old or not relevant.", ours: "An alert when a job that fits them goes live." },
-    { theirs: "Nothing for them to come back to.", ours: "Their own dashboard, with stories matched to their work." },
-    { theirs: "Keyword search, if any.", ours: "Search by meaning, with scores, CV checks and distance to the job." },
-    { theirs: "Built for the recruiter.", ours: "Built for the recruiter and the candidate." },
+    { what: "Joining", theirs: "They tick a box on a form.", ours: "A one-time link, and a profile their CV fills in." },
+    { what: "Staying in touch", theirs: "The odd job email, sometimes old or not relevant.", ours: "An alert when a job that fits them goes live." },
+    { what: "Coming back", theirs: "Nothing for them to come back to.", ours: "Their own dashboard, with stories matched to their work." },
+    { what: "Search", theirs: "Keyword search, if any.", ours: "Search by meaning, with scores, CV checks and distance to the job." },
+    { what: "Built for", theirs: "Built for the recruiter.", ours: "Built for the recruiter and the candidate." },
   ],
 } as const);
 

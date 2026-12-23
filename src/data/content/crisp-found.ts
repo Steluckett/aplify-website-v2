@@ -28,7 +28,9 @@ export const foundMeta = {
 export const foundHero = unwidow({
   eyebrow: "Get found",
   /* Two rows (Stephen, 15 Dec 2026): the second, in blue, is the point. */
-  lead: "Send Google a job,",
+  /* "Send Google a job," until 23 Dec 2026 (Stephen: too Google-led, now
+     that AI search comes first). */
+  lead: "Publish a job,",
   accent: "not a database row.",
   standfirst: "Nobody has ever searched for \u201cREQ-48213 Support Wkr (Nights)\u201d. Every job is collected from your ATS, cleaned up once, and sent everywhere people look for work.",
   primary: "Book a demo",
@@ -138,9 +140,9 @@ export const foundOut = unwidow({
   heading: "One clean job. Everywhere people look.",
   copy: "People look for work in four places now. Each wants something different from a job, and a raw ATS feed gives none of them what it needs.",
   channels: [
+    { href: "#ai-search", label: "AI search", line: "One answer, not a page of links", marks: ["openai", "gemini", "perplexity"] },
     { href: "#google-for-jobs", label: "Google for Jobs", line: "The jobs box above the results", marks: ["google"] },
     { href: "#organic-search", label: "SEO for your jobs", line: "The ordinary results underneath", marks: ["google", "bing", "yahoo", "duckduckgo"] },
-    { href: "#ai-search", label: "AI search", line: "One answer, not a page of links", marks: ["openai", "gemini", "perplexity"] },
     { href: "#job-boards", label: "Job boards", line: "A feed for every board", marks: [] },
   ],
 } as const);
@@ -149,23 +151,13 @@ export const foundGoogle = unwidow({
   id: "google-for-jobs",
   eyebrow: "Google for Jobs",
   marks: ["google"],
+  /* Through to the section's own page (23 Dec 2026). */
+  more: { label: "Google for Jobs, explained", href: "/get-found/google-for-jobs" },
   heading: "Search Google for one of your jobs. Is it in the jobs box?",
-  problem:
-    "A lot of job searches start in the jobs box. Yours might be in it, but through a job board, with the board's apply journey attached. Or they're there with the wrong employer, no pay and a date that's already passed, under somebody else's fuller listing. We've been in that seat. It stings.",
-  points: [
-    {
-      lead: "A page for every job.",
-      text: "Each job gets its own page on your site, labelled the way Google asks. Google sees the whole job, not an empty shell.",
-    },
-    {
-      lead: "Your name on the listing.",
-      text: "The job stays on your site, in your branding, and Apply goes to your own form. That's why this comes with Aplify Apply.",
-    },
-    {
-      lead: "Closed means closed.",
-      text: "When a job closes, its page says so and Google takes it down. Nobody gets sent to a dead advert.",
-    },
-  ],
+  /* A summary now (23 Dec 2026): the problem and the fix in full are on
+     the section's own page, `/get-found/google-for-jobs`. */
+  summary:
+    "A lot of job searches start in the jobs box. Yours might be in it through a job board, with the wrong employer and no pay, or not in it at all. Aplify gives every job its own page on your site, labelled the way Google asks, and takes it down when it closes.",
   check: {
     title: "What Google reads on a job page",
     before: "Inside the ATS",
@@ -200,25 +192,8 @@ export const foundGoogle = unwidow({
  * employer and its pay are invented.
  */
 export const foundSeen = unwidow({
-  id: "google-seen",
-  eyebrow: "What you might find",
-  marks: ["google"],
-  heading: "Search for one of your own jobs. Which of these do you see?",
-  items: [
-    {
-      lead: "Someone else's job sits above yours.",
-      text: "Their listing shows the pay, the hours and a full address. Google has more to work with.",
-    },
-    {
-      lead: "Yours is there, but through a job board.",
-      text: "Google shows where it got the job. When that's a board, the apply goes to the board, and usually on to the same long ATS form. You're found, then you lose them.",
-    },
-    {
-      lead: "A job you closed is still listed.",
-      text: "Nobody told Google it had gone. Somebody clicks through and lands on a dead end with your name on it.",
-    },
-  ],
-  cost: "Each one is a person who wanted your job and went somewhere else.",
+  /* Only the drawing's data is left here (23 Dec 2026): the three notes
+     beside it moved to the Google for Jobs page, in `crisp-found-google.ts`. */
   results: {
     title: "Jobs",
     query: "night warehouse operative leeds",
@@ -255,23 +230,11 @@ export const foundOrganic = unwidow({
   /* Organic search is every search engine, not two (Stephen, 22 Dec 2026):
      the marks and the wording both say so. */
   marks: ["google", "bing", "yahoo", "duckduckgo"],
+  more: { label: "SEO for job pages, explained", href: "/get-found/seo-for-jobs" },
   heading: "The ordinary results still count.",
-  problem:
-    "Most ATS job pages sit on the ATS's address, not yours, and only assemble themselves after the page loads. Both are bad news for SEO. A search engine turns up, knocks, and the job hasn't loaded. Any visit it does get goes to someone else's website.",
-  points: [
-    {
-      lead: "Every job on your own site.",
-      text: "A page of its own for each job, on your site, at an address people and search engines can read.",
-    },
-    {
-      lead: "The whole job is in the page.",
-      text: "The title, pay and place are already in the page when a search engine arrives. Nothing waits on a script.",
-    },
-    {
-      lead: "A map that stays current.",
-      text: "New jobs join your sitemap, closed ones leave it. Search engines aren't sent to jobs that have gone.",
-    },
-  ],
+  /* A summary now (23 Dec 2026): the rest is on `/get-found/seo-for-jobs`. */
+  summary:
+    "Most ATS job pages sit on the ATS's address, not yours, and only assemble themselves after the page loads. A search engine turns up, knocks, and the job hasn't loaded. Aplify gives each job a page of its own on your site, with the whole job already in it, and keeps your sitemap current.",
   page: {
     address: "careers.example.co.uk/jobs/night-warehouse-operative",
     title: "Night warehouse operative",
@@ -291,6 +254,7 @@ export const foundAi = unwidow({
   id: "ai-search",
   eyebrow: "AI search",
   marks: ["openai", "gemini", "perplexity"],
+  more: { label: "AI search and GEO, explained", href: "/get-found/ai-search" },
   heading: "If someone asks ChatGPT for jobs like yours nearby, do you come up?",
   problem:
     "More people now ask an assistant instead of typing a search. No page of results to work your way up, no page two to hide on. One answer, and a job is either in it or it isn't.",
@@ -298,6 +262,24 @@ export const foundAi = unwidow({
     { label: "Traditional search", marks: ["google", "bing"], steps: ["Search", "Results", "Website"] },
     { label: "AI search", marks: ["openai", "gemini", "perplexity"], steps: ["Question", "Answer"] },
   ],
+  /* The two routes as a self-playing scene (`routes-scene.tsx`). The other
+     sites in the results are kinds of site, never named ones. */
+  scene: {
+    query: "night warehouse jobs holbeck",
+    results: [
+      { title: "Warehouse jobs in Leeds", site: "A job board", yours: false },
+      { title: "Night shift vacancies near you", site: "Another job board", yours: false },
+      { title: "Night warehouse operative", site: "Your careers site", yours: true },
+      { title: "Warehouse work, immediate start", site: "A recruitment agency", yours: false },
+    ],
+    picked: "If they pick you",
+    more: "And nine more pages like it.",
+    question: "Night warehouse jobs near Holbeck over £13 an hour?",
+    answer: { title: "Night warehouse operative", facts: "£13.40 an hour · Holbeck, Leeds · Nights", source: "careers.example.co.uk" },
+    note: "One answer. A job is in it or it isn't.",
+    label:
+      "Two ways to find a job. A traditional search gives a page of links from job boards, an agency and your careers site, and the person has to pick one. An AI search takes one question and gives one answer, with a job from the employer's own page in it.",
+  },
   statement: "An assistant can only recommend",
   statementAccent: "what it can read.",
   ask: {
@@ -322,20 +304,6 @@ export const foundAi = unwidow({
     note: "Nobody can promise the answer.",
     label: "A question somebody might ask an assistant, and the facts it can read on an Aplify job page",
   },
-  points: [
-    {
-      lead: "The same groundwork as Google.",
-      text: "Every job page carries its facts in a form machines can read. No separate feed to keep up.",
-    },
-    {
-      lead: "Facts worth quoting.",
-      text: "A plain title, real pay, an exact place and the hours. Aplify Intelligence tidies them once, for every job.",
-    },
-    {
-      lead: "No promises.",
-      text: "Nobody can promise you the answer. Clear, current facts make a job easier to recommend, and closed jobs come down.",
-    },
-  ],
 } as const);
 
 export const foundBoards = unwidow({

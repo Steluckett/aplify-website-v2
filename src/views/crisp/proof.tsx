@@ -119,9 +119,11 @@ const START_ICONS = [Rss, ArrowRightLeft, Palette, PanelsTopLeft];
  * The headline is carried by one line along the panel's top edge: grey over
  * the client's single column, blue over Aplify's three. The price is the
  * panel's own foot, so the section is one object and uses no black.
+ * 23 Dec 2026: the price left the foot for a call to action, so nobody
+ * meets the price before the product; the Pricing link stays.
  */
 export const CrispStart = () => {
-  const { you, us, price, link } = crispStart;
+  const { you, us, cta, link } = crispStart;
   const cells = [{ ...you, label: you.label, ours: false }, ...us.items.map((it) => ({ ...it, label: us.label, ours: true }))];
   return (
     <Band id="getting-started" tone="band" label={crispStart.eyebrow}>
@@ -149,13 +151,10 @@ export const CrispStart = () => {
               ))}
             </ol>
             <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-crisp-rule p-crisp-card-pad">
-              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-crisp-statement leading-crisp-display tracking-crisp-display text-crisp-ink tabular-nums">
-                  {price.figure}
-                </span>
-                <span className="text-crisp-body text-crisp-ink">{price.per}</span>
-                <span className="text-crisp-body text-crisp-muted md:ml-6">{price.terms}</span>
-              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <p className="text-crisp-title leading-crisp-title tracking-crisp-display text-crisp-ink">{cta.line}</p>
+                <DemoButton>{cta.button}</DemoButton>
+              </div>
               <Link
                 href={link.href}
                 className="inline-flex items-center gap-2 text-crisp-button font-medium text-crisp-accent transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"

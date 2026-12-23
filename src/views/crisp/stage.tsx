@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
 
 import { DemoButton } from "./demo-button";
-import { Container, FeatureList, Sentences } from "./primitives";
+import { pointIcon } from "./point-icons";
+import { Container, FeatureList, ICON_STROKE, Sentences } from "./primitives";
 
 /**
  * The inner pages' two building blocks (Stephen, 15 Dec 2026: every section
@@ -30,7 +31,9 @@ export const Intro = ({
   center?: boolean;
   className?: string;
 }) => (
-  <div className={`${center ? "mx-auto flex flex-col items-center text-center" : ""} ${className}`}>
+  <div
+    className={`${center ? "mx-auto flex flex-col items-center text-center" : ""} ${className}`}
+  >
     <Reveal variant="fade">
       <p className={EYEBROW}>{eyebrow}</p>
     </Reveal>
@@ -91,7 +94,9 @@ export const Brief = ({
       </h2>
     </Reveal>
     <Reveal variant="up" delay={80}>
-      <p className="mt-5 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted">{problem}</p>
+      <p className="mt-5 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted">
+        {problem}
+      </p>
     </Reveal>
     <Reveal variant="up" delay={140}>
       <div className="mt-8 max-w-crisp-measure-copy">
@@ -107,7 +112,8 @@ export const Brief = ({
  * the inner pages had drifted to sentence case; this is the one place it is
  * set for them.
  */
-export const EYEBROW = "text-crisp-small font-medium tracking-crisp-label text-crisp-accent uppercase";
+export const EYEBROW =
+  "text-crisp-small font-medium tracking-crisp-label text-crisp-accent uppercase";
 
 const TONES = {
   grey: "bg-crisp-band",
@@ -209,10 +215,16 @@ export const StageHero = ({
       <Sentences>{lead}</Sentences>
       {/* The space is for readers that ignore the line break: without it a
           crawler reads "start" and "with" as one word. */}
-      {accent ? <> <span className="block text-crisp-accent">{accent}</span></> : null}
+      {accent ? (
+        <>
+          {" "}
+          <span className="block text-crisp-accent">{accent}</span>
+        </>
+      ) : null}
     </>
   );
-  const h1 = "max-w-crisp-measure-head text-crisp-display leading-crisp-display font-normal tracking-crisp-display text-crisp-ink";
+  const h1 =
+    "max-w-crisp-measure-head text-crisp-display leading-crisp-display font-normal tracking-crisp-display text-crisp-ink";
 
   if (layout === "center") {
     return (
@@ -277,7 +289,9 @@ export const StageHero = ({
           </Reveal>
         </div>
         <Reveal variant="rise" delay={120}>
-          <div className="mt-14 rounded-t-crisp-stage bg-crisp-band px-4 pt-4 md:px-12 md:pt-12">{children}</div>
+          <div className="mt-14 rounded-t-crisp-stage bg-crisp-band px-4 pt-4 md:px-12 md:pt-12">
+            {children}
+          </div>
         </Reveal>
       </Container>
     </section>
@@ -305,11 +319,16 @@ export const Statement = ({
   tight?: boolean;
   children?: ReactNode;
 }) => (
-  <section aria-labelledby={id} className={tight ? "pb-20 md:pb-28" : "py-20 md:py-28"}>
+  <section
+    aria-labelledby={id}
+    className={tight ? "pb-20 md:pb-28" : "py-20 md:py-28"}
+  >
     <Container>
       <Reveal variant="rise">
         <div className="flex flex-col items-center rounded-crisp-stage bg-crisp-accent px-6 py-16 text-center text-crisp-action-ink md:px-14 md:py-24">
-          <p className="text-crisp-small font-medium tracking-crisp-label uppercase">{eyebrow}</p>
+          <p className="text-crisp-small font-medium tracking-crisp-label uppercase">
+            {eyebrow}
+          </p>
           <h2
             id={id}
             className="mt-5 max-w-crisp-measure-head text-crisp-feature leading-crisp-display font-normal tracking-crisp-display"
@@ -317,7 +336,9 @@ export const Statement = ({
             <Sentences>{heading}</Sentences>
           </h2>
           {copy ? (
-            <p className="mt-6 max-w-crisp-measure-copy text-crisp-body leading-crisp-body">{copy}</p>
+            <p className="mt-6 max-w-crisp-measure-copy text-crisp-body leading-crisp-body">
+              {copy}
+            </p>
           ) : null}
           {children}
         </div>
@@ -337,15 +358,30 @@ export const Steps = ({
 }) => (
   <ol className="grid gap-y-10 md:grid-flow-col md:auto-cols-fr">
     {items.map((it, i) => (
-      <Reveal key={it.title} tag="li" variant="up" delay={i * 80} className="relative md:pr-10">
+      <Reveal
+        key={it.title}
+        tag="li"
+        variant="up"
+        delay={i * 80}
+        className="relative md:pr-10"
+      >
         <div className="flex items-center gap-4">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-crisp-ink text-crisp-small font-medium text-crisp-ground">
             {i + 1}
           </span>
-          {i < items.length - 1 ? <span aria-hidden className="hidden h-px flex-1 bg-crisp-rule md:block" /> : null}
+          {i < items.length - 1 ? (
+            <span
+              aria-hidden
+              className="hidden h-px flex-1 bg-crisp-rule md:block"
+            />
+          ) : null}
         </div>
-        <p className="mt-6 text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">{it.title}</p>
-        <p className="mt-3 max-w-crisp-measure-card text-crisp-ui leading-crisp-body text-crisp-muted">{it.text}</p>
+        <p className="mt-6 text-crisp-title leading-crisp-title tracking-crisp-title text-crisp-ink">
+          {it.title}
+        </p>
+        <p className="mt-3 max-w-crisp-measure-card text-crisp-ui leading-crisp-body text-crisp-muted">
+          {it.text}
+        </p>
       </Reveal>
     ))}
   </ol>
@@ -354,6 +390,10 @@ export const Steps = ({
 /**
  * A spec sheet: facts as label and value, in one calm card. For security and
  * records, where a reader is checking things off, not being sold to.
+ * Each label has its own icon (Stephen, 23 Dec 2026: the plain two-column
+ * table was the weakest thing on the site), looked up by the label in
+ * `point-icons.ts`, in a small grey tile so the rows have a left edge to
+ * scan down. The value is set a size up, in ink.
  */
 export const Spec = ({
   rows,
@@ -361,14 +401,25 @@ export const Spec = ({
   rows: readonly { readonly label: string; readonly value: string }[];
 }) => (
   <dl className="overflow-hidden rounded-crisp-card border border-crisp-rule bg-crisp-surface">
-    {rows.map((r) => (
-      <div
-        key={r.label}
-        className="grid gap-1 px-6 py-5 not-last:border-b not-last:border-crisp-rule sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6 md:px-8"
-      >
-        <dt className="text-crisp-ui text-crisp-muted">{r.label}</dt>
-        <dd className="text-crisp-button font-medium text-crisp-ink">{r.value}</dd>
-      </div>
-    ))}
+    {rows.map((r) => {
+      const Icon = pointIcon(r.label);
+      return (
+        <div
+          key={r.label}
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-5 py-4 not-last:border-b not-last:border-crisp-rule sm:grid-cols-[auto_minmax(0,2fr)_minmax(0,3fr)] sm:gap-x-5 md:px-6"
+        >
+          <span
+            aria-hidden
+            className="row-span-2 flex size-10 items-center justify-center self-start rounded-full bg-crisp-band text-crisp-muted sm:row-span-1 sm:self-center"
+          >
+            <Icon strokeWidth={ICON_STROKE} className="size-4.5" />
+          </span>
+          <dt className="text-crisp-ui text-crisp-muted">{r.label}</dt>
+          <dd className="col-start-2 text-crisp-body leading-crisp-title font-medium text-crisp-ink sm:col-start-3">
+            {r.value}
+          </dd>
+        </div>
+      );
+    })}
   </dl>
 );

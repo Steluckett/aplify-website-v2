@@ -44,14 +44,33 @@ export const crispNav = unwidow({
   links: [
     { label: "Aplify Apply", href: "/aplify-apply", note: "The application people finish" },
     { label: "Job search", href: "/job-search", note: "A search people can use" },
-    { label: "Get found", href: "/get-found", note: "Google, AI search and the job boards" },
+    {
+      label: "Get found",
+      href: "/get-found",
+      note: "Google, AI search and the job boards",
+      /* Its own pages, one per search (23 Dec 2026): the header opens them
+         as a panel under the bar, the phone menu lists them under the row. */
+      overview: { label: "Get found", note: "Everywhere your jobs go, on one page" },
+      more: [
+        { label: "AI search", href: "/get-found/ai-search", note: "Be the job an assistant can read and recommend", marks: ["openai", "gemini", "perplexity"] },
+        { label: "Google for Jobs", href: "/get-found/google-for-jobs", note: "Your jobs in the jobs box, under your own name", marks: ["google"] },
+        { label: "SEO for your jobs", href: "/get-found/seo-for-jobs", note: "Every job on your own site, where search engines can read it", marks: ["google", "bing", "yahoo", "duckduckgo"] },
+      ],
+      open: "Show the Get found pages",
+    },
     { label: "Platform", href: "/platform", note: "Jobs, applications and reports in one place" },
     { label: "Talent pool", href: "/talent-pool", note: "The people who want to work for you" },
     { label: "Aplify Intelligence", href: "/aplify-intelligence", note: "Every job tidied before anyone sees it" },
   ],
-  /* Set apart from the product pages, on the right of the bar beside Ask
-     Aplify, and last in the phone menu (Stephen, 22 Dec 2026: the price is
-     public now, and the bar must not grow a seventh product link). */
+  /* The header since 23 Dec 2026 (Stephen): the six product pages fold
+     into ONE item, "Product", which opens the same panel Get found had, so
+     there is room for Customers and Guides. Pricing joins them in the bar.
+     The phone menu lists the product pages, then these three. */
+  product: { label: "Product", open: "Show the product pages", foundLabel: "Get found, in depth" },
+  pages: [
+    { label: "Customers", href: "/customers", note: "Careers sites running Aplify today" },
+    { label: "Guides", href: "/guides", note: "Plain answers on being found and applied to" },
+  ],
   pricing: { label: "Pricing", href: "/pricing", note: "What it costs and what it takes" },
   /** The phone menu's button and sheet, for screen readers. */
   menu: { open: "Open menu", close: "Close menu", label: "Menu" },
@@ -811,7 +830,9 @@ export const crispStart = unwidow({
       { art: "site", title: "We get it on your site", text: "A plugin on WordPress. Other sites start with a chat." },
     ],
   },
-  price: { figure: "£500", per: "a month", terms: "£1,500 setup. No minimum term." },
+  /* No price here (23 Dec 2026): people are sold the product first, and
+     the price is one click away on the link. */
+  cta: { line: "See it running on your own jobs.", button: "Book a demo" },
   link: { label: "Pricing and getting started", href: "/pricing" },
 } as const);
 
@@ -839,6 +860,8 @@ export const crispFooter = unwidow({
       title: "Company",
       links: [
         { label: "Book a demo", href: "/demo" },
+        { label: "Customers", href: "/customers" },
+        { label: "Guides", href: "/guides" },
         { label: "Pricing", href: "/pricing" },
         { label: "Questions and answers", href: "/faq" },
         { label: "Security and GDPR", href: "/platform#security" },

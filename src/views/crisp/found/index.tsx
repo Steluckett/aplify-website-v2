@@ -8,7 +8,7 @@ import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
 import { Intro, StageHero, Statement } from "../stage";
-import { Ai, Boards, ChannelStrip, Google, GoogleSeen, Organic } from "./channels";
+import { Ai, Boards, ChannelStrip, Google, Organic } from "./channels";
 import { ImportScene } from "./import-scene";
 import { CleanScene } from "./clean-scene";
 
@@ -20,9 +20,10 @@ import { CleanScene } from "./clean-scene";
  *   hero     the headline, then the four places a job goes as one panel of
  *            quick links with the platforms' marks (15 Dec 2026: where the
  *            jobs go comes first)
- *   google, organic, AI search, boards
- *            a full section each (`channels.tsx`): the problem, the fix,
- *            one tall drawing, the platform's own mark beside the label
+ *   AI search, google, organic, boards
+ *            a section each (`channels.tsx`). Google, SEO and AI search
+ *            are summaries since 23 Dec 2026, each linking to its own page
+ *            under `/get-found/`; the job boards keep the full section
  *   clean    a grey band: one job, before and after, full width
  *   guard    the page's gradient: what Aplify Intelligence will never do
  *   import   copy left, last night's import in three figures right
@@ -78,10 +79,10 @@ export const CrispFoundView = () => (
     <StageHero id="found-hero" layout="center" bare {...foundHero}>
       <ChannelStrip />
     </StageHero>
-    <Google />
-    <GoogleSeen />
-    <Organic />
+    {/* AI search first (Stephen, 23 Dec 2026), then Google, SEO, the boards. */}
     <Ai />
+    <Google />
+    <Organic />
     <Boards />
     <Clean />
     <Guard />

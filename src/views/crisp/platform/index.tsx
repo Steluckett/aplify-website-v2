@@ -11,14 +11,14 @@ import {
   platformQuote,
   platformReport,
   platformSecurity,
-  platformStart,
 } from "@/data/content/crisp-platform";
 
 import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
 import { HomePlatformScene } from "../home-platform";
-import { Brief, Intro, Spec, StageHero, Statement, Steps } from "../stage";
+import { CrispStart } from "../proof";
+import { Brief, Intro, Spec, StageHero, Statement } from "../stage";
 import { EmailsScene } from "./emails-scene";
 import { GlanceScene } from "./glance-scene";
 import { ReportScene } from "./report-scene";
@@ -34,8 +34,9 @@ import { ReportScene } from "./report-scene";
  *   ats       the page's gradient: keep your ATS, drawn as a three-node line
  *   emails    an email and its steps left; why silence costs, right
  *   report    copy left: why budget follows habit; where applicants came from right
- *   security  a grey band: the claim on the left, a spec sheet on the right
- *   start     a real sequence, drawn as numbered steps on a line
+ *   security  the claim on the left, a spec sheet on the right (white, so
+ *             it does not run into the grey getting started band below)
+ *   start     the getting started panel shared with Home
  *   close     the two-tone statement
  */
 
@@ -130,7 +131,7 @@ const Report = () => (
 );
 
 const Security = () => (
-  <section id="security" aria-label={platformSecurity.eyebrow} className="bg-crisp-band py-20 md:py-28">
+  <section id="security" aria-label={platformSecurity.eyebrow} className="py-20 md:py-28">
     <Container>
       <Grid className="items-start gap-y-12">
         <Intro {...platformSecurity} className="col-span-12 lg:col-span-5" />
@@ -138,17 +139,6 @@ const Security = () => (
           <Spec rows={platformSecurity.rows} />
         </Reveal>
       </Grid>
-    </Container>
-  </section>
-);
-
-const Start = () => (
-  <section aria-label={platformStart.eyebrow} className="py-20 md:py-28">
-    <Container>
-      <Intro eyebrow={platformStart.eyebrow} heading={platformStart.heading} />
-      <div className="mt-14">
-        <Steps items={platformStart.steps} />
-      </div>
     </Container>
   </section>
 );
@@ -167,7 +157,8 @@ export const CrispPlatformView = () => (
     <Emails />
     <Report />
     <Security />
-    <Start />
+    {/* The same getting started panel as Home (23 Dec 2026). */}
+    <CrispStart />
     <CloseBand {...platformClose} />
   </CrispShell>
 );

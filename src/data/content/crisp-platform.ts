@@ -63,7 +63,7 @@ export const platformDash = unwidow({
   eyebrow: "The dashboard",
   heading: "What came in today? One screen answers it.",
   problem:
-    "Your ATS is built for process and compliance, and it's good at both. Ask it \"what came in today?\" and it's another matter. Without one, it's a shared inbox, a spreadsheet and whoever remembers where things are. Either way, nobody can see where applicants came from, or how far they live. We've lived in those spreadsheets.",
+    "Your ATS is built for process and compliance, and it's good at both. Ask it \"what came in today?\" and it's another matter. Without one, it's a shared inbox, a spreadsheet and whoever remembers where things are. Either way, nobody can see where applicants came from, or how far they live from the job. We've lived in those spreadsheets.",
   points: [
     {
       lead: "The numbers first.",
@@ -71,7 +71,7 @@ export const platformDash = unwidow({
     },
     {
       lead: "Find anyone.",
-      text: "Search by name, email or phone. Filter by status, job, source, town and date.",
+      text: "Search by name, email or phone. Filter by job, job family, status, source, town and date. Every driver who applied from one advert last month is a few clicks, not an afternoon.",
     },
     {
       lead: "The person, not the form.",
@@ -79,7 +79,7 @@ export const platformDash = unwidow({
     },
     {
       lead: "It looks like yours.",
-      text: "Your colours and logo, on your own web address, with a layout for phones.",
+      text: "Your colours and logo, with a layout for phones.",
     },
   ],
   glance: {
@@ -120,6 +120,10 @@ export const platformEmails = unwidow({
       lead: "Know it arrived.",
       text: "Delivered, opened and clicked show on the person's timeline, so \"I never heard back\" can be checked.",
     },
+    {
+      lead: "Your call.",
+      text: "Emails are optional. Switch each one on or off, so you send the ones you want and no others.",
+    },
   ],
 } as const);
 
@@ -128,7 +132,7 @@ export const platformReport = unwidow({
   eyebrow: "Reporting",
   heading: "Do you know which advert your last hire came from?",
   problem:
-    "Ask where your last hire came from and you'll get \"website\", which is true of everyone, or nothing at all. The tracking got lost on the redirect, so the budget follows habit, not results. Sometimes the channel that was working gets cut. That's a rotten one.",
+    "Ask where your last hire came from and you'll get \"website\", which is true of everyone, or nothing at all. The tracking got lost on the redirect, so the budget follows habit, not results. Sometimes the channel that was working gets cut. That's not cool.",
   points: [
     {
       lead: "Caught at the door.",
@@ -162,7 +166,7 @@ export const platformCandidates = unwidow({
   heading: "Nobody left wondering. Every hire traced to its channel.",
   email: {
     title: "An email at every step",
-    copy: "Each status change sends an email in your branding and your tone of voice.",
+    copy: "Each status change can send an email in your branding and your tone of voice.",
     from: "Your organisation",
     subject: "Thanks for applying, Sam",
     body: "We've got your application for Night warehouse operative. We'll email you as soon as there's news.",
@@ -170,7 +174,7 @@ export const platformCandidates = unwidow({
     /* The steps that each send one. The first is the email drawn above. */
     steps: ["Application received", "Interview booked", "Offer made"],
     sent: "Emailed",
-    stepsLabel: "Each status change sends one",
+    stepsLabel: "Each status change can send one",
     label:
       "An email to a candidate in the employer's branding, thanking them for applying, and the three status changes that each send one: application received, interview booked and offer made",
   },
@@ -200,16 +204,6 @@ export const platformSecurity = unwidow({
     { label: "Access and deletion requests", value: "Handled in the platform" },
     { label: "Dashboard sign-in", value: "Two-factor, for everyone" },
     { label: "Between organisations", value: "Nothing is shared" },
-  ],
-} as const);
-
-export const platformStart = unwidow({
-  eyebrow: "Getting started",
-  heading: "On WordPress, two settings to go live.",
-  steps: [
-    { title: "We read your feed", text: "Aplify maps the job feed from your ATS and checks it against real jobs." },
-    { title: "We set up your brand", text: "Your colours and fonts, your tone of voice, and the form you want." },
-    { title: "You switch it on", text: "The plugin creates its own pages. Every setting is yours to change later." },
   ],
 } as const);
 

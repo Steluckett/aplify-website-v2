@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 /** Read fresh on every load: it depends on who is signed in and on what has been asked since. */
 export const dynamic = "force-dynamic";
 
-export default function InsightsPage() {
-  return <CrispInsightsView />;
+export default async function InsightsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const { tab } = await searchParams;
+  return <CrispInsightsView tab={tab} />;
 }

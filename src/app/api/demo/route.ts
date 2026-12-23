@@ -1,18 +1,24 @@
 import { z } from "zod";
 
+import { demoEmail } from "@/data/content/crisp-demo-email";
 import { crispDemoForm } from "@/data/content/crisp-demo-form";
+import { company } from "@/data/content/crisp-legal";
 import { getServerEnv } from "@/env";
 import { ApiError, handle } from "@/lib/api";
+import { confirmation } from "@/lib/api/demo-email";
+import { type NewEnquiry, newEnquiryIds, saveEnquiry } from "@/lib/api/enquiries";
 
 /**
- * "Book a demo": the form's answers in, one email out.
+ * "Book a demo": the form's answers in, two emails out: the request to the
+ * team, then a confirmation to the person who sent it (23 Dec 2026).
  *
  * The browser posts the answers here; this route checks them and sends a
  * plain email through SendGrid to `DEMO_TO_EMAIL`, from `DEMO_FROM_EMAIL`
  * (an address on the domain SendGrid is authenticated for), with the
  * enquirer as Reply-To so answering the email answers them.
  *
- * Nothing is stored: the email is the record. The key is server-only.
+ * The enquiry is also kept for the team's list on `/insights`
+ * (`lib/api/enquiries`, 23 Dec 2026), for a year. The key is server-only.
  * Without the three settings the route logs the enquiry in development and
  * is off in production, so a missing key can never look like a sent form.
  */
@@ -79,12 +85,35 @@ export const POST = handle(async (req) => {
     ["Anything else", input.note || "Nothing added"],
   ];
 
+  /* What is kept for the team's enquiry list (`lib/api/enquiries`). Saved
+     last, once it is known what became of the confirmation. Saving never
+     fails the form: the email to the team is still the request. */
+  const ids = newEnquiryIds();
+  const record: NewEnquiry = {
+    name: input.name,
+    email: input.email,
+    organisation: input.organisation,
+    hires: crispDemoForm.volume.bands[input.hiresBand],
+    team: crispDemoForm.team.bands[input.teamBand],
+    topics: [...input.topics],
+    ats: input.ats,
+    note: input.note ?? "",
+  };
+  const keep = (confirm: "sent" | "failed" | "off") =>
+    saveEnquiry(ids, confirm, record).catch((error: unknown) => {
+      console.error("[api/demo] enquiry not saved:", error instanceof Error ? error.message : "unknown");
+    });
+
   const { SENDGRID_API_KEY, DEMO_TO_EMAIL, DEMO_FROM_EMAIL } = getServerEnv();
   if (!SENDGRID_API_KEY || !DEMO_TO_EMAIL || !DEMO_FROM_EMAIL) {
     if (process.env.NODE_ENV === "production") {
       throw new ApiError(503, "not_configured", FAILED);
     }
     console.log("[api/demo] not sent (no SendGrid settings):", Object.fromEntries(rows));
+    // Development only: the link the confirmation would have carried, so
+    // the "followed the link" sign can be tried without sending an email.
+    console.log(`[api/demo] confirmation link: /r/${ids.token}`);
+    await keep("off");
     return { sent: false };
   }
 
@@ -116,6 +145,33 @@ export const POST = handle(async (req) => {
     console.error("[api/demo] SendGrid refused:", res.status, `from=${DEMO_FROM_EMAIL}`, (await res.text()).slice(0, 300));
     throw new ApiError(502, "upstream_error", FAILED);
   }
+
+  // The team has the request. Now tell the person who sent it. If this one
+  // fails the form has still worked, so it is logged and not thrown.
+  let confirmed: "sent" | "failed" = "failed";
+  try {
+    const confirm = confirmation(input.name, undefined, ids.token);
+    const sent = await fetch("https://api.sendgrid.com/v3/mail/send", {
+      method: "POST",
+      headers: { authorization: `Bearer ${SENDGRID_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: input.email }] }],
+        from: { email: DEMO_FROM_EMAIL, name: "Aplify" },
+        reply_to: { email: company.email, name: "Aplify" },
+        subject: demoEmail.subject,
+        content: [
+          { type: "text/plain", value: confirm.text },
+          { type: "text/html", value: confirm.html },
+        ],
+        tracking_settings: { click_tracking: { enable: false }, open_tracking: { enable: false } },
+      }),
+    });
+    if (sent.ok) confirmed = "sent";
+    else console.error("[api/demo] confirmation refused:", sent.status, (await sent.text()).slice(0, 300));
+  } catch (error) {
+    console.error("[api/demo] confirmation failed:", error instanceof Error ? error.message : "unknown");
+  }
+  await keep(confirmed);
 
   return { sent: true };
 });

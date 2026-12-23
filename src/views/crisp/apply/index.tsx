@@ -15,6 +15,7 @@ import {
 import { Marks } from "../marks";
 import { Container, Grid, ICON_STROKE } from "../primitives";
 import { CrispRace } from "../race";
+import { LiveOn } from "../customers/live-on";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
 import { Brief, Intro, StageHero } from "../stage";
@@ -166,6 +167,8 @@ export const CrispApplyView = () => (
     <ApplyProof />
     <Lands />
     <Choice />
+    {/* The clients running it today, with links out to their live pages. */}
+    <LiveOn part="apply" />
     <CloseBand {...applyClose} />
   </CrispShell>
 );

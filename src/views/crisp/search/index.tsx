@@ -16,6 +16,7 @@ import {
 import { v2Demo } from "@/data/content/crisp-v2";
 
 import { Container, Grid, ICON_STROKE } from "../primitives";
+import { LiveOn } from "../customers/live-on";
 import { CloseBand } from "../sections";
 import { CrispShell } from "../shell";
 import { HomeSearchScene } from "../home-search";
@@ -181,6 +182,8 @@ export const CrispSearchView = () => (
     <Pages />
     <Closed />
     <Events />
+    {/* The clients running it today, with links out to their live pages. */}
+    <LiveOn part="search" />
     <CloseBand {...searchClose} />
   </CrispShell>
 );

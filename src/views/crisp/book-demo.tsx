@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { Spring } from "@/components/animation/springs/spring";
+import { demoNotice } from "@/data/content/crisp-demo-email";
 import { crispDemoForm } from "@/data/content/crisp-demo-form";
 import { useScroll } from "@/hooks/smooth-scroll/use-scroll";
 import { useContactModal } from "@/hooks/use-contact-modal";
@@ -633,6 +634,22 @@ export const CrispBookDemo = () => {
             </button>
           </div>
         </FlowIn>
+        {/* What happens to the answers, said where they are sent from. A
+            notice, not a tick box: replying to an enquiry needs no consent,
+            and a required tick is one more reason to give up on a form. */}
+        {s === "agenda" ? (
+          <p className="mt-6 text-crisp-small text-crisp-muted">
+            {demoNotice.text}{" "}
+            <a
+              href={demoNotice.link.href}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-crisp-ink underline decoration-crisp-rule underline-offset-4 transition-colors duration-[var(--duration-fast)] ease-entrance hover:decoration-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action"
+            >
+              {demoNotice.link.label}
+            </a>
+          </p>
+        ) : null}
       </form>
     );
   };

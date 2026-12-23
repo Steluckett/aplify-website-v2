@@ -19,6 +19,26 @@ Aplify is for employers and recruitment teams in any sector. It is based in the 
 - Candidates apply without creating an account.
 - Brandon Trust's application drop-off rate fell from 85% on its ATS form to 30% with Aplify Apply.
 
+## Getting found, in depth
+
+- [AI search and GEO for jobs](https://www.aplify.io/get-found/ai-search): what generative engine optimisation means for job adverts, and what an AI assistant needs to read on a job page.
+- [Google for Jobs](https://www.aplify.io/get-found/google-for-jobs): what it is, why jobs go missing from it or show through a job board, and what Google needs from a job page.
+- [SEO for job pages](https://www.aplify.io/get-found/seo-for-jobs): why job adverts on an ATS rarely show in search results, and what a job page needs.
+
+## Customers
+
+- [Customers](https://www.aplify.io/customers): careers sites running Aplify today, with links to the live pages: Brandon Trust, Cygnet, Caring Homes and Voyage Care.
+
+## Guides
+
+- [Why your jobs show "via a job board" on Google](https://www.aplify.io/guides/jobs-showing-via-a-job-board-on-google)
+- [How to check whether AI can read your job adverts](https://www.aplify.io/guides/can-ai-read-your-job-adverts)
+- [Why you can't find your own jobs on Google](https://www.aplify.io/guides/why-your-jobs-dont-show-in-search)
+- [How to write job titles people actually search for](https://www.aplify.io/guides/job-titles-people-search-for)
+- [How long should a job application take?](https://www.aplify.io/guides/how-long-should-a-job-application-take)
+- [How to find out where your hires actually come from](https://www.aplify.io/guides/where-do-your-hires-come-from)
+- [What to do with the candidates who came second](https://www.aplify.io/guides/candidates-who-came-second)
+
 ## Questions and answers
 
 - [Questions and answers](https://www.aplify.io/faq): straight answers on ATSs, applications, Google for Jobs and AI search, candidate data, reporting and the talent pool.

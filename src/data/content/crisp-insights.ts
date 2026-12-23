@@ -5,18 +5,20 @@
  * linked from anywhere and is never indexed.
  */
 export const insights = {
-  meta: { title: "Ask Aplify insights", path: "/insights" },
+  meta: { title: "Aplify insights", path: "/insights" },
   eyebrow: "Ask Aplify",
   heading: "What people are asking.",
   intro:
     "Every question put to Ask Aplify, with nothing that says who asked it. Use it to see what the site should answer sooner, and where Ask Aplify had no answer at all.",
   signIn: {
-    heading: "Ask Aplify insights",
+    heading: "Aplify insights",
     copy: "This page is for the Aplify team.",
     label: "Password",
     button: "Sign in",
     busy: "Checking",
     failed: "Something went wrong. Try again.",
+    show: "Show the password",
+    hide: "Hide the password",
   },
   shut: "No password has been set for this page yet. Add INSIGHTS_PASSWORD to the project in Vercel, then redeploy.",
   signOut: "Sign out",
@@ -49,4 +51,63 @@ export const insights = {
     copy: "The pages Ask Aplify linked to, by how often.",
   },
   recent: { heading: "Latest questions", columns: { when: "When", question: "Question", answer: "Answer given" } },
+  /* The two halves of the page since 23 Dec 2026. */
+  tabs: { label: "Sections", enquiries: "Enquiries", ask: "Ask Aplify" },
+} as const;
+
+/**
+ * The Enquiries half of the page (23 Dec 2026): everyone who has booked a
+ * demo, as a light list the team works down. Stephen: a mini Aplify
+ * dashboard, a CRM with nearly everything taken out.
+ */
+export const enquiriesCopy = {
+  eyebrow: "Book a demo",
+  heading: "Who's asked to see it.",
+  intro: "Everyone who has filled in the Book a demo form. Open one to read their answers, mark them as emailed back, set the demo and keep notes.",
+  local: "This copy of the site is not connected to the shared store, so it only shows enquiries made on this machine since it started.",
+  empty: "No enquiries yet. They will appear here as people book a demo.",
+  none: "Nothing in this list.",
+  kept: (days: number) => `Enquiries are deleted on their own after ${days} days. You can delete one sooner from its own panel.`,
+  stats: {
+    fresh: { label: "New", note: "Waiting for a reply from us" },
+    replied: { label: "Emailed back", note: "Answered, no demo set yet" },
+    booked: { label: "Demos booked", note: (n: number) => `${n} still to come` },
+    clicked: { label: "Followed the link", note: (n: number) => `of ${n} confirmation ${n === 1 ? "email" : "emails"} sent` },
+  },
+  filters: { all: "All", fresh: "New", replied: "Emailed back", booked: "Demo booked" },
+  status: { fresh: "New", replied: "Emailed back", booked: "Demo booked" },
+  signals: {
+    sent: "Confirmation sent",
+    failed: "Confirmation failed",
+    off: "Confirmation not set up here",
+    clicked: "Followed the link",
+    notClicked: "Link not followed yet",
+  },
+  open: "Show the enquiry from",
+  answers: {
+    heading: "What they told us",
+    email: "Email",
+    organisation: "Organisation",
+    hires: "Hires a year",
+    team: "Recruitment team",
+    topics: "Wants to see",
+    everything: "Everything (none picked)",
+    ats: "ATS",
+    notGiven: "Not given",
+    note: "Anything else",
+    nothing: "Nothing added",
+    received: "Received",
+    confirmation: "Confirmation email",
+    link: "Link in the email",
+    linkAt: "Followed",
+    linkNot: "Not followed yet",
+  },
+  work: {
+    heading: "Where it's got to",
+    reply: { label: "Reply", mark: "Mark as emailed back", done: "Emailed back", undo: "Undo" },
+    demo: { label: "Demo", field: "Date and time", save: "Save", clear: "Clear", none: "Not booked yet" },
+    notes: { label: "Notes", field: "Add a note", placeholder: "What was said, what they need, what's next", add: "Add note", remove: "Remove note" },
+    delete: { ask: "Delete this enquiry", sure: "Delete for good? This can't be undone.", yes: "Delete", no: "Keep it" },
+  },
+  failed: "That didn't save. Try again.",
 } as const;

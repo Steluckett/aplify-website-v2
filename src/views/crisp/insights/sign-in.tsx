@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
@@ -9,13 +10,26 @@ import { type FormEvent, useState } from "react";
  * the page to load again, so the server decides what is shown.
  */
 
-const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action";
+const ring =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action";
 const tint = "transition-colors duration-[var(--duration-fast)] ease-entrance";
 
-export const SignIn = ({ copy }: { copy: { label: string; button: string; busy: string; failed: string } }) => {
+export const SignIn = ({
+  copy,
+}: {
+  copy: {
+    label: string;
+    button: string;
+    busy: string;
+    failed: string;
+    show: string;
+    hide: string;
+  };
+}) => {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [shown, setShown] = useState(false);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,26 +56,50 @@ export const SignIn = ({ copy }: { copy: { label: string; button: string; busy: 
   };
 
   return (
-    <form onSubmit={submit} className="mt-8 flex max-w-sm flex-col gap-3">
-      <label htmlFor="insights-password" className="text-crisp-small font-medium text-crisp-ink">
+    <form onSubmit={submit} className="mt-8 flex flex-col gap-3">
+      <label
+        htmlFor="insights-password"
+        className="text-crisp-small font-medium text-crisp-ink"
+      >
         {copy.label}
       </label>
-      <input
-        id="insights-password"
-        name="password"
-        type="password"
-        autoComplete="current-password"
-        required
-        className={`h-12 rounded-crisp-panel border border-crisp-rule bg-crisp-surface px-4 text-crisp-body text-crisp-ink ${ring}`}
-      />
+      {/* The field and its eye share one outline, so the pair reads as one
+          control; the eye is a real button and says what it will do. */}
+      <div
+        className={`flex h-12 items-center rounded-crisp-panel border border-crisp-rule bg-crisp-surface focus-within:border-crisp-ink ${tint}`}
+      >
+        <input
+          id="insights-password"
+          name="password"
+          type={shown ? "text" : "password"}
+          autoComplete="current-password"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          className="h-full min-w-0 flex-1 rounded-l-crisp-panel bg-transparent px-4 text-crisp-body text-crisp-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-crisp-action"
+        />
+        <button
+          type="button"
+          aria-pressed={shown}
+          aria-label={shown ? copy.hide : copy.show}
+          onClick={() => setShown((v) => !v)}
+          className={`mr-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-crisp-muted hover:bg-crisp-band hover:text-crisp-ink ${tint} ${ring}`}
+        >
+          {shown ? (
+            <EyeOff aria-hidden className="size-4.5" />
+          ) : (
+            <Eye aria-hidden className="size-4.5" />
+          )}
+        </button>
+      </div>
       <button
         type="submit"
         disabled={busy}
-        className={`inline-flex h-11 items-center justify-center rounded-full bg-crisp-action px-5 text-crisp-button font-medium text-crisp-action-ink hover:bg-crisp-action-hover disabled:opacity-60 ${tint} ${ring}`}
+        className={`mt-2 inline-flex h-12 items-center justify-center rounded-full bg-crisp-action px-5 text-crisp-button font-medium text-crisp-action-ink hover:bg-crisp-action-hover disabled:opacity-60 ${tint} ${ring}`}
       >
         {busy ? copy.busy : copy.button}
       </button>
-      <p role="alert" className="min-h-6 text-crisp-small text-crisp-ink">
+      <p role="alert" className="min-h-6 text-crisp-small text-crisp-outcome">
         {problem}
       </p>
     </form>

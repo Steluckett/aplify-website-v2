@@ -149,7 +149,7 @@ export const privacy: LegalDoc = {
       points: [
         {
           lead: "When you book a demo.",
-          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, the applicant tracking system you use if you choose to tell us, and anything else you add. The form sends these to our team by email so we can reply and arrange the demo. They are not stored on the website.",
+          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, the applicant tracking system you use if you choose to tell us, and anything else you add. The form sends these to our team by email so we can reply and arrange the demo, and we send you one email to confirm we have your request. We use them for nothing else, and we do not add you to a mailing list. We keep a copy of the request in a private list that only our team can open, with a note of whether we have replied and when your demo is. The button in the confirmation email tells us it was followed, so we know the email reached you; the email carries no other tracking.",
         },
         {
           lead: "When you use Ask Aplify.",
@@ -173,9 +173,10 @@ export const privacy: LegalDoc = {
       ],
       points: [
         { lead: "Vercel", text: "hosts the website." },
-        { lead: "Twilio SendGrid", text: "delivers the Book a demo email to our team." },
+        { lead: "Twilio SendGrid", text: "delivers the Book a demo email to our team, and the confirmation to you." },
         { lead: "OpenAI", text: "answers Ask Aplify questions." },
         { lead: "Our email provider", text: "holds the mailbox the demo requests arrive in." },
+        { lead: "Upstash", text: "stores our private list of demo requests and the Ask Aplify questions." },
       ],
       after: [
         "Some of these suppliers are based outside the UK, including in the United States. Where your details are handled outside the UK, it is under safeguards that UK data protection law recognises, such as approved contract terms.",
@@ -186,8 +187,8 @@ export const privacy: LegalDoc = {
       id: "how-long",
       heading: "How long we keep it",
       body: [
-        "Demo requests stay in our mailbox while we are in touch with you about Aplify. If nothing comes of the conversation, we delete them once they are no longer needed. If you become a customer, they become part of our records of working with you.",
-        "Ask Aplify questions are not kept by us. OpenAI may hold a question for a short period to check for misuse before deleting it.",
+        "Demo requests stay in our mailbox while we are in touch with you about Aplify. If nothing comes of the conversation, we delete them once they are no longer needed. If you become a customer, they become part of our records of working with you. The copy in our private list is deleted automatically after 12 months, or sooner if you ask.",
+        "Ask Aplify questions are kept for up to 180 days, with nothing that says who asked them. OpenAI may also hold a question for a short period to check for misuse before deleting it.",
         "You can ask us to delete your details at any time.",
       ],
     },
