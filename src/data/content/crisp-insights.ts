@@ -85,6 +85,22 @@ export const enquiriesCopy = {
     clicked: "Followed the link",
     notClicked: "Link not followed yet",
   },
+  /* Where an enquiry came from (23 Dec 2026): the referring site, or a
+     campaign's own tags, noted when the person arrived. */
+  source: {
+    label: "Came from",
+    direct: "Direct",
+    paid: "paid",
+    unknown: "Source not recorded",
+    totals: "Where they came from",
+    landing: "Landed on",
+    referrer: "Referring page",
+    none: "None: typed, bookmarked or from an app",
+    campaign: "Campaign",
+    medium: "Medium",
+    term: "Term",
+    content: "Content",
+  },
   open: "Show the enquiry from",
   /** Read out before the step number on a row's progress track ("Step 3 / 5"). */
   track: "Step",

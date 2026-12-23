@@ -10,6 +10,7 @@ import { getSiteStructuredData } from "@/utils/seo/structured-data";
 import { ReducedMotion } from "@/components/common/reduced-motion";
 import { getServerEnv } from "@/env";
 import { ScrollLayout } from "@/layouts/scroll-layout";
+import { Arrival } from "@/views/crisp/arrival";
 import { Consent } from "@/views/crisp/consent";
 
 import "@/app/globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({
           {/* Google Analytics and the question that comes first. Draws
               nothing, loads nothing and sets no cookie unless
               `NEXT_PUBLIC_GA_ID` is set (see `/cookies`). */}
+          <Arrival />
           <Consent />
         </ScrollLayout>
       </body>

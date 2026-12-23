@@ -10,6 +10,7 @@ import { crispDemoForm } from "@/data/content/crisp-demo-form";
 import { useScroll } from "@/hooks/smooth-scroll/use-scroll";
 import { useContactModal } from "@/hooks/use-contact-modal";
 import { ApiClientError, apiFetch } from "@/lib/api-client";
+import { readArrival } from "@/lib/arrival";
 
 import { Container, ICON_STROKE } from "./primitives";
 import { EYEBROW } from "./stage";
@@ -253,6 +254,8 @@ export const CrispBookDemo = () => {
           email: email.trim(),
           organisation: organisation.trim(),
           website,
+          /* Where they came from, noted when they arrived (`lib/arrival`). */
+          arrival: readArrival() ?? undefined,
         }),
       });
       go("done");

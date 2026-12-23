@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
 
+import type { Arrival } from "@/lib/arrival";
+
 import { redis } from "./store";
 
 /**
@@ -49,6 +51,10 @@ export interface Enquiry {
   topics: string[];
   ats: string;
   note: string;
+  /** Where they came from: the referring site and any campaign tags, noted
+   *  when they arrived (`lib/arrival`). Absent on enquiries from before
+   *  23 Dec 2026, and when the browser would not hold it. */
+  arrival?: Arrival;
   /** What became of the confirmation email: sent, refused, or not set up here. */
   confirm: "sent" | "failed" | "off";
   /** When the email's link was first followed, in ms. */
@@ -72,6 +78,21 @@ export type NewEnquiry = Omit<Enquiry, "id" | "token" | "t" | "notes" | "confirm
 const holder = globalThis as typeof globalThis & { aplifyEnquiries?: Map<string, Enquiry> };
 const memory = (holder.aplifyEnquiries ??= new Map<string, Enquiry>());
 
+const arrivalOf = (raw: unknown): Arrival | undefined => {
+  if (!raw || typeof raw !== "object") return undefined;
+  const a = raw as Partial<Record<keyof Arrival, unknown>>;
+  const text = (v: unknown) => (typeof v === "string" ? v : "");
+  return {
+    referrer: text(a.referrer),
+    landing: text(a.landing),
+    source: text(a.source),
+    medium: text(a.medium),
+    campaign: text(a.campaign),
+    term: text(a.term),
+    content: text(a.content),
+  };
+};
+
 const parse = (raw: unknown): Enquiry | null => {
   if (typeof raw !== "string") return null;
   try {
@@ -89,6 +110,7 @@ const parse = (raw: unknown): Enquiry | null => {
       topics: Array.isArray(e.topics) ? e.topics : [],
       ats: e.ats ?? "",
       note: e.note ?? "",
+      arrival: arrivalOf(e.arrival),
       confirm: e.confirm === "sent" || e.confirm === "failed" ? e.confirm : "off",
       clicked: typeof e.clicked === "number" ? e.clicked : undefined,
       replied: typeof e.replied === "number" ? e.replied : undefined,

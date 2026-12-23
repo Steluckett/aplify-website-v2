@@ -12,6 +12,7 @@ import {
 import {
   insightsConfigured,
   isSignedInToInsights,
+  teamLockApplies,
 } from "@/lib/api/insights-auth";
 
 import { Container } from "../primitives";
@@ -238,6 +239,33 @@ const EnquiriesTab = async () => {
       </p>
     </Frame>
   );
+};
+
+/**
+ * Puts another team-only page behind the same sign-in as Insights (the
+ * creative library, 23 Dec 2026). One password and one cookie for both, so
+ * signing in to either opens the other. Open on a machine running the site
+ * by hand (`teamLockApplies`).
+ */
+export const TeamOnly = async ({
+  heading,
+  children,
+}: {
+  heading: string;
+  children: ReactNode;
+}) => {
+  if (!teamLockApplies()) return children;
+  if (!insightsConfigured()) {
+    return <Door heading={heading} copy={insights.shut} />;
+  }
+  if (!(await isSignedInToInsights())) {
+    return (
+      <Door heading={heading} copy={insights.signIn.copy}>
+        <SignIn copy={insights.signIn} />
+      </Door>
+    );
+  }
+  return children;
 };
 
 export const CrispInsightsView = async ({ tab }: { tab?: string }) => {

@@ -36,6 +36,14 @@ const tokenFor = (password: string, until: number) => `${until}.${sign(password,
 const same = (a: string, b: string) =>
   timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 
+/**
+ * Whether the team-only pages that are NOT Insights are locked here (the
+ * creative library, 23 Dec 2026). They are wherever the site is deployed,
+ * and open on a machine running it by hand: the scripts that photograph
+ * and film the adverts open those pages without signing in.
+ */
+export const teamLockApplies = () => Boolean(process.env.VERCEL);
+
 export const insightsConfigured = () => Boolean(getServerEnv().INSIGHTS_PASSWORD);
 
 /** The cookie value for a correct password, or `null` when it is wrong or none is set. */

@@ -1,5 +1,6 @@
 import { adFormatIds, adFormats, creatives, deckFormats, deckName, exportName, videoName } from "@/data/content/crisp-creative";
-import { handle } from "@/lib/api";
+import { ApiError, handle } from "@/lib/api";
+import { isSignedInToInsights, teamLockApplies } from "@/lib/api/insights-auth";
 
 /**
  * Everything the creative library can export, for
@@ -16,7 +17,12 @@ import { handle } from "@/lib/api";
 /** The shapes a moving advert is filmed in: a reel, and the two feed shapes. */
 const VIDEO_FORMATS = ["story", "square", "portrait"] as const;
 
-export const GET = handle(async () => ({
+export const GET = handle(async () => {
+  /* Team only wherever the site is deployed, like the pages it lists. */
+  if (teamLockApplies() && !(await isSignedInToInsights())) {
+    throw new ApiError(401, "unauthorized", "Sign in first.");
+  }
+  return {
   /* For `scripts/export-video.mjs`: one MP4 per static advert and video shape. */
   videos: creatives.flatMap((c) =>
     c.type === "static"
@@ -53,4 +59,5 @@ export const GET = handle(async () => ({
         }))
       : [],
   ),
-}));
+  };
+});

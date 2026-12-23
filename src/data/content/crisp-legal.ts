@@ -168,7 +168,7 @@ export const privacy: LegalDoc = {
       points: [
         {
           lead: "When you book a demo.",
-          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, the applicant tracking system you use if you choose to tell us, and anything else you add. The form sends these to our team by email so we can reply and arrange the demo, and we send you one email to confirm we have your request. We use them for nothing else, and we do not add you to a mailing list. We keep a copy of the request in a private list that only our team can open, with a note of whether we have replied and when your demo is. The button in the confirmation email tells us it was followed, so we know the email reached you; the email carries no other tracking.",
+          text: "Your name, work email address and organisation, roughly how many people you hire and how big your team is, what you would like to see, the applicant tracking system you use if you choose to tell us, and anything else you add. With them we keep a note of how you reached the site: the website that linked to you, the page you landed on and any campaign tags in the link you followed, so we can see which searches and adverts bring people to us. The form sends these to our team by email so we can reply and arrange the demo, and we send you one email to confirm we have your request. We use them for nothing else, and we do not add you to a mailing list. We keep a copy of the request in a private list that only our team can open, with a note of whether we have replied and when your demo is. The button in the confirmation email tells us it was followed, so we know the email reached you; the email carries no other tracking.",
         },
         {
           lead: "When you use Ask Aplify.",
@@ -278,6 +278,7 @@ const cookiesNone: LegalDoc = {
         { lead: "Analytics:", text: "none. We do not track which pages you visit or how you move around the site." },
         { lead: "Advertising:", text: "none. There are no advertising or social media trackers on the site." },
         { lead: "Stored in your browser:", text: "one small note that you have seen the hint on the Home page, so it is not shown twice. It says nothing about you and is never sent to us." },
+        { lead: "Held until you close the tab:", text: "a note of how you reached the site (the website that linked to you, the page you landed on and any campaign tags in the link). It is not a cookie and it stays in your browser. It is only sent to us if you send the Book a demo form, with your enquiry." },
       ],
     },
     {
@@ -337,6 +338,7 @@ const cookiesWithAnalytics: LegalDoc = {
         { lead: "Analytics:", text: "Google Analytics, and only if you agree. It shows us which pages are read and where visitors come from. We do not use it to work out who you are." },
         { lead: "Advertising:", text: "none. There are no advertising or social media trackers on the site." },
         { lead: "Stored in your browser:", text: "your answer to the cookie question, so we do not keep asking (we ask again after 180 days), and a note that you have seen the hint on the Home page, so it is not shown twice. Neither says anything about you." },
+        { lead: "Held until you close the tab:", text: "a note of how you reached the site (the website that linked to you, the page you landed on and any campaign tags in the link). It is not a cookie and it stays in your browser. It is only sent to us if you send the Book a demo form, with your enquiry." },
       ],
     },
     {

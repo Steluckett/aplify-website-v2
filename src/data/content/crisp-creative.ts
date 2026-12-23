@@ -795,6 +795,8 @@ export const creativeFilms: readonly { title: string; usp: UspId; brief: string;
 /** The words on the page itself. */
 export const creativePage = {
   meta: { title: "Creative | Aplify" },
+  /** The heading on the sign-in box, wherever the site is deployed. */
+  gate: "Aplify creative",
   heading: "Creative",
   intro: "Every advert for Aplify, sorted by the part of Aplify it sells. Pick a shape, look closer, copy the words, download it.",
   shape: "Shape",

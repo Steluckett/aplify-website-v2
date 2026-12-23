@@ -1,11 +1,12 @@
 "use client";
 
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { CalendarCheck, Check, ChevronDown, Flag, Handshake, MailCheck, MailX, MousePointerClick, Rocket, Trash2, X } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, Flag, Handshake, MailCheck, MailX, MousePointerClick, Rocket, Signpost, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { enquiriesCopy as copy } from "@/data/content/crisp-insights";
+import { sourceName } from "@/lib/arrival";
 
 import { type EnquiryView, type Stage, STAGES, stageOf } from "./stage";
 
@@ -110,6 +111,9 @@ const Fold = ({
 };
 
 /** A small sign beside a name: was the confirmation sent, was its link followed. */
+/** Where an enquiry came from, in a word or two; `undefined` if never recorded. */
+const sourceOf = (e: EnquiryView) => sourceName(e.arrival, copy.source);
+
 const Signal = ({
   on,
   bad = false,
@@ -200,6 +204,8 @@ const Card = ({
 
   const w = copy.work;
   const a = copy.answers;
+  const from = copy.source;
+  const source = sourceOf(e);
 
   return (
     <li
@@ -222,6 +228,13 @@ const Card = ({
           </span>
         </span>
         <span className="order-3 col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 md:order-none md:col-span-1">
+          {/* First, so the list can be read down for where people come from. */}
+          <Signal
+            on={Boolean(source)}
+            icon={<Signpost aria-hidden className="size-4" />}
+          >
+            {source ?? copy.source.unknown}
+          </Signal>
           <Signal
             on={e.confirm === "sent"}
             bad={e.confirm === "failed"}
@@ -305,6 +318,25 @@ const Card = ({
               </Row>
               <Row label={a.ats}>{e.ats || a.notGiven}</Row>
               <Row label={a.note}>{e.note || a.nothing}</Row>
+              <Row label={from.label}>{source ?? from.unknown}</Row>
+              {e.arrival ? (
+                <>
+                  <Row label={from.referrer}>
+                    {e.arrival.referrer || from.none}
+                  </Row>
+                  {e.arrival.landing ? (
+                    <Row label={from.landing}>{e.arrival.landing}</Row>
+                  ) : null}
+                  {(["campaign", "medium", "term", "content"] as const).map(
+                    (tag) =>
+                      e.arrival?.[tag] ? (
+                        <Row key={tag} label={from[tag]}>
+                          {e.arrival[tag]}
+                        </Row>
+                      ) : null,
+                  )}
+                </>
+              ) : null}
               <Row label={a.received}>{when(e.t)}</Row>
               <Row label={a.confirmation}>{copy.signals[e.confirm]}</Row>
               <Row label={a.link}>
@@ -580,8 +612,28 @@ export const Enquiries = ({
       ? enquiries.length
       : enquiries.filter((e) => stageOf(e) === f).length;
 
+  /* How many came from each place, most first. Enquiries from before the
+     source was recorded are left out, not counted as "direct". */
+  const tally = new Map<string, number>();
+  for (const e of enquiries) {
+    const name = sourceOf(e);
+    if (name) tally.set(name, (tally.get(name) ?? 0) + 1);
+  }
+  const sources = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
   return (
     <div className="mt-10">
+      {sources.length ? (
+        <dl className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-crisp-small">
+          <dt className="font-medium text-crisp-ink">{copy.source.totals}</dt>
+          {sources.map(([name, n]) => (
+            <dd key={name} className="inline-flex items-center gap-1.5 text-crisp-muted">
+              {name}
+              <span className="font-medium text-crisp-ink tabular-nums">{n}</span>
+            </dd>
+          ))}
+        </dl>
+      ) : null}
       <div
         role="group"
         aria-label={copy.filters.all}

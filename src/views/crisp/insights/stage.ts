@@ -3,6 +3,8 @@
  * of `enquiries.tsx` because that is a client component: the server page
  * counts the stages too, and a server cannot call into a client file.
  */
+import type { Arrival } from "@/lib/arrival";
+
 export interface EnquiryView {
   id: string;
   t: number;
@@ -14,6 +16,7 @@ export interface EnquiryView {
   topics: string[];
   ats: string;
   note: string;
+  arrival?: Arrival;
   confirm: "sent" | "failed" | "off";
   clicked?: number;
   replied?: number;

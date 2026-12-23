@@ -5,6 +5,7 @@ import { crispDemoForm } from "@/data/content/crisp-demo-form";
 import { company } from "@/data/content/crisp-legal";
 import { getServerEnv } from "@/env";
 import { ApiError, handle } from "@/lib/api";
+import { ARRIVAL_MAX, type Arrival, sourceName } from "@/lib/arrival";
 import { confirmation } from "@/lib/api/demo-email";
 import { type NewEnquiry, newEnquiryIds, saveEnquiry } from "@/lib/api/enquiries";
 
@@ -25,6 +26,13 @@ import { type NewEnquiry, newEnquiryIds, saveEnquiry } from "@/lib/api/enquiries
 
 const bands = (list: readonly string[]) => z.number().int().min(0).max(list.length - 1);
 
+/** One line of plain text, no longer than the browser was allowed to keep. */
+const tag = z
+  .string()
+  .max(ARRIVAL_MAX)
+  .transform((v) => v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim())
+  .default("");
+
 const demoSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.email().max(200),
@@ -36,6 +44,19 @@ const demoSchema = z.object({
   ats: z.string().trim().max(150),
   /** The form's one free line. Optional, so an older page still posts. */
   note: z.string().trim().max(500).optional(),
+  /** Where they came from (`lib/arrival`). Every part optional and short:
+   *  it comes from the browser, so it is treated as any other typed text. */
+  arrival: z
+    .object({
+      referrer: tag,
+      landing: tag,
+      source: tag,
+      medium: tag,
+      campaign: tag,
+      term: tag,
+      content: tag,
+    })
+    .optional(),
   /** A field people never see. A script that fills every field fills it. */
   website: z.string().max(200).optional(),
 });
@@ -63,6 +84,17 @@ const escapeHtml = (text: string) =>
  *  able to add headers of its own. */
 const oneLine = (text: string) => text.replace(/[\r\n]+/g, " ").trim();
 
+/** The source in a line, for the team's email. */
+const cameFrom = (a: Arrival | undefined) => {
+  const name = sourceName(a, { direct: "Direct", paid: "paid" });
+  if (!a || !name) return "Not recorded";
+  const more = [
+    a.campaign && `campaign ${a.campaign}`,
+    a.landing && `landed on ${a.landing}`,
+  ].filter(Boolean);
+  return more.length ? `${name} (${more.join(", ")})` : name;
+};
+
 const FAILED = "We couldn't send that just now. Try again in a moment, or email us and we'll book it by hand.";
 
 export const POST = handle(async (req) => {
@@ -83,6 +115,7 @@ export const POST = handle(async (req) => {
     ["Wants to see", input.topics.length ? input.topics.join(", ") : "Everything (none picked)"],
     ["ATS", input.ats || "Not given"],
     ["Anything else", input.note || "Nothing added"],
+    ["Came from", cameFrom(input.arrival)],
   ];
 
   /* What is kept for the team's enquiry list (`lib/api/enquiries`). Saved
@@ -98,6 +131,7 @@ export const POST = handle(async (req) => {
     topics: [...input.topics],
     ats: input.ats,
     note: input.note ?? "",
+    arrival: input.arrival,
   };
   const keep = (confirm: "sent" | "failed" | "off") =>
     saveEnquiry(ids, confirm, record).catch((error: unknown) => {
