@@ -21,8 +21,10 @@
  */
 export const demoEmail = {
   subject: "Thanks for asking to see Aplify",
-  /** Shown beside the subject in an inbox. */
-  preview: "We've got your request, and a real person will reply within one working day.",
+  /* No hidden preview line (23 Dec 2026). Microsoft passed this email on
+     SPF, DKIM and DMARC and still filed it as junk, under "Promotions":
+     hidden text is what marketing email does, and filters score it. An
+     inbox now previews the first real line, which says the same thing. */
   /* The site's own point, made on the reader: they sent a form and got an
      answer, which is what Aplify does for candidates (Stephen, 23 Dec 2026:
      something cleverer than a thank you; the thanks is the next line). */
@@ -43,9 +45,12 @@ export const demoEmail = {
   },
   signoff: ["Speak soon,", "The Aplify team"],
   footer: {
-    why: "You're getting this email because a demo was requested with this address through the Book a demo form on aplify.io.",
-    use: "We'll use the details you gave us only to reply to you and arrange your demo. We won't add you to a mailing list or pass them to anyone else for marketing.",
-    notYou: "If that wasn't you, reply to tell us and we'll delete the details.",
+    /* Reworded the same day for the same reason: "mailing list" and
+       "marketing" are what a junk filter looks for, even in a sentence
+       promising neither. It says the same three things in plainer words. */
+    why: "We sent this because someone asked for a demo with this address on aplify.io.",
+    use: "We'll only use your details to reply and arrange it, and for nothing else.",
+    notYou: "If that wasn't you, reply and we'll delete them.",
     privacy: { label: "Privacy notice", path: "/privacy" },
   },
 } as const;

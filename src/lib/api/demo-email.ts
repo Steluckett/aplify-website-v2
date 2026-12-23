@@ -51,27 +51,33 @@ export const confirmation = (name: string, origin: string = siteConfig.url, toke
     companyLine,
   ].join("\n\n");
 
-  /* No background, no box and no text colour of our own (23 Dec 2026). In
+  /* Built to arrive, not to impress (Stephen, 23 Dec 2026). The first
+     version passed SPF, DKIM and DMARC and Microsoft still filed it as junk
+     under "Promotions": a picture, a coloured button and hidden preview
+     text are what marketing email is made of. So there is NO picture (the
+     name is set in type), NO button (the link is a plain link) and nothing
+     hidden. It should read like a note from a person. Think hard before
+     putting any of those back.
+
+     No background, no box and no text colour of our own (23 Dec 2026). In
      dark mode Outlook recolours what it is given and left the first version
      as a grey panel that stopped short of the window, with the logo on a
      white square. Now the mail client's own ground and text colour show
      through, so it is right in light and in dark. Only what must keep its
      colour is set: the blue, the mid-grey small print (readable on both)
-     and the button. The logo sits on a rounded white tile baked into the
-     picture, which is invisible on white and a neat badge on black. */
+     and the link. */
   const p = "margin:0 0 16px;font-size:16px;line-height:1.55";
   const small = "margin:0 0 10px;font-size:12px;line-height:1.5;color:#7c8696";
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"></head><body style="margin:0;padding:0">
-<span style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(demoEmail.preview)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 20px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<tr><td><img src="${site}/assets/brand/aplify-logo-email-tile.png" width="136" height="56" alt="Aplify" style="display:block;border:0;margin-left:-12px"></td></tr>
-<tr><td style="padding:36px 0 8px">
+<tr><td style="font-size:20px;font-weight:700;letter-spacing:-0.01em">Aplify</td></tr>
+<tr><td style="padding:28px 0 8px">
 <h1 style="margin:0 0 22px;font-size:26px;line-height:1.2;font-weight:500">${escapeHtml(demoEmail.heading)}<br><span style="color:#2e67ff">${escapeHtml(demoEmail.headingAccent).replace(/ /g, "&nbsp;")}</span></h1>
 <p style="${p}">${escapeHtml(hello)}</p>
 ${demoEmail.body.map((line) => `<p style="${p}">${escapeHtml(line)}</p>`).join("\n")}
 <p style="${p}">${escapeHtml(meanwhile.text)}</p>
-<p style="margin:0 0 24px"><a href="${onward}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#2e67ff;color:#ffffff;font-size:15px;font-weight:500;text-decoration:none">${escapeHtml(meanwhile.label)}</a></p>
+<p style="${p}"><a href="${onward}" style="color:#2e67ff;font-weight:500">${escapeHtml(meanwhile.label)}</a></p>
 <p style="${p}">${demoEmail.signoff.map((line, i) => (i === demoEmail.signoff.length - 1 ? `<em>${escapeHtml(line)}</em>` : escapeHtml(line))).join("<br>")}</p>
 </td></tr>
 <tr><td style="padding:22px 0 0;border-top:1px solid #7c8696">
