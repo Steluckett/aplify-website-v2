@@ -38,6 +38,8 @@
  * These are plain-English notices, not a lawyer's draft. Have them reviewed
  * before launch.
  */
+import { publicEnv } from "@/env";
+
 
 /** A run of text, or a link inside a paragraph. */
 export type LegalPart = string | { label: string; href: string };
@@ -69,7 +71,7 @@ export const legalCommon = {
   eyebrow: "Legal",
   updatedLabel: "Last updated",
   /** ISO for the <time> element, and as written. */
-  updated: { iso: "2026-12-18", text: "18 December 2026" },
+  updated: { iso: "2026-12-23", text: "23 December 2026" },
   contentsLabel: "On this page",
   othersLabel: "Also",
 } as const;
@@ -97,7 +99,20 @@ export const company: {
 
 /** The line a UK company's website must carry: its name, where it is
  *  registered, its number and its registered office. For the footer. */
-export const companyLine = `${company.legalName} is registered in England and Wales, company number ${company.number}. Registered office: ${company.address}.`;
+/**
+ * Whether Google Analytics is set up (`NEXT_PUBLIC_GA_ID`). The cookies page
+ * and the privacy notice say different things with it on, and must never say
+ * "no cookies" while a banner is asking about them, or describe Analytics
+ * when there is none. Both versions are written out below; this picks.
+ */
+const analytics = Boolean(publicEnv.NEXT_PUBLIC_GA_ID);
+
+/** The company details in two parts, for where they are set on two lines (the footer). */
+export const companyLines = [
+  `${company.legalName} is registered in England and Wales, company number ${company.number}.`,
+  `Registered office: ${company.address}.`,
+] as const;
+export const companyLine = companyLines.join(" ");
 
 const mail = { label: company.email, href: `mailto:${company.email}` };
 
@@ -121,11 +136,15 @@ export const privacy: LegalDoc = {
   meta: {
     title: "Privacy notice",
     description:
-      "What the Aplify website collects, why, who it is shared with and your rights. No cookies, no analytics, and nothing stored on the site.",
+      analytics
+        ? "What the Aplify website collects, why, who it is shared with and your rights. Visits are only counted if you agree."
+        : "What the Aplify website collects, why, who it is shared with and your rights. No cookies, no analytics, and nothing stored on the site.",
   },
   title: "Privacy notice",
   summary:
-    "This website collects very little. It sets no cookies and runs no analytics. We only receive personal details when you send them to us through the Book a demo form.",
+    analytics
+      ? "This website collects very little. It only counts visits if you say it can. We only receive personal details when you send them to us through the Book a demo form."
+      : "This website collects very little. It sets no cookies and runs no analytics. We only receive personal details when you send them to us through the Book a demo form.",
   sections: [
     {
       id: "who-we-are",
@@ -155,6 +174,14 @@ export const privacy: LegalDoc = {
           lead: "When you use Ask Aplify.",
           text: "The question you type is sent to OpenAI, which writes the answer for us. We keep a copy of the question and of the answer it was given, for up to 180 days, so we can see what people ask and make the site answer it better. We do not ask who you are, and nothing is kept with the question that says who asked it: no name, no IP address, no account and no cookie. Email addresses and phone numbers are removed from a question before it is saved. Please do not type personal details into it.",
         },
+        ...(analytics
+          ? [
+              {
+                lead: "When you agree to visits being counted.",
+                text: "If you say yes to the cookie question, Google Analytics records which pages you look at, roughly where in the world you are, the kind of device you use and the site that sent you here. We use it to see which pages are read and which are not. It does not tell us who you are, and we do not try to work that out. Say no and none of this happens.",
+              },
+            ]
+          : []),
         {
           lead: "When you visit any page.",
           text: "Like every website, ours receives your IP address and basic details of your browser so the page can be sent to you. Our hosting provider keeps short-lived technical logs of these to keep the site running and secure. We do not use them to identify you or follow what you do.",
@@ -177,6 +204,7 @@ export const privacy: LegalDoc = {
         { lead: "OpenAI", text: "answers Ask Aplify questions." },
         { lead: "Our email provider", text: "holds the mailbox the demo requests arrive in." },
         { lead: "Upstash", text: "stores our private list of demo requests and the Ask Aplify questions." },
+        ...(analytics ? [{ lead: "Google", text: "counts visits through Google Analytics, only for visitors who agree." }] : []),
       ],
       after: [
         "Some of these suppliers are based outside the UK, including in the United States. Where your details are handled outside the UK, it is under safeguards that UK data protection law recognises, such as approved contract terms.",
@@ -189,6 +217,7 @@ export const privacy: LegalDoc = {
       body: [
         "Demo requests stay in our mailbox while we are in touch with you about Aplify. If nothing comes of the conversation, we delete them once they are no longer needed. If you become a customer, they become part of our records of working with you. The copy in our private list is deleted automatically after 12 months, or sooner if you ask.",
         "Ask Aplify questions are kept for up to 180 days, with nothing that says who asked them. OpenAI may also hold a question for a short period to check for misuse before deleting it.",
+        ...(analytics ? ["Where you have agreed to visits being counted, Google Analytics keeps that information for up to 14 months."] : []),
         "You can ask us to delete your details at any time.",
       ],
     },
@@ -214,7 +243,11 @@ export const privacy: LegalDoc = {
     {
       id: "cookies",
       heading: "Cookies",
-      body: [["This website does not set any cookies. The ", { label: "cookies page", href: "/cookies" }, " explains this in full."]],
+      body: [
+        analytics
+          ? ["This website only sets cookies if you agree to visits being counted. The ", { label: "cookies page", href: "/cookies" }, " lists them and says how to change your mind."]
+          : ["This website does not set any cookies. The ", { label: "cookies page", href: "/cookies" }, " explains this in full."],
+      ],
     },
     {
       id: "changes",
@@ -226,7 +259,8 @@ export const privacy: LegalDoc = {
   ],
 };
 
-export const cookies: LegalDoc = {
+/** The cookies page while the site has no analytics: there are none. */
+const cookiesNone: LegalDoc = {
   path: "/cookies",
   meta: {
     title: "Cookies",
@@ -243,7 +277,7 @@ export const cookies: LegalDoc = {
         { lead: "Cookies we set:", text: "none." },
         { lead: "Analytics:", text: "none. We do not track which pages you visit or how you move around the site." },
         { lead: "Advertising:", text: "none. There are no advertising or social media trackers on the site." },
-        { lead: "Stored in your browser:", text: "nothing. The site does not keep anything on your device between visits." },
+        { lead: "Stored in your browser:", text: "one small note that you have seen the hint on the Home page, so it is not shown twice. It says nothing about you and is never sent to us." },
       ],
     },
     {
@@ -279,6 +313,76 @@ export const cookies: LegalDoc = {
     },
   ],
 };
+
+/**
+ * The cookies page once Google Analytics is set up (23 Dec 2026). The two
+ * cookies and how long they last are Google's own published defaults for
+ * Analytics 4; check them against Google's documentation if this is edited.
+ */
+const cookiesWithAnalytics: LegalDoc = {
+  path: "/cookies",
+  meta: {
+    title: "Cookies",
+    description: "The Aplify website only sets cookies if you agree to visits being counted. This page lists them and says how to change your mind.",
+  },
+  title: "Cookies",
+  summary:
+    "This website only sets cookies if you say it can. With your permission we use Google Analytics to count visits. Say no and it sets none, and the site works exactly the same.",
+  sections: [
+    {
+      id: "what-we-use",
+      heading: "What we use",
+      points: [
+        { lead: "Cookies set without asking:", text: "none." },
+        { lead: "Analytics:", text: "Google Analytics, and only if you agree. It shows us which pages are read and where visitors come from. We do not use it to work out who you are." },
+        { lead: "Advertising:", text: "none. There are no advertising or social media trackers on the site." },
+        { lead: "Stored in your browser:", text: "your answer to the cookie question, so we do not keep asking (we ask again after 180 days), and a note that you have seen the hint on the Home page, so it is not shown twice. Neither says anything about you." },
+      ],
+    },
+    {
+      id: "the-cookies",
+      heading: "The cookies Google Analytics sets",
+      body: ["These are only set if you say yes. Both belong to this website, not to an advertiser."],
+      points: [
+        { lead: "_ga:", text: "tells one visitor from another, so a person who looks at five pages is counted once. Lasts up to two years." },
+        { lead: "_ga_ followed by a code:", text: "keeps the pages of one visit together. Lasts up to two years." },
+      ],
+    },
+    {
+      id: "changing-your-mind",
+      heading: "Changing your mind",
+      body: [
+        "Use the Cookie choices link at the foot of any page to answer the question again. If you change a yes to a no, the counting stops and the cookies above are removed.",
+        "You can also see and delete cookies from any website in your browser's privacy settings.",
+      ],
+    },
+    {
+      id: "forms",
+      heading: "Book a demo and Ask Aplify",
+      body: [
+        [
+          "Neither uses cookies. Book a demo sends what you type to our team by email, and Ask Aplify sends your question away to be answered. The ",
+          { label: "privacy notice", href: "/privacy" },
+          " covers both.",
+        ],
+      ],
+    },
+    {
+      id: "what-cookies-are",
+      heading: "What cookies are",
+      body: [
+        "A cookie is a small file a website asks your browser to keep, usually so the site can recognise you next time or count visits. Some are needed for a site to work, such as keeping you signed in. Others are used for measuring or advertising, and a website must ask before setting those.",
+      ],
+    },
+    {
+      id: "contact",
+      heading: "Questions",
+      body: [["Email ", mail, "."]],
+    },
+  ],
+};
+
+export const cookies: LegalDoc = analytics ? cookiesWithAnalytics : cookiesNone;
 
 export const terms: LegalDoc = {
   path: "/terms",

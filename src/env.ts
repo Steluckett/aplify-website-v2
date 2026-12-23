@@ -27,6 +27,11 @@ const optionalText = () => z.preprocess((v) => (v === "" ? undefined : v), z.str
 
 const publicSchema = z.object({
   NEXT_PUBLIC_SITE_URL: optionalUrl(),
+  /** A Google Analytics 4 measurement id ("G-XXXXXXXXXX"). Not a secret: it
+   *  is in every page that loads Analytics. Unset, the site has no Analytics,
+   *  no cookie banner and sets no cookies. Set, visitors are asked first
+   *  (`views/crisp/consent.tsx`) and the cookies and privacy pages say so. */
+  NEXT_PUBLIC_GA_ID: z.preprocess((v) => (v === "" ? undefined : v), z.string().regex(/^G-[A-Z0-9]+$/).optional()),
 });
 
 const serverSchema = z.object({
@@ -56,11 +61,16 @@ const serverSchema = z.object({
   SENDGRID_API_KEY: optionalText(),
   DEMO_TO_EMAIL: optionalText(),
   DEMO_FROM_EMAIL: optionalText(),
+  /** Google Search Console's verification code, when the site is verified
+   *  by a tag in the page and not by a DNS record: the `content` value of the
+   *  `google-site-verification` tag Search Console gives. Not a secret. */
+  GOOGLE_SITE_VERIFICATION: optionalText(),
 });
 
 /** Public env — safe to read anywhere (server or client). */
 export const publicEnv = publicSchema.parse({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
 });
 
 let cachedServerEnv: z.infer<typeof serverSchema> | undefined;
@@ -82,6 +92,7 @@ export function getServerEnv() {
     SENDGRID_API_KEY: process.env.SENDGRID_API_KEY,
     DEMO_TO_EMAIL: process.env.DEMO_TO_EMAIL,
     DEMO_FROM_EMAIL: process.env.DEMO_FROM_EMAIL,
+    GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
   });
   return cachedServerEnv;
 }

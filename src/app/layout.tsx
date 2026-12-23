@@ -8,7 +8,9 @@ import {
 import { getSiteStructuredData } from "@/utils/seo/structured-data";
 
 import { ReducedMotion } from "@/components/common/reduced-motion";
+import { getServerEnv } from "@/env";
 import { ScrollLayout } from "@/layouts/scroll-layout";
+import { Consent } from "@/views/crisp/consent";
 
 import "@/app/globals.css";
 
@@ -26,7 +28,13 @@ const inter = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = generateMetadata();
+/* Search Console can be verified by a tag in the page (set
+   `GOOGLE_SITE_VERIFICATION`) or by a DNS record, which needs nothing here. */
+const verification = getServerEnv().GOOGLE_SITE_VERIFICATION;
+export const metadata: Metadata = {
+  ...generateMetadata(),
+  ...(verification ? { verification: { google: verification } } : {}),
+};
 export const viewport: Viewport = generateViewport();
 
 export default function RootLayout({
@@ -48,11 +56,11 @@ export default function RootLayout({
         />
         <ScrollLayout>
           <ReducedMotion />
-          {/* No cookie banner: the site sets no cookies and runs no analytics,
-              so there is nothing to consent to (see `/cookies`). The starter's
-              banner is still in `components/common/Cookie` for the day that
-              changes; mount `<LazyCookie />` here again then. */}
           {children}
+          {/* Google Analytics and the question that comes first. Draws
+              nothing, loads nothing and sets no cookie unless
+              `NEXT_PUBLIC_GA_ID` is set (see `/cookies`). */}
+          <Consent />
         </ScrollLayout>
       </body>
     </html>

@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { crispFooter } from "@/data/content/crisp";
-import { companyLine } from "@/data/content/crisp-legal";
+import { companyLines } from "@/data/content/crisp-legal";
 
+import { ConsentLink } from "./consent";
 import { Container, Grid } from "./primitives";
 
 /**
@@ -40,12 +41,22 @@ export const CrispFooter = () => (
           </nav>
         ))}
       </Grid>
-      <div className="mt-16 flex flex-col gap-2 border-t border-crisp-rule pt-8 text-crisp-small text-crisp-muted">
-        <p>
-          © {new Date().getFullYear()} {crispFooter.legal}
-        </p>
-        {/* The company details a UK company's website has to show. */}
-        <p className="max-w-crisp-measure-lead">{companyLine}</p>
+      {/* The foot: the legal lines on the left, and on the right the way
+          back to the cookie question (only when Analytics is set up). */}
+      <div className="mt-16 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-crisp-rule pt-8 text-crisp-small text-crisp-muted">
+        <div className="flex flex-col gap-2">
+          <p>
+            © {new Date().getFullYear()} {crispFooter.legal}
+          </p>
+          {/* The company details a UK company's website has to show, the
+              registered office on a line of its own. */}
+          <p>
+            {companyLines[0]}
+            <br />
+            {companyLines[1]}
+          </p>
+        </div>
+        <ConsentLink className="inline-flex items-center gap-2 transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-crisp-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crisp-action" />
       </div>
     </Container>
   </footer>
