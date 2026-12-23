@@ -68,14 +68,16 @@ export const enquiriesCopy = {
   empty: "No enquiries yet. They will appear here as people book a demo.",
   none: "Nothing in this list.",
   kept: (days: number) => `Enquiries are deleted on their own after ${days} days. You can delete one sooner from its own panel.`,
+  /* The four figures follow an enquiry from arriving to being a customer
+     (onboarding and live added 23 Dec 2026). */
   stats: {
     fresh: { label: "New", note: "Waiting for a reply from us" },
-    replied: { label: "Emailed back", note: "Answered, no demo set yet" },
     booked: { label: "Demos booked", note: (n: number) => `${n} still to come` },
-    clicked: { label: "Followed the link", note: (n: number) => `of ${n} confirmation ${n === 1 ? "email" : "emails"} sent` },
+    onboarding: { label: "Onboarding", note: "Said yes, being set up" },
+    live: { label: "Live", note: "Up and running" },
   },
-  filters: { all: "All", fresh: "New", replied: "Emailed back", booked: "Demo booked" },
-  status: { fresh: "New", replied: "Emailed back", booked: "Demo booked" },
+  filters: { all: "All", fresh: "New", replied: "Emailed back", booked: "Demo booked", onboarding: "Onboarding", live: "Live", lost: "Not going ahead" },
+  status: { fresh: "New", replied: "Emailed back", booked: "Demo booked", onboarding: "Onboarding", live: "Live", lost: "Not going ahead" },
   signals: {
     sent: "Confirmation sent",
     failed: "Confirmation failed",
@@ -84,6 +86,8 @@ export const enquiriesCopy = {
     notClicked: "Link not followed yet",
   },
   open: "Show the enquiry from",
+  /** Read out before the step number on a row's progress track ("Step 3 / 5"). */
+  track: "Step",
   answers: {
     heading: "What they told us",
     email: "Email",
@@ -106,6 +110,15 @@ export const enquiriesCopy = {
     heading: "Where it's got to",
     reply: { label: "Reply", mark: "Mark as emailed back", done: "Emailed back", undo: "Undo" },
     demo: { label: "Demo", field: "Date and time", save: "Save", clear: "Clear", none: "Not booked yet" },
+    outcome: {
+      label: "After the demo",
+      none: "Nothing decided yet",
+      onboarding: "Move to onboarding",
+      live: "Mark as live",
+      lost: "Not going ahead",
+      since: { onboarding: "Onboarding since", live: "Live since", lost: "Closed" },
+      undo: "Undo",
+    },
     notes: { label: "Notes", field: "Add a note", placeholder: "What was said, what they need, what's next", add: "Add note", remove: "Remove note" },
     delete: { ask: "Delete this enquiry", sure: "Delete for good? This can't be undone.", yes: "Delete", no: "Keep it" },
   },

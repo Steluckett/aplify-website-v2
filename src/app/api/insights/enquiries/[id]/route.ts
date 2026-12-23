@@ -6,7 +6,8 @@ import { isSignedInToInsights } from "@/lib/api/insights-auth";
 
 /**
  * Working an enquiry from the `/insights` page: mark it emailed back, set
- * or clear the demo's date and time, add or remove a note, or delete it.
+ * or clear the demo's date and time, say what came of it (onboarding, live
+ * or not going ahead), add or remove a note, or delete it.
  * Every call checks the Insights sign-in first: these are people's details.
  */
 
@@ -23,6 +24,8 @@ const patch = z
       .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
       .nullable()
       .optional(),
+    /** Being set up, live, or not going ahead; null to take it back. */
+    outcome: z.enum(["onboarding", "live", "lost"]).nullable().optional(),
     note: z.string().trim().min(1).max(2000).optional(),
     /** The time stamp of a note to take off. */
     removeNote: z.number().optional(),
@@ -43,6 +46,8 @@ export const PATCH = handle<Ctx>(async (req, { params }) => {
     ...e,
     replied: change.replied === undefined ? e.replied : change.replied ? (e.replied ?? now) : undefined,
     demoAt: change.demoAt === undefined ? e.demoAt : (change.demoAt ?? undefined),
+    outcome: change.outcome === undefined ? e.outcome : (change.outcome ?? undefined),
+    outcomeAt: change.outcome === undefined ? e.outcomeAt : change.outcome ? now : undefined,
     notes: [
       ...e.notes.filter((n) => n.t !== change.removeNote),
       ...(change.note ? [{ t: now, text: change.note }] : []),

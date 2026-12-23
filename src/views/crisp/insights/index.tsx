@@ -14,7 +14,8 @@ import {
 } from "@/lib/api/insights-auth";
 
 import { Container } from "../primitives";
-import { Enquiries, type EnquiryView } from "./enquiries";
+import { Enquiries } from "./enquiries";
+import { type EnquiryView, stageOf } from "./stage";
 import { SignIn, SignOut } from "./sign-in";
 import { summarise } from "./summary";
 
@@ -165,30 +166,23 @@ const EnquiriesTab = async () => {
     dateStyle: "short",
     timeZone: "Europe/London",
   }).format(at);
-  const booked = rows.filter((e) => e.demoAt);
-  const sent = rows.filter((e) => e.confirm === "sent");
   const c = enquiriesCopy;
+  const count = (stage: string) =>
+    rows.filter((e) => stageOf(e) === stage).length;
   const stats = [
-    {
-      ...c.stats.fresh,
-      figure: rows.filter((e) => !e.demoAt && !e.replied).length,
-    },
-    {
-      ...c.stats.replied,
-      figure: rows.filter((e) => !e.demoAt && e.replied).length,
-    },
+    { ...c.stats.fresh, figure: count("fresh") },
     {
       label: c.stats.booked.label,
-      figure: booked.length,
+      figure: count("booked"),
       note: c.stats.booked.note(
-        booked.filter((e) => (e.demoAt ?? "").slice(0, 10) >= today).length,
+        rows.filter(
+          (e) =>
+            stageOf(e) === "booked" && (e.demoAt ?? "").slice(0, 10) >= today,
+        ).length,
       ),
     },
-    {
-      label: c.stats.clicked.label,
-      figure: sent.filter((e) => e.clicked).length,
-      note: c.stats.clicked.note(sent.length),
-    },
+    { ...c.stats.onboarding, figure: count("onboarding") },
+    { ...c.stats.live, figure: count("live") },
   ];
   return (
     <Frame>

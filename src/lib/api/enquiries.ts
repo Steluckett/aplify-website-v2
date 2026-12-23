@@ -28,6 +28,8 @@ const INDEX = "enq:index";
 const key = (id: string) => `enq:${id}`;
 const tokenKey = (token: string) => `enq:tok:${token}`;
 
+export type Outcome = "onboarding" | "live" | "lost";
+
 export interface EnquiryNote {
   t: number;
   text: string;
@@ -55,6 +57,11 @@ export interface Enquiry {
   replied?: number;
   /** The demo's date and time as picked, "YYYY-MM-DDTHH:mm", UK clock time. */
   demoAt?: string;
+  /** What came of it, once the demo has happened: they are being set up,
+   *  they are live, or it is not going ahead. Unset until then. */
+  outcome?: Outcome;
+  /** When `outcome` was last set, in ms. */
+  outcomeAt?: number;
   notes: EnquiryNote[];
 }
 
@@ -86,6 +93,8 @@ const parse = (raw: unknown): Enquiry | null => {
       clicked: typeof e.clicked === "number" ? e.clicked : undefined,
       replied: typeof e.replied === "number" ? e.replied : undefined,
       demoAt: typeof e.demoAt === "string" ? e.demoAt : undefined,
+      outcome: e.outcome === "onboarding" || e.outcome === "live" || e.outcome === "lost" ? e.outcome : undefined,
+      outcomeAt: typeof e.outcomeAt === "number" ? e.outcomeAt : undefined,
       notes: Array.isArray(e.notes) ? e.notes.filter((n) => typeof n?.text === "string" && typeof n?.t === "number") : [],
     };
   } catch {
