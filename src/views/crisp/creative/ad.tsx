@@ -1,13 +1,17 @@
 "use client";
 
 import { ArrowRight, Search } from "lucide-react";
+import { animated, to as blend, useReducedMotion, useSpring } from "@react-spring/web";
 import Image from "next/image";
 
 import {
   type AdFormat,
   type AdGround,
   type AdSpec,
+  type BigAd,
   type ImageAd,
+  type KineticFrame,
+  type KineticMove,
   type LineAd,
   type ProductAd,
   type SwapAd,
@@ -17,7 +21,7 @@ import {
 } from "@/data/content/crisp-creative";
 
 import { ICON_STROKE } from "../primitives";
-import { BeatProvider, Caret, Rise, useCycle, usePlay } from "./motion";
+import { BeatProvider, Caret, Rise, Slam, useBeat, useCycle, usePlay } from "./motion";
 import { AdScene, SCENE_BEATS, type Tall } from "./scenes";
 
 /**
@@ -37,6 +41,8 @@ import { AdScene, SCENE_BEATS, type Tall } from "./scenes";
  *             off the foot. Beside the copy on a landscape card.
  *   swap      one field of a job: how it arrived, small and in mono, and how
  *             people see it, large. A carousel card.
+ *   big       a headline and nothing else, set as large as the card allows
+ *             and landing a line at a time, like a film trailer's titles.
  *   image     a one-liner with a generated picture: a cut-out in the corner
  *             on a flat ground, a photograph filling the foot, or a
  *             photograph as the whole card with the words on a blurred panel.
@@ -215,6 +221,242 @@ const Line = ({ ad, usp, format }: { ad: LineAd; usp: UspId; format: AdFormat })
         <Cta ad={ad} at={from + lineCount(ad)} className="mt-10" />
         {ad.bare ? null : <Sign ad={ad} usp={usp} at={from + lineCount(ad) + ctaBeats(ad)} className="mt-10" />}
       </div>
+    </div>
+  );
+};
+
+/**
+ * A big headline's room, in hundredths of the card's width: how wide a line
+ * can run, and how tall the whole headline can stand once the wordmark, the
+ * sign-off and the margins are taken off.
+ */
+const BIG_ROOM: Record<AdFormat, { wide: number; tall: number }> = {
+  square: { wide: 86, tall: 62 },
+  portrait: { wide: 86, tall: 88 },
+  story: { wide: 82, tall: 112 },
+  landscape: { wide: 89, tall: 26 },
+};
+/** The average width of a letter in the display face at its tight tracking, in ems. */
+const BIG_LETTER = 0.45;
+const BIG_LEADING = 1.04;
+
+/** A loud word is capitals at the heaviest weight, so each letter is about this much wider. */
+const LOUD_WIDE = 1.45;
+/** How many letters wide a line is, counting loud ones at their real width. */
+const span = (line: string) =>
+  line
+    .split("*")
+    .reduce((sum, part, i) => sum + part.length * (i % 2 ? LOUD_WIDE : 1), 0);
+
+/** A line of a big headline, with its loud words in capitals at full weight. */
+const Loud = ({ line }: { line: string }) => (
+  <>
+    {line.split("*").map((part, i) =>
+      i % 2 ? (
+        <span key={part} className="font-black uppercase">
+          {part}
+        </span>
+      ) : (
+        part
+      ),
+    )}
+  </>
+);
+
+/**
+ * When each piece of a kinetic headline has the screen. After the last, the
+ * headline settles (`settle`), and the sign-off follows.
+ */
+const kinetic = (frames: readonly KineticFrame[]) => {
+  let at = 1;
+  const cues = frames.map((frame) => {
+    const cue = { frame, from: at, to: at + (frame.beats ?? (frame.loud ? 2 : 1)) };
+    at = cue.to;
+    return cue;
+  });
+  return { cues, settle: at };
+};
+
+/** A letter's width in a piece on its own, against `BIG_LETTER`. */
+const THROWN = 1.3;
+
+/** The springs of a kinetic piece: a quick, loose arrival, a slow pan, a firm exit. */
+const THROW = { tension: 300, friction: 20 };
+const THROW_LOUD = { tension: 340, friction: 9 };
+const PAN = { tension: 26, friction: 14 };
+const LEAVE = { tension: 230, friction: 26 };
+
+/**
+ * Where a piece is, off the card, for each move: across in hundredths of
+ * the card's width, down in hundredths of its height, and how large. A zoom
+ * fades as well, since it never leaves the card.
+ */
+const OFF: Record<KineticMove, { x: number; y: number; scale: number; seen: number }> = {
+  left: { x: -130, y: 0, scale: 1, seen: 1 },
+  right: { x: 130, y: 0, scale: 1, seen: 1 },
+  up: { x: 0, y: -110, scale: 1, seen: 1 },
+  down: { x: 0, y: 110, scale: 1, seen: 1 },
+  near: { x: 0, y: 0, scale: 5, seen: 0 },
+  far: { x: 0, y: 0, scale: 0.2, seen: 0 },
+};
+
+/**
+ * One piece of a kinetic headline, alone on the card. It comes on by its
+ * `in` move, holds (or pans, with `drift`), and goes off by its `out` move
+ * as the next arrives. The card clips it, so a slide really leaves and a
+ * zoom runs off every edge. A loud piece also tilts, wobbles and gains
+ * weight as it lands.
+ */
+const Thrown = ({ frame, from, to, size, tone, pad }: { frame: KineticFrame; from: number; to: number; size: number; tone: string; pad: string }) => {
+  const beat = useBeat();
+  const reduced = Boolean(useReducedMotion());
+  const { loud = false, drift = 0 } = frame;
+  const still = !Number.isFinite(beat) || reduced;
+  const phase = still || beat >= to ? "gone" : beat >= from ? "on" : "waiting";
+  const before = OFF[frame.in ?? "far"];
+  const after = OFF[frame.out ?? "near"];
+  /* A piece larger than the card needs further to go to clear it. */
+  const reach = Math.max(1, frame.size ?? 1);
+  const pose =
+    phase === "on"
+      ? { x: -drift, y: 0, scale: 1, opacity: 1 }
+      : phase === "waiting"
+        ? { x: before.x, y: before.y, scale: before.scale, opacity: before.seen }
+        : { x: after.x * reach - drift, y: after.y, scale: after.scale, opacity: still ? 0 : after.seen };
+  const s = useSpring({
+    ...pose,
+    turn: phase === "waiting" && loud ? -9 : 0,
+    weight: loud ? (phase === "waiting" ? 300 : 900) : 500,
+    immediate: still || phase === "waiting",
+    config: phase === "on" ? (loud ? THROW_LOUD : drift ? PAN : THROW) : LEAVE,
+  });
+  return (
+    <animated.div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 flex items-center whitespace-nowrap ${loud ? "justify-center uppercase" : ""} ${pad} ${tone} ${DISPLAY}`}
+      style={{
+        fontSize: `${size}cqw`,
+        lineHeight: 1,
+        opacity: s.opacity,
+        fontWeight: s.weight.to((w) => Math.round(w)),
+        transform: blend([s.x, s.y, s.scale, s.turn], (x, y, scale, turn) => `translate(${x}cqw, ${y}cqh) scale(${scale}) rotate(${turn}deg)`),
+      }}
+    >
+      {frame.text}
+    </animated.div>
+  );
+};
+
+/** How long after the word before it each word of the settled headline comes back, in ms. */
+const BACK_GAP = 95;
+const BACK = { tension: 260, friction: 26 };
+/** Room under a line for the tails of its letters, so the mask that hides a rising word does not shave them. In ems. */
+const TAIL = 0.16;
+
+/**
+ * One word of the settled headline, coming back. It rises into its line
+ * from underneath, hidden until it crosses the line's foot, and each word
+ * waits its turn. So the sentence is put back together a word at a time.
+ */
+const Back = ({ at, order, loud, children }: { at: number; order: number; loud: boolean; children: string }) => {
+  const beat = useBeat();
+  const reduced = Boolean(useReducedMotion());
+  const still = !Number.isFinite(beat) || reduced;
+  const on = beat >= at;
+  const s = useSpring({ y: on ? 0 : 125, immediate: still || !on, delay: on && !still ? order * BACK_GAP : 0, config: BACK });
+  return (
+    <animated.span className={`inline-block ${loud ? "font-black uppercase" : ""}`} style={{ transform: s.y.to((y) => `translateY(${y}%)`) }}>
+      {children}
+    </animated.span>
+  );
+};
+
+/** The words of a line, each marked loud or not: asterisks wrap the loud ones. */
+const wordsOf = (line: string) =>
+  line.split("*").flatMap((part, i) =>
+    part
+      .split(" ")
+      .filter(Boolean)
+      .map((text) => ({ text, loud: i % 2 === 1 })),
+  );
+
+/**
+ * A headline with the card to itself. The lines are broken by hand in the
+ * data, and the size is worked out so the longest one fills the width, or
+ * the stack fills the height, whichever comes first. So a short headline is
+ * enormous and a long one still fits.
+ *
+ * With `frames` it is kinetic: each piece is thrown at the screen first
+ * (`Thrown`), the card flashing to another ground under the loud one, and
+ * the headline below is what they settle into.
+ */
+const Big = ({ ad, usp, format }: { ad: BigAd; usp: UspId; format: AdFormat }) => {
+  const beat = useBeat();
+  const t = TONE[ad.ground];
+  const wide = format === "landscape" ? ad.wide : undefined;
+  const lines = wide ?? ad.lines;
+  const soft = (wide ? ad.softWide : ad.soft) ?? 0;
+  const room = BIG_ROOM[format];
+  const longest = Math.max(...lines.map(span));
+  const size = Math.min(room.wide / (longest * BIG_LETTER), room.tall / (lines.length * BIG_LEADING));
+  const sign = creativeUsps.find((u) => u.id === usp);
+  const plan = ad.frames ? kinetic(ad.frames) : undefined;
+  /* A kinetic headline's sign-off waits for its words to come back. */
+  const signAt = plan ? plan.settle + 2 : 1 + lines.length;
+  const flashing = plan?.cues.some((c) => c.frame.loud && beat >= c.from && beat < c.to) ?? false;
+  const flash = flashing && ad.flash ? TONE[ad.flash] : t;
+  return (
+    <div className={`absolute inset-0 flex flex-col transition-colors duration-[var(--duration-fast)] ease-entrance ${PAD[format]} ${flash.bg}`}>
+      <Wordmark tone={flash.logo} />
+      <div className={`my-auto font-medium whitespace-nowrap ${DISPLAY}`} style={{ fontSize: `${size}cqw`, lineHeight: BIG_LEADING }}>
+        {plan
+          ? /* Kinetic: the sentence comes back a word at a time, each rising into its line. */
+            lines.map((l, i) => {
+              const before = lines.slice(0, i).reduce((n, x) => n + wordsOf(x).length, 0);
+              return (
+                <div key={l} className={`overflow-hidden ${i < soft ? t.quiet : t.full}`} style={{ paddingBottom: `${TAIL}em`, marginBottom: `-${TAIL}em` }}>
+                  {wordsOf(l).map((w, j) => (
+                    <span key={w.text}>
+                      {j ? " " : null}
+                      <Back at={plan.settle} order={before + j} loud={w.loud}>
+                        {w.text}
+                      </Back>
+                    </span>
+                  ))}
+                </div>
+              );
+            })
+          : lines.map((l, i) => (
+              <Slam key={l} at={1 + i} className={i < soft ? t.quiet : t.full}>
+                <Loud line={l} />
+                {i === lines.length - 1 && t.caret ? <Caret /> : null}
+              </Slam>
+            ))}
+      </div>
+      {sign ? (
+        <Rise at={signAt} className={`${SIGN} ${t.quiet}`}>
+          <span className={`font-medium ${t.full}`}>{sign.brand}</span> {tie(sign.endline)}
+        </Rise>
+      ) : null}
+      {plan?.cues.map((c) => {
+        const { loud = false, text } = c.frame;
+        /* Alone on the card a short word is mostly wide letters, so it is
+           counted wider than in a line. A loud word of narrow letters (BIG) can
+           take a `size` over 1 to fill the card. */
+        const letters = text.length * (loud ? LOUD_WIDE : THROWN);
+        const fit = Math.min(room.wide / (letters * BIG_LETTER), room.tall);
+        return (
+          <Thrown
+            key={text}
+            frame={c.frame}
+            from={c.from}
+            to={c.to}
+            size={Math.min(fit * (c.frame.size ?? 1), room.tall)}
+            tone={loud ? flash.full : t.full}
+            pad={PAD[format]}
+          />
+        );
+      })}
     </div>
   );
 };
@@ -423,9 +665,11 @@ const Swap = ({ ad, format }: { ad: SwapAd; format: AdFormat }) => (
 );
 
 /** How many beats each kind of advert plays through before it holds. */
-const beatsOf = (ad: AdSpec) => {
+const beatsOf = (ad: AdSpec, format: AdFormat) => {
   if (ad.kind === "product") return SCENE_BEATS;
   if (ad.kind === "swap") return 5;
+  if (ad.kind === "big" && ad.frames) return kinetic(ad.frames).settle + 4;
+  if (ad.kind === "big") return (format === "landscape" && ad.wide ? ad.wide : ad.lines).length + 3;
   const pieces = ad.kind === "image" ? (ad.image.pieces?.length ?? 0) + (ad.image.fit === "collage" ? 1 : 0) : 0;
   return lineCount(ad) + ctaBeats(ad) + pieces + (ad.kind === "line" && !ad.search ? 2 : 3);
 };
@@ -444,7 +688,7 @@ export const Ad = ({
   moving?: boolean;
   className?: string;
 }) => {
-  const { ref, beat } = usePlay(moving, beatsOf(ad));
+  const { ref, beat } = usePlay(moving, beatsOf(ad, format));
   return (
     <div
       ref={ref}
@@ -455,6 +699,7 @@ export const Ad = ({
       className={`ad relative w-full overflow-hidden text-left ${ASPECT[format]} ${className}`}
     >
       <BeatProvider value={beat}>
+        {ad.kind === "big" ? <Big ad={ad} usp={usp} format={format} /> : null}
         {ad.kind === "line" ? <Line ad={ad} usp={usp} format={format} /> : null}
         {ad.kind === "product" ? <Product ad={ad} format={format} /> : null}
         {ad.kind === "swap" ? <Swap ad={ad} format={format} /> : null}

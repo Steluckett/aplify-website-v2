@@ -24,6 +24,8 @@ const BEAT_MS = 520;
 const HOLD_MS = 3800;
 /** How far a piece rises as it arrives, as a share of the advert's short side. */
 const RISE = 2.4;
+/** How much larger than its size a big headline's line arrives. */
+const SLAM = 1.08;
 
 const Beat = createContext(STILL);
 export const useBeat = () => useContext(Beat);
@@ -63,6 +65,22 @@ export const Rise = ({
   const s = useSpring({ opacity: on ? 1 : 0, y: on ? 0 : RISE, immediate: beat === STILL || reduced || !on });
   return (
     <animated.div className={className} style={{ ...style, opacity: s.opacity, transform: s.y.to((v) => `translateY(${v}cqmin)`) }}>
+      {children}
+    </animated.div>
+  );
+};
+
+/**
+ * A line of a big headline landing on its beat: it arrives a little large
+ * and settles to size, the way a film trailer puts up its titles.
+ */
+export const Slam = ({ at, children, className = "", style }: { at: number; children: ReactNode; className?: string; style?: CSSProperties }) => {
+  const beat = useBeat();
+  const reduced = Boolean(useReducedMotion());
+  const on = beat >= at;
+  const s = useSpring({ opacity: on ? 1 : 0, scale: on ? 1 : SLAM, immediate: beat === STILL || reduced || !on });
+  return (
+    <animated.div className={`origin-left ${className}`} style={{ ...style, opacity: s.opacity, transform: s.scale.to((v) => `scale(${v})`) }}>
       {children}
     </animated.div>
   );

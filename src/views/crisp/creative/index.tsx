@@ -44,7 +44,6 @@ const Part = ({ id, name, note, children }: { id: string; name: string; note: st
 );
 
 export const CrispCreativeView = () => {
-  const jumps = [...creativeUsps.map((u) => ({ id: u.id, name: u.name })), creativePage.films, creativePage.testimonials];
   return (
     /* `data-lenis-prevent`: the site's smooth scroll (Lenis, in the root
        layout) takes the wheel for itself, so a box that scrolls inside the
@@ -55,25 +54,9 @@ export const CrispCreativeView = () => {
       <main className="pt-12 pb-24 md:pt-16">
         <Container>
           <Image src="/aplify-dark.svg" alt="Aplify" width={96} height={24} className="h-6 w-auto" />
-          <header className="mt-12 grid gap-x-crisp-gutter gap-y-8 pb-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="text-crisp-feature leading-crisp-display tracking-crisp-display text-crisp-ink">{creativePage.heading}</h1>
-              <p className="mt-5 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted">{creativePage.intro}</p>
-            </div>
-            <nav aria-label={creativePage.parts} className="lg:col-span-5 lg:self-end">
-              <ul className="flex flex-wrap gap-2 lg:justify-end">
-                {jumps.map((j) => (
-                  <li key={j.id}>
-                    <Link
-                      href={`#${j.id}`}
-                      className={`inline-flex h-10 items-center rounded-full border border-crisp-rule px-4 text-crisp-ui font-medium text-crisp-ink hover:border-crisp-ink ${tint} ${ring}`}
-                    >
-                      {j.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <header className="mt-12 pb-10">
+            <h1 className="text-crisp-feature leading-crisp-display tracking-crisp-display text-crisp-ink">{creativePage.heading}</h1>
+            <p className="mt-5 max-w-crisp-measure-copy text-crisp-body leading-crisp-body text-crisp-muted">{creativePage.intro}</p>
           </header>
 
           <CreativeBoard items={creatives} exported={exportsList.files} />

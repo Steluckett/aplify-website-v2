@@ -2191,3 +2191,7 @@ A quick pass on `/talent-pool` to bring its drawings in line with Home.
   measures per-card arrival and burial; react-spring applies it. Cards, copy
   and shots are unchanged — only the arrangement. Falls back to plain stacked
   rows wherever a pinned card would not fit the viewport, which is every phone.
+
+- 2026-12-24: `/creative` gets a brief at the top (part, audience, message tick lists), audience and message tags on every advert, a tidier view row, and a Launch comms part with twelve first-pass adverts. Not pushed. See `frontend/creative-library.md`.
+- 2026-12-24: Launch comms gains eight big-headline showstoppers (`big` advert kind, `Slam` motion). Not pushed.
+- 2026-12-24: all eight Launch comms showstoppers are kinetic (per-word moves, a loud word on a flash ground, the sentence returning a word at a time). Not pushed.

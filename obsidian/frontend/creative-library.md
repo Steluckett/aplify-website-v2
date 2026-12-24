@@ -162,3 +162,49 @@ per advert (draft, approved, live).
   browser for the whole page (Stephen, 23 Dec 2026: no smooth scroll here).
 - The lightbox `<dialog>` must not carry the `crisp` class (it sets a white
   ground over the dimmed page).
+
+## The brief at the top (24 Dec 2026)
+
+The top of `/creative` is a sentence with three tick lists (`picker.tsx`):
+"I want to post about [part of Aplify] for [audience] to [message]". Nothing
+ticked in a list means no limit from it. Under it sits the view row (shape,
+kind, still or moving), drawn by `Choice` in `board.tsx`.
+
+- Every advert in `crisp-creative.ts` carries `audience` (recruiter, leader,
+  candidate) and `message` (found, search, quick, more, budget, admin, know,
+  keep). The lists are `creativeAudiences` and `creativeMessages`. A new
+  advert must be tagged; the type requires it.
+- Each card prints its fit: "For recruiters and HR leaders: get more
+  applications."
+- A part with nothing that fits is not drawn. The jump links are gone; the
+  part list replaces them.
+- `launch` is a part like the others ("Launch comms"), listed first, with
+  twelve first-pass adverts. No downloads exist for them yet: nothing is
+  exported before Stephen signs the creative off.
+
+## Big headlines (24 Dec 2026)
+
+A fifth drawing, `big` (`BigAd`, drawn by `Big` in `ad.tsx`): a headline
+with the card to itself, for the Launch comms showstoppers. Lines are broken
+by hand in the data (`lines`, and `wide` for landscape); the first `soft`
+lines are in the quieter tone. The size is worked out from the longest line
+and the number of lines against `BIG_ROOM`, so it is set in `cqw` by inline
+style, not a type token. In Moving each line lands with `Slam` (`motion.tsx`):
+a little large, settling to size.
+
+### Kinetic headlines
+
+A `big` advert with `frames` is kinetic. Moving, each frame has the card to
+itself for a beat (`Thrown` in `ad.tsx`): thrown in from small, held, then
+grown out through the screen as the next arrives. A frame in asterisks is
+the loud one: capitals, weight morphing to 900, tilted and wobbling as it
+lands, held for two beats on the `flash` ground. Then the frames settle into
+`lines`, where the same asterisks mark the loud word. Still is the settled
+headline. First tried on `launch-next-big` (24 Dec 2026); the other
+showstoppers wait on Stephen's view of the format.
+
+Second pass the same day: frames are objects (`KineticFrame`), each with its
+own `in` and `out` move (`KineticMove`: left, right, up, down, near, far),
+optional `beats`, `size` (over 1 runs off the card) and `drift` (a pan while
+it is on). Matching moves on neighbours make a push. `OFF` in `ad.tsx` holds
+where each move starts or ends.

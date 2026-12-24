@@ -25,7 +25,11 @@
 import { crispProof } from "@/data/content/crisp";
 import { intelHero } from "@/data/content/crisp-intel";
 
-export type UspId = "found" | "search" | "apply" | "platform" | "talent" | "intel";
+export type UspId = "launch" | "found" | "search" | "apply" | "platform" | "talent" | "intel";
+/** Who a post is meant to land with. "candidate" is the applicant's side of the story. */
+export type AudienceId = "recruiter" | "leader" | "candidate";
+/** What the post is arguing for: the outcome, not the feature. */
+export type MessageId = "found" | "search" | "quick" | "more" | "budget" | "admin" | "know" | "keep";
 export type AdFormat = "square" | "portrait" | "story" | "landscape";
 export type AdGround = "white" | "band" | "azure" | "night";
 export type SceneId = "found" | "assistant" | "search" | "apply" | "proof" | "platform" | "talent" | "intel";
@@ -40,10 +44,17 @@ export const adFormats: Record<AdFormat, { label: string; ratio: string; width: 
 export const adFormatIds = Object.keys(adFormats) as AdFormat[];
 
 /**
- * The six parts. `brand` and `endline` are the sign-off at the foot of a
+ * Launch comms, then the six parts. `brand` and `endline` are the sign-off at the foot of a
  * one-liner ("Aplify Apply. Applying made simple.", which is Stephen's).
  */
 export const creativeUsps: readonly { id: UspId; name: string; note: string; brand: string; endline: string }[] = [
+  {
+    id: "launch",
+    name: "Launch comms",
+    note: "Announcing Aplify on LinkedIn. Some in the website’s voice, some cheekier.",
+    brand: "Aplify.",
+    endline: "The recruitment experience candidates actually finish.",
+  },
   {
     id: "found",
     name: "Get found",
@@ -86,6 +97,28 @@ export const creativeUsps: readonly { id: UspId; name: string; note: string; bra
     brand: "Aplify Intelligence.",
     endline: "Every job tidied before anyone sees it.",
   },
+];
+
+/**
+ * The two ways to choose an advert besides its part of Aplify (Stephen,
+ * 24 Dec 2026): who the post should land with, and what it argues for.
+ * Someone posting today picks a part, an audience and a message, and gets
+ * the adverts that fit. `short` reads inside a sentence.
+ */
+export const creativeAudiences: readonly { id: AudienceId; label: string; short: string; note: string }[] = [
+  { id: "recruiter", label: "Recruiters", short: "recruiters", note: "The people doing the hiring day to day." },
+  { id: "leader", label: "HR leaders", short: "HR leaders", note: "Budget, results and how the team spends its time." },
+  { id: "candidate", label: "Candidates", short: "candidates", note: "How it is better for the person applying." },
+];
+export const creativeMessages: readonly { id: MessageId; label: string; short: string }[] = [
+  { id: "found", label: "Get your jobs found", short: "get your jobs found" },
+  { id: "search", label: "Help people find the right job", short: "help people find the right job" },
+  { id: "quick", label: "Make applying quicker", short: "make applying quicker" },
+  { id: "more", label: "Get more applications", short: "get more applications" },
+  { id: "budget", label: "Make the budget go further", short: "make the budget go further" },
+  { id: "admin", label: "Save the team time", short: "save the team time" },
+  { id: "know", label: "Know what is working", short: "know what is working" },
+  { id: "keep", label: "Keep good candidates", short: "keep good candidates" },
 ];
 
 export interface LineAd {
@@ -168,11 +201,62 @@ export interface SwapAd {
   raw: string;
   clean: string;
 }
-export type AdSpec = LineAd | ProductAd | SwapAd | ImageAd;
+/**
+ * A showstopper (Stephen, 24 Dec 2026: "big headlines, almost like an
+ * animated movie"): a headline with the card to itself, as large as it will
+ * go. `lines` are broken by hand; `wide` is the same headline broken for a
+ * landscape card. The first `soft` lines are in the quieter tone.
+ */
+export interface BigAd {
+  kind: "big";
+  ground: AdGround;
+  lines: readonly string[];
+  wide?: readonly string[];
+  soft?: number;
+  softWide?: number;
+  /**
+   * Makes it kinetic (Stephen, 24 Dec 2026: "more motion graphic... I just
+   * want impact"). Moving, the headline is first thrown at the screen a
+   * piece at a time, each with the card to itself and its own way on and
+   * off, and only then settles into `lines`. Asterisks mark the loud word
+   * inside `lines`. Still, it is the settled headline.
+   */
+  frames?: readonly KineticFrame[];
+  flash?: AdGround;
+}
+/**
+ * How a kinetic piece comes on or goes off (Stephen, 24 Dec 2026: "the
+ * text can move off screen, move on screen... zoom in and out"):
+ *   left, right, up, down   it travels on from, or off past, that edge
+ *   near                    it comes from, or leaves, far too large: a zoom
+ *                           through the camera
+ *   far                     it comes from, or shrinks away to, a point
+ * Give neighbours matching moves (one out `left`, the next in `right`) and
+ * the second pushes the first off.
+ */
+export type KineticMove = "left" | "right" | "up" | "down" | "near" | "far";
+export interface KineticFrame {
+  text: string;
+  /** Capitals at the heaviest weight, on the `flash` ground, with a wobble. */
+  loud?: boolean;
+  in?: KineticMove;
+  out?: KineticMove;
+  /** How many beats it has the screen. One by default, two for a loud one. */
+  beats?: number;
+  /** Times the size that would fit it on the card: over 1 and it runs off the edge. */
+  size?: number;
+  /** While it is on, it keeps travelling left by this many hundredths of the card: a pan. */
+  drift?: number;
+}
+export type AdSpec = LineAd | ProductAd | SwapAd | ImageAd | BigAd;
 
 interface Base {
   id: string;
   usp: UspId;
+  /** Who it is for. */
+  audience: readonly AudienceId[];
+  /** What it argues for. */
+  message: readonly MessageId[];
   /** The name it goes by in the library. */
   title: string;
   /** One line: what it is for. */
@@ -216,10 +300,427 @@ const field = (name: string): SwapAd => {
 };
 
 export const creatives: readonly Creative[] = [
+  /* ── Launch comms (first pass, 24 Dec 2026) ─────────────────────────────── */
+  /* The showstoppers: big headlines, not tied to any one part of the product. */
+  {
+    id: "launch-next-big",
+    usp: "launch",
+    audience: ["recruiter", "leader"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "The next big thing",
+    brief: "Showstopper: the announcement at full volume.",
+    post: "The next big thing in recruitment is here.\n\nIt isn’t another job board, and it isn’t another system to log into. It’s the part everyone skipped: what happens after someone clicks on your job.\n\nAplify is live. Book a demo and see it on your own jobs.",
+    ad: {
+      kind: "big",
+      ground: "night",
+      lines: ["The next", "*big* thing in", "recruitment."],
+      wide: ["The next *big* thing", "in recruitment."],
+      frames: [
+        { text: "The", in: "left", out: "up" },
+        { text: "next", in: "down", out: "left" },
+        { text: "big", loud: true, in: "near", out: "near", size: 1.3 },
+        { text: "thing in", in: "far", out: "left" },
+        { text: "recruitment.", in: "right", out: "left", size: 2.4, drift: 118, beats: 3 },
+      ],
+      flash: "azure",
+    },
+  },
+  {
+    id: "launch-changed",
+    usp: "launch",
+    audience: ["recruiter", "leader"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "Recruitment just changed",
+    brief: "Showstopper: three words and a full stop.",
+    post: "Recruitment just changed.\n\nFor years, applying for a job has meant a keyword box, a wall of text and a form that wants a password. People put up with it because there was nothing better.\n\nNow there is. Aplify is live. Book a demo and see the difference.",
+    ad: {
+      kind: "big",
+      ground: "azure",
+      flash: "night",
+      lines: ["Recruitment", "just", "*changed.*"],
+      wide: ["Recruitment", "just *changed.*"],
+      frames: [
+        { text: "Recruitment", in: "right", out: "left", size: 2.2, drift: 105, beats: 2 },
+        { text: "just", in: "far", out: "up" },
+        { text: "changed.", in: "near", out: "near", loud: true },
+      ],
+    },
+  },
+  {
+    id: "launch-coming-soon",
+    usp: "launch",
+    audience: ["recruiter", "leader", "candidate"],
+    message: ["more", "quick"],
+    type: "static",
+    from: "new",
+    title: "Coming soon to a careers site near you",
+    brief: "Showstopper: the cinema line, for the run-up to launch.",
+    post: "Coming soon to a careers site near you.\n\nA job search that works. A job page that answers the question. An application people finish.\n\nAplify is on its way. Follow us to see it first.",
+    ad: {
+      kind: "big",
+      ground: "white",
+      flash: "azure",
+      lines: ["Coming *soon*", "to a careers", "site near you."],
+      wide: ["Coming *soon* to a", "careers site near you."],
+      frames: [
+        { text: "Coming", in: "down", out: "up" },
+        { text: "soon", in: "near", out: "near", loud: true },
+        { text: "to a", in: "left", out: "left" },
+        { text: "careers site", in: "right", out: "left", size: 2, drift: 100, beats: 2 },
+        { text: "near you.", in: "far", out: "down" },
+      ],
+    },
+  },
+  {
+    id: "launch-in-a-world",
+    usp: "launch",
+    audience: ["candidate", "recruiter"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "In a world",
+    brief: "Showstopper, and cheeky: the film trailer voice, turned on the account wall.",
+    post: "In a world where every job wants a password, one company said no.\n\nRead it in the trailer voice. It works better.\n\nAplify is live: apply on the site you’re already on, with no account and no redirect. Book a demo and try it as a candidate would.",
+    ad: {
+      kind: "big",
+      ground: "night",
+      flash: "azure",
+      soft: 3,
+      softWide: 2,
+      lines: ["In a world", "where every job", "wants a password,", "one company", "said *no.*"],
+      wide: ["In a world where every", "job wants a password,", "one company said *no.*"],
+      frames: [
+        { text: "In a world", in: "far", out: "near", beats: 2 },
+        { text: "where every job", in: "right", out: "left", size: 1.8, drift: 85, beats: 2 },
+        { text: "wants a password,", in: "down", out: "up" },
+        { text: "one company", in: "down", out: "left" },
+        { text: "said", in: "right", out: "far" },
+        { text: "no.", in: "near", out: "near", loud: true },
+      ],
+    },
+  },
+  {
+    id: "launch-wait-over",
+    usp: "launch",
+    audience: ["recruiter", "leader", "candidate"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "The wait is over",
+    brief: "Showstopper: launch day, in four words.",
+    post: "The wait is over.\n\nFor us, because Aplify is live today. For your candidates, because applying no longer means waiting for a confirmation email before the first question.\n\nBook a demo and see how quick it is.",
+    ad: {
+      kind: "big",
+      ground: "band",
+      flash: "azure",
+      lines: ["The wait", "is *over.*"],
+      wide: ["The wait is *over.*"],
+      frames: [
+        { text: "The", in: "left", out: "up" },
+        { text: "wait", in: "far", out: "near", beats: 3 },
+        { text: "is", in: "down", out: "left" },
+        { text: "over.", in: "near", out: "near", loud: true },
+      ],
+    },
+  },
+  {
+    id: "launch-never-same",
+    usp: "launch",
+    audience: ["recruiter", "leader"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "Hiring will never feel the same",
+    brief: "Showstopper: the promise, said big.",
+    post: "Hiring will never feel the same.\n\nNot for the people applying, who get a search that works and a form they can finish. Not for the team, who get every application in one place with where it came from.\n\nAplify is live. Book a demo.",
+    ad: {
+      kind: "big",
+      ground: "azure",
+      flash: "night",
+      lines: ["Hiring", "will *never*", "feel the", "same."],
+      wide: ["Hiring will *never*", "feel the same."],
+      frames: [
+        { text: "Hiring", in: "left", out: "up" },
+        { text: "will", in: "down", out: "left" },
+        { text: "never", in: "near", out: "near", loud: true },
+        { text: "feel the", in: "far", out: "left" },
+        { text: "same.", in: "right", out: "down" },
+      ],
+    },
+  },
+  {
+    id: "launch-from-the-people",
+    usp: "launch",
+    audience: ["recruiter", "candidate"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "From the people who never finished one either",
+    brief: "Showstopper, and cheeky: the film credit, as a confession.",
+    post: "From the people who never finished an apply form either.\n\nWe’ve all done it. Got halfway, hit the bit that wanted a password with a symbol in it, and closed the tab.\n\nSo we built the application we’d finish ourselves. Aplify is live. Book a demo and have a go.",
+    ad: {
+      kind: "big",
+      ground: "white",
+      flash: "azure",
+      soft: 1,
+      softWide: 1,
+      lines: ["From the people", "who never finished", "an apply form", "*either.*"],
+      wide: ["From the people", "who never finished an", "apply form *either.*"],
+      frames: [
+        { text: "From the people", in: "down", out: "up", beats: 2 },
+        { text: "who never finished", in: "right", out: "left", size: 1.8, drift: 90, beats: 2 },
+        { text: "an apply form", in: "far", out: "near" },
+        { text: "either.", in: "near", out: "near", loud: true },
+      ],
+    },
+  },
+  {
+    id: "launch-big-news",
+    usp: "launch",
+    audience: ["recruiter", "leader"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "Big news for anyone who hires anyone",
+    brief: "Showstopper: as broad as it gets.",
+    post: "Big news for anyone who hires anyone.\n\nThe bit between your job advert and your new starter has been fixed. Search, job page and application, on your own site, the way people expect them to work.\n\nAplify is live. Book a demo and bring a job you’re struggling to fill.",
+    ad: {
+      kind: "big",
+      ground: "band",
+      flash: "azure",
+      lines: ["*Big* news", "for anyone", "who hires", "anyone."],
+      wide: ["*Big* news for anyone", "who hires anyone."],
+      frames: [
+        { text: "big", in: "near", out: "near", loud: true, size: 1.3 },
+        { text: "news", in: "far", out: "left" },
+        { text: "for anyone", in: "right", out: "left" },
+        { text: "who hires", in: "right", out: "up" },
+        { text: "anyone.", in: "down", out: "far" },
+      ],
+    },
+  },
+  {
+    id: "launch-meet",
+    usp: "launch",
+    audience: ["recruiter", "leader"],
+    message: ["more", "quick"],
+    type: "static",
+    from: "new",
+    title: "Meet Aplify",
+    brief: "The plain announcement: what Aplify is, in one line, with the job search on show.",
+    post: "Meet Aplify.\n\nIt sits between your jobs and the people looking for them: a job search that works like the apps people already use, a job page that answers the question, and an application people finish.\n\nIt runs on your own careers site. No account for the candidate. No redirect to somewhere else. Applications land in one dashboard, with where each one came from.\n\nBook a demo and we’ll show you it on your own jobs.",
+    ad: {
+      kind: "product",
+      ground: "band",
+      headline: "Meet Aplify.",
+      sub: "The job search, the job page and the apply form your candidates actually finish.",
+      scene: "search",
+    },
+  },
+  {
+    id: "launch-no-kidding",
+    usp: "launch",
+    audience: ["candidate", "recruiter"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "No kidding",
+    brief: "The website’s own promise, with one more on the end.",
+    post: "No account. No redirect. No kidding.\n\nAplify is live. People apply on the site they’re already on, in a few short steps, without creating an account or being sent somewhere else to start again.\n\nThat is the whole idea. Most applications are lost between the job advert and the form, and that is the bit we fixed.\n\nBook a demo to try it as a candidate would.",
+    ad: {
+      kind: "line",
+      ground: "azure",
+      setup: ["No account. No redirect."],
+      punch: ["No kidding."],
+      cta: "Meet Aplify",
+    },
+  },
+  {
+    id: "launch-this-far",
+    usp: "launch",
+    audience: ["leader", "recruiter"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "You got them this far",
+    brief: "The line from the top of the website, as a launch post.",
+    post: "You got them this far. The advert worked. They clicked.\n\nThen comes the job search that can’t find anything nearby, the job page that doesn’t mention pay, and the form that wants an account first. That is where most of them go.\n\nAplify is the part in between, done properly: search, job page and application on your own site.\n\nBook a demo and bring a job you’re struggling to fill.",
+    ad: {
+      kind: "line",
+      ground: "white",
+      setup: ["You got them this far."],
+      punch: ["Don’t lose them at the apply form."],
+      cta: "See how",
+    },
+  },
+  {
+    id: "launch-notes",
+    usp: "launch",
+    audience: ["recruiter"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "We have notes",
+    brief: "Cheeky: we have been through the form your candidates face.",
+    post: "We’ve read your apply form. All of it. We have notes.\n\nNote one: nobody needs to create an account to tell you they’re interested. Note two: the same question is in there twice. Note three can wait until you’ve had a coffee.\n\nAplify is live, and it replaces the long form with a short one people finish.\n\nBook a demo and we’ll go through yours together. Kindly.",
+    ad: {
+      kind: "line",
+      ground: "night",
+      setup: ["We’ve read your apply form."],
+      punch: ["We have notes."],
+    },
+  },
+  {
+    id: "launch-timed-out",
+    usp: "launch",
+    audience: ["recruiter", "candidate"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "The form timed out",
+    brief: "Cheeky: why the launch took a while.",
+    post: "We’d have launched sooner. The form timed out.\n\nEveryone has lost an application to a page that logged them out halfway through. Most people don’t start again. They close the tab and apply somewhere easier.\n\nAplify is live now: a short application on your own site, with no account to create and nothing to time out on.\n\nBook a demo and see how long it takes.",
+    ad: {
+      kind: "line",
+      ground: "white",
+      setup: ["We’d have launched sooner."],
+      punch: ["The form timed out."],
+    },
+  },
+  {
+    id: "launch-door",
+    usp: "launch",
+    audience: ["leader"],
+    message: ["budget", "more"],
+    type: "static",
+    from: "new",
+    title: "To the door",
+    brief: "For whoever signs off the advertising: the budget does its job, then the site lets it down.",
+    post: "Your advertising budget got them to the door. Then the door asked them to create an account.\n\nMost of what you spend on job adverts is spent well. People see the job and click. What happens next decides whether that click was worth paying for.\n\nAplify is the next bit: a search, a job page and an application people finish, on your own site.\n\nBook a demo and we’ll show you where your clicks are going.",
+    ad: {
+      kind: "line",
+      ground: "band",
+      setup: ["Your advertising budget got them to the door."],
+      punch: ["Aplify gets them through it."],
+      cta: "Meet Aplify",
+    },
+  },
+  {
+    id: "launch-finished",
+    usp: "launch",
+    audience: ["recruiter"],
+    message: ["admin", "know"],
+    type: "static",
+    from: "new",
+    title: "Applications that arrive finished",
+    brief: "For recruiters: what turns up in the dashboard on day one.",
+    post: "Applications that arrive finished. That is what launches today.\n\nNo half-completed forms to chase. No guessing which advert someone came from. Every application lands in one dashboard, complete, with the channel that brought it.\n\nAplify works with the system you already have, so nothing needs replacing.\n\nBook a demo and we’ll show you the dashboard with your own jobs in it.",
+    ad: {
+      kind: "product",
+      ground: "azure",
+      headline: "Applications that arrive finished.",
+      sub: "Straight into one dashboard, with where each one came from.",
+      scene: "platform",
+    },
+  },
+  {
+    id: "launch-bus",
+    usp: "launch",
+    audience: ["candidate"],
+    message: ["search"],
+    type: "static",
+    from: "new",
+    title: "How long the bus takes",
+    brief: "The candidate’s side: a job search that answers the first thing people ask.",
+    post: "A job search that knows how long the bus takes.\n\nThe first thing most people want to know about a job is whether they can get there. Most careers sites answer with a keyword box and a list in no particular order.\n\nAplify shows the nearest jobs first, with the travel time on every one, by car, by bus or on foot.\n\nIt’s live today. Book a demo and search for one of your own jobs.",
+    ad: {
+      kind: "product",
+      ground: "band",
+      headline: "A job search that knows how long the bus takes.",
+      sub: "Nearest first, on your own careers site.",
+      scene: "search",
+    },
+  },
+  {
+    id: "launch-easy",
+    usp: "launch",
+    audience: ["leader", "recruiter"],
+    message: ["more"],
+    type: "static",
+    from: "new",
+    title: "Until now",
+    brief: "Cheeky, and short: a teaser for the day before or the day itself.",
+    post: "Careers sites have had it easy. Until now.\n\nFor years the bar has been a keyword box, a wall of text and a form that asks for a password. People put up with it because there was nothing else.\n\nAplify is the something else: search, job page and application, built the way people already use their phones.\n\nBook a demo and compare it with what you have today.",
+    ad: {
+      kind: "line",
+      ground: "night",
+      setup: ["Careers sites have had it easy."],
+      punch: ["Until now."],
+    },
+  },
+  {
+    id: "launch-password",
+    usp: "launch",
+    audience: ["candidate", "recruiter"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "Doesn’t start with a password",
+    brief: "What is new, said as the candidate would notice it.",
+    post: "New today: a way to apply that doesn’t start with a password.\n\nNobody has ever wanted an account with a careers site. They want the job. The account is the first place they give up.\n\nWith Aplify, people apply on your site in a few short steps and you get the application in your dashboard.\n\nBook a demo and apply for one of your own jobs.",
+    ad: {
+      kind: "line",
+      ground: "azure",
+      setup: ["New today."],
+      punch: ["A way to apply that doesn’t start with a password."],
+      cta: "See Aplify Apply",
+    },
+  },
+  {
+    id: "launch-given-up",
+    usp: "launch",
+    audience: ["candidate"],
+    message: ["quick"],
+    type: "static",
+    from: "new",
+    title: "So, everyone",
+    brief: "Cheeky: who Aplify is for.",
+    post: "For everyone who has ever given up on an apply form. So, everyone.\n\nYou know the one. Upload your CV, then type it all out again. Create a password with a symbol in it. Start over because the page refreshed.\n\nAplify is live, and it is the opposite of that.\n\nIf your careers site still works the old way, book a demo. Your candidates will thank you by finishing.",
+    ad: {
+      kind: "line",
+      ground: "white",
+      setup: ["For everyone who has ever given up on an apply form."],
+      punch: ["So, everyone."],
+    },
+  },
+  {
+    id: "launch-turn-up",
+    usp: "launch",
+    audience: ["leader", "recruiter"],
+    message: ["found"],
+    type: "static",
+    from: "new",
+    title: "Your jobs turn up",
+    brief: "The launch, from the Get found side: where the jobs appear from day one.",
+    post: "From today, your jobs turn up where people are looking.\n\nSearch engines, Google for Jobs, AI search and the job boards. Aplify sends every job out with the title, pay, place and dates those places ask for.\n\nWhen a job closes, it comes down everywhere, so nobody applies for something that has gone.\n\nBook a demo and we’ll search for one of yours together.",
+    ad: {
+      kind: "product",
+      ground: "band",
+      headline: "From today, your jobs turn up.",
+      sub: "Search engines, Google for Jobs, AI search and the job boards.",
+      scene: "found",
+    },
+  },
   /* ── Get found ───────────────────────────────────────────────────────── */
   {
     id: "found-product",
     usp: "found",
+    audience: ["leader", "recruiter"],
+    message: ["found"],
     type: "static",
     from: "site",
     title: "Found wherever people look",
@@ -236,6 +737,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "found-computer-says-no",
     usp: "found",
+    audience: ["leader", "recruiter"],
+    message: ["found"],
     type: "static",
     from: "notes",
     title: "Computer says no",
@@ -252,6 +755,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "found-hard-to-find",
     usp: "found",
+    audience: ["recruiter", "leader"],
+    message: ["found"],
     type: "static",
     from: "new",
     series: SOME,
@@ -279,6 +784,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "found-drawer",
     usp: "found",
+    audience: ["recruiter"],
+    message: ["found"],
     type: "static",
     from: "site",
     title: "In a drawer",
@@ -289,6 +796,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "found-honest",
     usp: "found",
+    audience: ["recruiter"],
+    message: ["found"],
     type: "static",
     from: "new",
     series: HONEST,
@@ -308,6 +817,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "search-product",
     usp: "search",
+    audience: ["candidate", "recruiter"],
+    message: ["search"],
     type: "static",
     from: "site",
     title: "An hour's drive away",
@@ -324,6 +835,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "search-earring",
     usp: "search",
+    audience: ["candidate"],
+    message: ["search"],
     type: "static",
     from: "notes",
     title: "The back of an earring",
@@ -341,6 +854,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "search-prayer",
     usp: "search",
+    audience: ["candidate", "recruiter"],
+    message: ["search"],
     type: "static",
     from: "site",
     series: NOBODY,
@@ -358,6 +873,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "search-honest",
     usp: "search",
+    audience: ["recruiter", "candidate"],
+    message: ["search"],
     type: "static",
     from: "new",
     series: HONEST,
@@ -371,6 +888,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-product",
     usp: "apply",
+    audience: ["candidate", "recruiter"],
+    message: ["quick", "more"],
     type: "static",
     from: "site",
     title: "Create an account first",
@@ -387,6 +906,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-proof",
     usp: "apply",
+    audience: ["leader"],
+    message: ["more"],
     type: "static",
     from: "site",
     title: "85% to 30%",
@@ -403,6 +924,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-walls",
     usp: "apply",
+    audience: ["candidate", "leader"],
+    message: ["quick", "more"],
     type: "static",
     from: "notes",
     series: SOME,
@@ -414,6 +937,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-hours",
     usp: "apply",
+    audience: ["candidate"],
+    message: ["quick"],
     type: "static",
     from: "notes",
     series: SOME,
@@ -439,6 +964,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-honest",
     usp: "apply",
+    audience: ["recruiter", "leader"],
+    message: ["quick", "more"],
     type: "static",
     from: "notes",
     series: HONEST,
@@ -450,6 +977,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-monkey",
     usp: "apply",
+    audience: ["recruiter", "leader"],
+    message: ["quick"],
     type: "static",
     from: "notes",
     title: "A monkey with a stick",
@@ -467,6 +996,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-clyde",
     usp: "apply",
+    audience: ["candidate", "recruiter"],
+    message: ["quick"],
     type: "static",
     from: "notes",
     title: "Clyde",
@@ -492,6 +1023,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-five-ways",
     usp: "apply",
+    audience: ["recruiter", "leader"],
+    message: ["more", "quick"],
     type: "carousel",
     from: "new",
     title: "Five ways to lose a candidate",
@@ -510,6 +1043,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "apply-nobody-said",
     usp: "apply",
+    audience: ["candidate"],
+    message: ["quick", "search"],
     type: "carousel",
     from: "site",
     series: NOBODY,
@@ -530,6 +1065,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "platform-product",
     usp: "platform",
+    audience: ["leader", "recruiter"],
+    message: ["know"],
     type: "static",
     from: "site",
     title: "Where did your last hire come from?",
@@ -546,6 +1083,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "platform-red",
     usp: "platform",
+    audience: ["leader"],
+    message: ["know"],
     type: "static",
     from: "notes",
     title: "Say ‘red’ backwards",
@@ -563,6 +1102,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "platform-shrug",
     usp: "platform",
+    audience: ["leader"],
+    message: ["know"],
     type: "static",
     from: "new",
     series: SOME,
@@ -574,6 +1115,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "platform-toilet",
     usp: "platform",
+    audience: ["leader"],
+    message: ["budget", "know"],
     type: "static",
     from: "notes",
     series: SOME,
@@ -592,6 +1135,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "platform-spreadsheets",
     usp: "platform",
+    audience: ["recruiter"],
+    message: ["admin", "know"],
     type: "static",
     from: "site",
     title: "Three spreadsheets and a shrug",
@@ -604,6 +1149,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "talent-product",
     usp: "talent",
+    audience: ["recruiter"],
+    message: ["keep", "admin"],
     type: "static",
     from: "site",
     title: "Kept for the right job",
@@ -620,6 +1167,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "talent-rent",
     usp: "talent",
+    audience: ["leader"],
+    message: ["budget", "keep"],
     type: "static",
     from: "notes",
     /* Was "You don't own your candidates. You rent them from a job board."
@@ -641,6 +1190,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "talent-on-file",
     usp: "talent",
+    audience: ["candidate", "recruiter"],
+    message: ["keep"],
     type: "static",
     from: "new",
     series: SOME,
@@ -652,6 +1203,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "talent-competitor",
     usp: "talent",
+    audience: ["leader", "recruiter"],
+    message: ["keep"],
     type: "static",
     from: "site",
     title: "Working for your competitor",
@@ -669,6 +1222,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "intel-product",
     usp: "intel",
+    audience: ["recruiter"],
+    message: ["admin", "found"],
     type: "static",
     from: "site",
     title: "Your ATS wasn't built for this bit",
@@ -685,6 +1240,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "intel-thames",
     usp: "intel",
+    audience: ["recruiter"],
+    message: ["found", "admin"],
     type: "static",
     from: "notes",
     title: "The Thames, 1832",
@@ -702,6 +1259,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "intel-req",
     usp: "intel",
+    audience: ["candidate", "recruiter"],
+    message: ["search", "found"],
     type: "static",
     from: "site",
     series: NOBODY,
@@ -718,6 +1277,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "intel-cryptic",
     usp: "intel",
+    audience: ["candidate"],
+    message: ["search"],
     type: "static",
     from: "new",
     series: SOME,
@@ -736,6 +1297,8 @@ export const creatives: readonly Creative[] = [
   {
     id: "intel-what-arrived",
     usp: "intel",
+    audience: ["recruiter"],
+    message: ["admin", "found"],
     type: "carousel",
     from: "site",
     title: "What your ATS sent",
@@ -798,16 +1361,27 @@ export const creativePage = {
   /** The heading on the sign-in box, wherever the site is deployed. */
   gate: "Aplify creative",
   heading: "Creative",
-  intro: "Every advert for Aplify, sorted by the part of Aplify it sells. Pick a shape, look closer, copy the words, download it.",
+  intro: "Every advert for Aplify. Say what you want to post about and who it’s for, then copy the words and download it.",
+  brief: { about: "I want to post about", who: "for", say: "to" },
+  anyPart: "any part of Aplify",
+  anyone: "anyone",
+  anything: "say anything",
+  more: (n: number) => `+${n} more`,
+  clear: "Clear",
+  showing: (n: number, all: number) => (n === all ? `All ${all} adverts` : `${n} of ${all} adverts`),
+  nothing: "Nothing fits all three yet. Loosen one of them.",
+  forLine: "For",
   shape: "Shape",
   show: "Show",
   kinds: [
-    { id: "all", label: "Everything" },
+    { id: "all", label: "All" },
     { id: "product", label: "Product" },
     { id: "line", label: "One-liners" },
     { id: "carousel", label: "Carousels" },
   ],
-  parts: "Parts of Aplify",
+  parts: "Part of Aplify",
+  audience: "Who it is for",
+  message: "What it says",
   open: "Look closer",
   close: "Close",
   download: "Download PNG",
@@ -832,7 +1406,6 @@ export const creativePage = {
   card: (i: number, n: number) => `Card ${i} of ${n}`,
   kindLabel: { product: "Product", line: "One-liner", carousel: "Carousel" },
   count: (n: number) => (n === 1 ? "1 advert" : `${n} adverts`),
-  none: "Nothing of that kind here yet.",
   films: {
     id: "films",
     name: "Films",
@@ -852,6 +1425,7 @@ export type MotionId = (typeof creativePage.motions)[number]["id"];
 export const adText = (ad: AdSpec): string => {
   if (ad.kind === "line" || ad.kind === "image") return [...(ad.setup ?? []), ...ad.punch].join(" ");
   if (ad.kind === "product") return `${ad.headline} ${ad.sub}`;
+  if (ad.kind === "big") return ad.lines.join(" ").replace(/\*/g, "");
   return `${ad.field}. As it arrived: ${ad.raw}. As people see it: ${ad.clean}.`;
 };
 
