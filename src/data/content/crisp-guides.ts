@@ -76,6 +76,13 @@ export type Guide = {
     readonly far?: boolean;
     /** Set larger at the top of its own guide: a subject that can take it. */
     readonly big?: boolean;
+    /**
+     * How much of the artwork is empty above the subject, as a share of its
+     * height (measured from the file, rounded down). At the top of a guide
+     * the picture may rise that far past the room under the line and still
+     * clear the words.
+     */
+    readonly head: number;
   };
   readonly line: { readonly setup: string; readonly punch: string };
   readonly sections: readonly GuideSection[];
@@ -152,7 +159,7 @@ export const guides: readonly Guide[] = unwidow([
     updated: "2026-12-23",
     topic: "Google for Jobs",
     art: {
-      src: `${ART}/thames.png`,
+      src: `${ART}/thames.png`, head: 0.29,
       ground: "night",
       place: "right",
       tall: true, far: true,
@@ -305,7 +312,7 @@ export const guides: readonly Guide[] = unwidow([
     updated: "2026-12-23",
     topic: "AI search",
     art: {
-      src: `${ART}/keys.png`,
+      src: `${ART}/keys.png`, head: 0.05,
       ground: "azure",
       place: "centre",
       tall: true,
@@ -471,7 +478,7 @@ export const guides: readonly Guide[] = unwidow([
     minutes: 4,
     updated: "2026-12-23",
     topic: "SEO for job adverts",
-    art: { src: `${ART}/haystack.png`, ground: "band", place: "left" },
+    art: { src: `${ART}/haystack.png`, head: 0.18, ground: "band", place: "left" },
     line: {
       setup: "Have you ever searched for one of your own jobs on Google?",
       punch: "Be honest.",
@@ -606,7 +613,7 @@ export const guides: readonly Guide[] = unwidow([
     minutes: 4,
     updated: "2026-12-23",
     topic: "Job adverts",
-    art: { src: `${ART}/crossword.png`, ground: "azure", place: "right" },
+    art: { src: `${ART}/crossword.png`, head: 0.22, ground: "azure", place: "right" },
     line: {
       setup: "Some things should be cryptic.",
       punch: "Your job titles aren't one of them.",
@@ -742,7 +749,7 @@ export const guides: readonly Guide[] = unwidow([
     updated: "2026-12-23",
     topic: "Applications",
     art: {
-      src: `${ART}/monkey-laughing.png`,
+      src: `${ART}/monkey-laughing.png`, head: 0.21,
       ground: "night",
       place: "centre",
     },
@@ -907,7 +914,7 @@ export const guides: readonly Guide[] = unwidow([
     minutes: 4,
     updated: "2026-12-23",
     topic: "Reporting",
-    art: { src: `${ART}/ear.png`, ground: "band", place: "left" },
+    art: { src: `${ART}/ear.png`, head: 0.26, ground: "band", place: "left" },
     line: {
       setup: "Stick your finger in your ear and say \u2018red\u2019 backwards.",
       punch:
@@ -1025,7 +1032,7 @@ export const guides: readonly Guide[] = unwidow([
     minutes: 4,
     updated: "2026-12-23",
     topic: "Talent pools",
-    art: { src: `${ART}/suit.png`, ground: "azure", place: "right", tall: true, big: true, },
+    art: { src: `${ART}/suit.png`, head: 0.23, ground: "azure", place: "right", tall: true, big: true, },
     line: { setup: "You paid a job board to meet them once.", punch: "Then you paid again." },
     sections: [
       {

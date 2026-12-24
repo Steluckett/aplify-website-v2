@@ -118,30 +118,44 @@ const Art = ({
   const look = GROUND[guide.art.ground];
   return (
     <div
-      className={`relative overflow-hidden ${look.bg} ${hero ? "aspect-square h-full w-full lg:aspect-auto lg:min-h-crisp-stage" : `aspect-[4/3] ${inset ? "rounded-crisp-card" : "rounded-crisp-stage"}`}`}
+      className={`relative overflow-hidden ${look.bg} ${hero ? "flex aspect-square h-full w-full flex-col lg:aspect-auto lg:min-h-crisp-stage" : `aspect-[4/3] ${inset ? "rounded-crisp-card" : "rounded-crisp-stage"}`}`}
     >
       {hero ? (
         <p
           aria-hidden
-          className={`absolute inset-x-0 top-0 max-w-crisp-measure-copy p-6 text-crisp-title leading-crisp-title tracking-crisp-title text-balance md:p-10 ${look.setup}`}
+          className={`relative z-10 max-w-crisp-measure-copy p-6 text-crisp-title leading-crisp-title tracking-crisp-title text-balance md:p-10 ${look.setup}`}
         >
           {loose(guide.line.setup)}{" "}
           <span className={look.punch}>{loose(guide.line.punch)}</span>
         </p>
       ) : null}
-      <Image
-        src={guide.art.src}
-        alt=""
-        width={1100}
-        height={1100}
-        sizes={
-          hero
-            ? "(min-width: 64rem) 50vw, 100vw"
-            : "(min-width: 64rem) 33vw, 90vw"
-        }
-        priority={hero}
-        className={hero ? `absolute bottom-0 h-auto ${guide.art.big ? "w-4/5 lg:w-11/12" : "w-3/5 lg:w-2/3"} ${PLACE[guide.art.place]}` : `absolute inset-0 size-full object-cover object-bottom ${guide.art.far ? CROP.far : guide.art.tall ? CROP.tall : CROP[guide.art.place]}`}
-      />
+      {hero ? (
+        /* The picture has the room under the line and no more (Stephen,
+           24 Dec 2026: on a wide screen the man's head ran over the words).
+           Each artwork is empty across its top (`head`), so it stands that
+           much taller than the room and its subject still clears the line. */
+        <div className="relative min-h-0 flex-1">
+          <Image
+            src={guide.art.src}
+            alt=""
+            width={1100}
+            height={1100}
+            sizes="(min-width: 64rem) 50vw, 100vw"
+            priority
+            style={{ height: `${100 / (1 - guide.art.head)}%` }}
+            className={`absolute bottom-0 object-contain ${guide.art.big ? "w-4/5 lg:w-11/12" : "w-3/5 lg:w-2/3"} ${PLACE[guide.art.place]} ${guide.art.place === "centre" ? "object-bottom" : "object-bottom-right"}`}
+          />
+        </div>
+      ) : (
+        <Image
+          src={guide.art.src}
+          alt=""
+          width={1100}
+          height={1100}
+          sizes="(min-width: 64rem) 33vw, 90vw"
+          className={`absolute inset-0 size-full object-cover object-bottom ${guide.art.far ? CROP.far : guide.art.tall ? CROP.tall : CROP[guide.art.place]}`}
+        />
+      )}
     </div>
   );
 };
